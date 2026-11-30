@@ -1,17 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { chapters, memories } from './memories';
+import { chapters, groupPhoto, memories } from './memories';
 
 describe('Libreria Mùa 8 memory archive', () => {
-  it('contains the two published school-visit chapters in chronological order', () => {
-    expect(chapters.map(({ title, date }) => [title, date])).toEqual([
-      ['Tiểu học Trần Quốc Toản', '07–08.10'],
-      ['Tiểu học Vĩnh Phúc', '16.10'],
+  it('presents the two school visits as one Dệt Sắc Đan Mây chapter', () => {
+    expect(chapters).toHaveLength(1);
+    expect(chapters[0].title).toBe('Dệt Sắc Đan Mây');
+    expect(chapters[0].stops.map(({ title }) => title)).toEqual([
+      'Tiểu học Trần Quốc Toản',
+      'Tiểu học Vĩnh Phúc',
     ]);
   });
 
-  it('uses only local, sourced photos and provides no invented third chapter', () => {
-    expect(chapters).toHaveLength(2);
-    expect(memories.length).toBeGreaterThanOrEqual(2);
+  it('keeps four distinct sourced school photos and a separate local group photo', () => {
+    expect(memories).toHaveLength(4);
+    expect(new Set(memories.map(({ src }) => src)).size).toBe(4);
+    expect(new Set(memories.map(({ stopId }) => stopId))).toEqual(new Set(['tran-quoc-toan', 'vinh-phuc']));
     expect(memories.every(({ src, source }) => src.startsWith('/images/') && source.startsWith('https://www.facebook.com/'))).toBe(true);
+    expect(groupPhoto.src).toBe('/images/group.jpg');
   });
 });

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { memories } from './data/memories';
+import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
 const ParticleField = lazy(() => import('./components/ParticleField').then((module) => ({ default: module.ParticleField })));
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((module) => ({ default: module.MemoryJourney })));
@@ -27,6 +27,7 @@ export default function App() {
       opening.fromTo('.intro-kicker', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9 })
         .fromTo('.intro-title span', { yPercent: 115, rotateX: -18 }, { yPercent: 0, rotateX: 0, duration: 1.25, stagger: 0.13 }, '-=.55')
         .fromTo('.intro-subtitle, .intro-note', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.15 }, '-=.48');
+      gsap.fromTo('.intro-sleigh', { xPercent: -125, y: 28, opacity: 0 }, { xPercent: 0, y: 0, opacity: 0.94, duration: 2.2, ease: 'power3.out', delay: 0.7 });
       gsap.fromTo('.intro-content', { yPercent: 0, scale: 1, opacity: 1 }, {
         yPercent: -12, scale: 0.94, opacity: 0.15, ease: 'none',
         scrollTrigger: { trigger: intro.current, start: 'top top', end: 'bottom top', scrub: 0.8 },
@@ -58,6 +59,7 @@ export default function App() {
       <section ref={intro} className="intro" id="home">
         <Suspense fallback={<VisualFallback />}><ParticleField density={1150} /></Suspense>
         <div className="intro-orbit orbit-one" /><div className="intro-orbit orbit-two" />
+        <img className="intro-sleigh" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
         <div className="intro-content">
           <p className="intro-kicker"><span className="tiny-star">✳</span> MỘT LỜI NHẮN GỬI, GIỮA MÙA ĐÔNG</p>
           <h1 className="intro-title"><span>Những trang</span><span className="title-second">đầy <em>ánh sáng.</em></span></h1>
@@ -74,7 +76,7 @@ export default function App() {
         <span className="interlude-foot">CHÚNG MÌNH ĐÃ TÌM THẤY CHÚNG TRONG NHỮNG TRANG SÁCH</span>
       </section>
 
-      <Suspense fallback={<section className="journey journey-fallback"><div className="fallback-memory"><span>01 — 02</span><h2>Những trang<br />đã đi qua.</h2>{memories.map((photo) => <img key={photo.id} src={photo.src} alt={photo.alt} loading="lazy" />)}</div></section>}><MemoryJourney onOpen={setActivePhoto} /></Suspense>
+      <Suspense fallback={<section className="journey journey-fallback"><div className="fallback-memory"><span>DỆT SẮC ĐAN MÂY</span><h2>Những trang<br />đã đi qua.</h2>{memories.map((photo) => <img key={photo.id} src={photo.src} alt={photo.alt} loading="lazy" />)}<img src={groupPhoto.src} alt={groupPhoto.alt} loading="lazy" /></div></section>}><MemoryJourney onOpen={setActivePhoto} /></Suspense>
 
       <section className="chapter-bridge" aria-label="Một lời cảm ơn">
         <Suspense fallback={<VisualFallback />}><ParticleField density={420} warm /></Suspense>
@@ -97,7 +99,7 @@ export default function App() {
         </div>
         <div className="coda-baseline"><span>MỖI TRANG SÁCH, MỘT CHÂN TRỜI.</span><span>HẾT MỘT CHƯƠNG <i>·</i> CHƯA HẾT CÂU CHUYỆN</span></div>
       </section>
-      <footer className="footer"><span>LIBRERIA PROJECT <i>·</i> MÙA 8</span><span>MỘT KỶ NIỆM ĐƯỢC GIỮ LẠI BẰNG TÌNH YÊU.</span></footer>
+      <footer className="footer"><span>LIBRERIA PROJECT <i>·</i> MÙA 8</span><span>MỘT KỶ NIỆM ĐƯỢC GIỮ LẠI BẰNG TÌNH YÊU.</span><a href="https://tenor.com/view/merry-christmas-santa-claus-reindeer-sleigh-gif-15172082" target="_blank" rel="noreferrer">GIF: Tenor</a></footer>
       <Suspense fallback={null}><PhotoLightbox photo={currentPhoto} onClose={closeLightbox} onStep={stepLightbox} /></Suspense>
     </main>
   );
