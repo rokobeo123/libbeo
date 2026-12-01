@@ -317,42 +317,6 @@ export default function App() {
             </div>
           </div>
         </div>
-
-        <footer className="echo-footer">
-          <div className="shell">
-            <div className="footer-grid">
-              <div className="footer-brand">
-                <div className="brand">
-                  <img className="brand-logo-img" src="/images/jingle-bear-logo.jpg" alt="Jingle Bear — Libreria Project" />
-                  <span className="micro">LIBRERIA PROJECT · MÙA 8</span>
-                </div>
-                <p>Chúc đại gia đình Libreria một mùa Giáng sinh an lành và một năm mới đầy ắp những câu chuyện đẹp.</p>
-              </div>
-              <div className="footer-col">
-                <span className="micro footer-col-title">KHÁM PHÁ</span>
-                <a href="#intro">Lời chúc Giáng sinh</a>
-                <a href="#method">Tinh thần Mùa 8</a>
-                <a href="#places">Dệt Sắc Đan Mây</a>
-              </div>
-              <div className="footer-col">
-                <span className="micro footer-col-title">SỰ KIỆN</span>
-                <a href="#journey">Dệt Sắc Đan Mây (2 điểm trường)</a>
-                <a href="#coda">Khung hình tập thể</a>
-              </div>
-              <div className="footer-col">
-                <span className="micro footer-col-title">MÙA LỄ HỘI</span>
-                <span>Libreria Project Mùa 8</span>
-                <span className="text-gold">✦ 24.12 · MERRY CHRISTMAS</span>
-                <span>21°01′ N // 105°51′ E</span>
-              </div>
-            </div>
-
-            <div className="footer-bottom micro">
-              <span>© 2026 LIBRERIA PROJECT MÙA 8</span>
-              <span>MERRY CHRISTMAS // WARMTH & STORIES</span>
-            </div>
-          </div>
-        </footer>
       </section>
 
       {/* Interactive Lightbox */}

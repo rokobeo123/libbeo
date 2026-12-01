@@ -1069,7 +1069,7 @@ button, a {
 .echo-coda {
   background: var(--ink);
   border-top: 1px solid var(--line);
-  padding-top: clamp(4.5rem, 8vw, 8rem);
+  padding-block: clamp(4.5rem, 8vw, 8rem);
 }
 
 .echo-group-showcase {
