@@ -102,16 +102,7 @@ button, a {
   color: var(--ember);
 }
 
-/* Noise Grain */
-.noise {
-  position: fixed;
-  inset: -50%;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
-}
+/* Noise disabled for 60fps compositor performance */
 
 /* Fixed Top Navigation */
 .site-nav {
@@ -127,9 +118,8 @@ button, a {
 
 .site-nav.is-scrolled {
   padding: 0.8rem 0;
-  background: rgba(7, 9, 8, 0.78);
+  background: rgba(7, 9, 8, 0.92);
   border-bottom-color: var(--line);
-  backdrop-filter: blur(16px);
 }
 
 .nav-inner {
@@ -276,8 +266,7 @@ button, a {
   min-height: min(82svh, 840px);
   border: 1px solid rgba(233, 237, 230, 0.21);
   border-radius: 3px;
-  background: linear-gradient(110deg, rgba(11, 15, 14, 0.76) 0%, rgba(11, 15, 14, 0.44) 55%, rgba(11, 15, 14, 0.68) 100%);
-  backdrop-filter: blur(4px);
+  background: linear-gradient(110deg, rgba(11, 15, 14, 0.74) 0%, rgba(11, 15, 14, 0.34) 55%, rgba(11, 15, 14, 0.64) 100%);
   box-shadow: 0 50px 160px rgba(0, 0, 0, 0.68);
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -397,8 +386,7 @@ button, a {
   top: 0;
   color: var(--ember);
   opacity: 0.26;
-  transform: translate3d(8px, 0, 0);
-  filter: blur(1.4px);
+  transform: translate3d(6px, 0, 0);
   pointer-events: none;
   user-select: none;
 }
@@ -1177,7 +1165,6 @@ button, a {
   inset: 0;
   z-index: 200;
   background: rgba(7, 9, 8, 0.94);
-  backdrop-filter: blur(12px);
   display: grid;
   place-items: center;
   padding: 24px;

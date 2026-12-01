@@ -99,17 +99,6 @@ export default function App() {
         .from('.hero-foot-item', { y: 12, stagger: 0.05, duration: 0.45 }, '-=0.3')
         .from('.hero-aside, .hero-peek', { y: 16, stagger: 0.08, duration: 0.55 }, '-=0.4');
 
-      gsap.to('.hero-shell', {
-        scale: 1.03,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.7,
-        },
-      });
-
       gsap.from('.coda-inner', {
         y: 36,
         duration: 0.85,
@@ -130,7 +119,6 @@ export default function App() {
 
   return (
     <main className="echo-vale-theme">
-      <div className="noise" aria-hidden="true" />
 
       {/* Fixed Minimalist Top Navigation */}
       <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
@@ -161,7 +149,7 @@ export default function App() {
       <section ref={heroRef} className="echo-hero" id="home">
         <img className="hero-sleigh-bg" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
         <div className="hero-bg-scrim" aria-hidden="true" />
-        <ParticleField density={1200} />
+        <ParticleField density={450} />
 
         <div className="hero-shell">
           <div className="hero-gridlines" aria-hidden="true" />

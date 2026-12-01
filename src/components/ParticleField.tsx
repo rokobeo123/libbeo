@@ -13,13 +13,15 @@ export function ParticleField({ density = 1200 }: Props) {
     let renderer: THREE.WebGLRenderer | null = null;
     let frame = 0;
     let observer: ResizeObserver | null = null;
+    let visObserver: IntersectionObserver | null = null;
+    let isVisible = true;
     let onPointerMove: ((e: MouseEvent) => void) | null = null;
     let geometry: THREE.BufferGeometry | null = null;
     let material: THREE.ShaderMaterial | null = null;
 
     try {
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(1);
       renderer.setSize(element.clientWidth, element.clientHeight);
       renderer.setClearColor(0x000000, 0);
       element.appendChild(renderer.domElement);
@@ -138,8 +140,12 @@ export function ParticleField({ density = 1200 }: Props) {
       let elapsed = 0;
       let previous = performance.now();
 
+      visObserver = new IntersectionObserver(([entry]) => { isVisible = entry.isIntersecting; }, { threshold: 0.01 });
+      visObserver.observe(element);
+
       const draw = (now: number) => {
         frame = requestAnimationFrame(draw);
+        if (!isVisible || document.hidden) { previous = now; return; }
         const delta = Math.min((now - previous) / 1000, 0.05);
         previous = now;
 
@@ -161,6 +167,7 @@ export function ParticleField({ density = 1200 }: Props) {
       cancelAnimationFrame(frame);
       if (onPointerMove) window.removeEventListener('pointermove', onPointerMove);
       if (observer) observer.disconnect();
+      if (visObserver) visObserver.disconnect();
       if (geometry) geometry.dispose();
       if (material) material.dispose();
       if (renderer) {
