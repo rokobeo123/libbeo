@@ -36,15 +36,15 @@ export function MemoryJourney({ onOpen }: Props) {
   let photoIndex = 0;
 
   return (
-    <section ref={root} className="journey echo-journey" aria-label="Hành trình ký ức Libreria Mùa 8">
+    <section id="journey" ref={root} className="journey echo-journey" aria-label="Hành trình ký ức Dệt Sắc Đan Mây">
       <div className="journey-track-header">
         <div className="header-badge">
           <span className="dot" />
-          <span>KÝ ỨC MÙA 8 // DỆT SẮC ĐAN MÂY</span>
+          <span className="micro">KÝ ỨC MÙA 8 // DỆT SẮC ĐAN MÂY</span>
         </div>
-        <div className="header-cue">
-          <span>CUỘN ĐỂ KHÁM PHÁ CÁC ĐIỂM DỪNG</span>
-          <i>→</i>
+        <div className="header-cue micro">
+          <span className="progress-line" aria-hidden="true" />
+          <span>CUỘN ĐỂ KHÁM PHÁ CÁC ĐIỂM DỪNG →</span>
         </div>
       </div>
 
@@ -57,46 +57,43 @@ export function MemoryJourney({ onOpen }: Props) {
 
               return (
                 <div className="echo-stop-group" key={stop.id}>
-                  {/* Stop Introduction Header Card */}
                   <div className="echo-stop-card intro-card">
-                    <div className="stop-badge">
+                    <div className="stop-badge micro">
                       <span className="letter">{letter}</span>
                       <span className="date">{stop.date}</span>
                     </div>
-                    <h3 className="stop-title">{stop.title}</h3>
+                    <h2 className="stop-title">{stop.title}</h2>
                     <p className="stop-desc">{chapter.introduction}</p>
-                    <a className="echo-link" href={stop.source} target="_blank" rel="noreferrer">
-                      Xem bài viết nhật ký ↗
+                    <a className="stop-link micro" href={stop.source} target="_blank" rel="noreferrer">
+                      XEM NHẬT KÝ GỐC ↗
                     </a>
                   </div>
 
-                  {/* Photo Cards */}
-                  {stopPhotos.map((photo) => {
+                  {stopPhotos.map((photo, pIdx) => {
                     const currentIndex = photoIndex++;
+                    const isEven = (pIdx + 1) % 2 === 0;
                     return (
-                      <figure className="echo-stop-card photo-card" key={photo.id}>
-                        <button
-                          className="card-media-button"
-                          type="button"
-                          onClick={() => onOpen(currentIndex)}
-                          aria-label={`Phóng to ảnh: ${photo.alt}`}
-                        >
+                      <button
+                        key={photo.id}
+                        type="button"
+                        className={`echo-stop-card photo-card ${isEven ? 'is-staggered' : ''}`}
+                        onClick={() => onOpen(currentIndex)}
+                        aria-label={`Mở ảnh ${currentIndex + 1}: ${photo.alt}`}
+                      >
+                        <div className="photo-wrapper">
                           <img
                             src={photo.src}
                             alt={photo.alt}
                             style={{ objectPosition: photo.focalPoint }}
                             loading="lazy"
                           />
-                          <div className="card-glass-glow" aria-hidden="true" />
-                          <div className="card-zoom-badge">
-                            <span>PHÓNG TO ⤢</span>
-                          </div>
-                        </button>
-                        <figcaption className="card-caption">
-                          <span className="caption-tag">KÝ ỨC {String(currentIndex + 1).padStart(2, '0')}</span>
-                          <span className="caption-sub">{stop.title}</span>
-                        </figcaption>
-                      </figure>
+                          <div className="photo-scrim" />
+                        </div>
+                        <div className="photo-meta micro">
+                          <span>KÝ ỨC {String(currentIndex + 1).padStart(2, '0')}</span>
+                          <span>PHÓNG TO ↗</span>
+                        </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -104,16 +101,6 @@ export function MemoryJourney({ onOpen }: Props) {
             })}
           </div>
         ))}
-
-        {/* Closing Breath Card */}
-        <div className="echo-stop-card breath-card" aria-hidden="true">
-          <div className="breath-icon">✳</div>
-          <p>
-            Và những điều ấm áp<br />
-            <em>vẫn đang được viết tiếp…</em>
-          </p>
-          <span>TIẾP NỐI BẰNG LỜI TRI ÂN</span>
-        </div>
       </div>
     </section>
   );
