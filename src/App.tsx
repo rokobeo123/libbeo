@@ -112,16 +112,7 @@ export default function App() {
 
       {/* Framed Portal Hero with Full-Bleed Christmas Video Background */}
       <section ref={heroRef} className="echo-hero" id="home">
-        <video
-          className="hero-sleigh-bg"
-          src="/videos/christmas-bg.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-        />
+        <img className="hero-sleigh-bg" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
         <div className="hero-bg-scrim" aria-hidden="true" />
         <ParticleField density={380} />
 
@@ -343,7 +334,7 @@ export default function App() {
                 <span className="micro footer-col-title">MÙA LỄ HỘI</span>
                 <span>Libreria Project Mùa 8</span>
                 <span className="text-gold">✦ 24.12 · MERRY CHRISTMAS</span>
-                <span>21°01′ N // 105°51′ E</span>
+                <a href="https://tenor.com/view/merry-christmas-santa-claus-reindeer-sleigh-gif-15172082" target="_blank" rel="noreferrer">Background GIF: Tenor ↗</a>
               </div>
             </div>
 
