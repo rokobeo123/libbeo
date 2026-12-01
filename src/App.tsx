@@ -3,10 +3,11 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
-const ParticleField = lazy(() => import('./components/ParticleField').then((module) => ({ default: module.ParticleField })));
-const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((module) => ({ default: module.MemoryJourney })));
-const PhotoLightbox = lazy(() => import('./components/PhotoLightbox').then((module) => ({ default: module.PhotoLightbox })));
-const VisualFallback = () => <div className="visual-fallback" aria-hidden="true" />;
+import { ParticleField } from './components/ParticleField';
+
+const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
+const PhotoLightbox = lazy(() => import('./components/PhotoLightbox').then((m) => ({ default: m.PhotoLightbox })));
+
 const useSmoothScroll = import.meta.env.VITE_DISABLE_MOTION !== '1';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,31 +15,45 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   if (useSmoothScroll) useLenis();
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
-  const intro = useRef<HTMLElement>(null);
-  const coda = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const codaRef = useRef<HTMLElement>(null);
+
   const closeLightbox = useCallback(() => setActivePhoto(null), []);
   const stepLightbox = useCallback((direction: number) => {
-    setActivePhoto((current) => current === null ? null : (current + direction + memories.length) % memories.length);
+    setActivePhoto((current) => (current === null ? null : (current + direction + memories.length) % memories.length));
   }, []);
+
+  const scrollToJourney = () => {
+    const journeyEl = document.querySelector('.journey');
+    if (journeyEl) {
+      journeyEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   useLayoutEffect(() => {
     const context = gsap.context(() => {
-      const opening = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      opening.fromTo('.intro-kicker', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9 })
-        .fromTo('.intro-title span', { yPercent: 115, rotateX: -18 }, { yPercent: 0, rotateX: 0, duration: 1.25, stagger: 0.13 }, '-=.55')
-        .fromTo('.intro-subtitle, .intro-note', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.15 }, '-=.48');
-      gsap.fromTo('.intro-sleigh', { xPercent: -125, y: 28, opacity: 0 }, { xPercent: 0, y: 0, opacity: 0.94, duration: 2.2, ease: 'power3.out', delay: 0.7 });
-      gsap.fromTo('.intro-content', { yPercent: 0, scale: 1, opacity: 1 }, {
-        yPercent: -12, scale: 0.94, opacity: 0.15, ease: 'none',
-        scrollTrigger: { trigger: intro.current, start: 'top top', end: 'bottom top', scrub: 0.8 },
+      // Echo Vale entrance animation
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out', duration: 0.7 } });
+      tl.from('.echo-overline', { y: 10, duration: 0.5 })
+        .from('.hero-heading span', { yPercent: 40, stagger: 0.08, duration: 0.6 }, '-=0.3')
+        .from('.hero-description', { y: 10, duration: 0.5 }, '-=0.3')
+        .from('.echo-tracker-item', { y: 12, stagger: 0.06, duration: 0.5 }, '-=0.3')
+        .from('.portal-frame', { scale: 0.95, duration: 0.8 }, '-=0.5');
+
+      // Parallax scroll on hero content
+      gsap.to('.hero-content', {
+        y: -50,
+        opacity: 0.3,
+        ease: 'none',
+        scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: 0.7 },
       });
-      gsap.fromTo('.coda-content', { opacity: 0, y: 52 }, {
-        opacity: 1, y: 0, ease: 'none',
-        scrollTrigger: { trigger: coda.current, start: 'top 70%', end: 'center center', scrub: 0.9 },
-      });
-      gsap.fromTo('.credit-line', { opacity: 0, y: 24 }, {
-        opacity: 1, y: 0, stagger: 0.16, ease: 'power2.out',
-        scrollTrigger: { trigger: coda.current, start: 'center center', end: 'bottom bottom', scrub: 0.75 },
+
+      // Coda entrance
+      gsap.from('.coda-inner', {
+        opacity: 0,
+        y: 40,
+        duration: 0.9,
+        scrollTrigger: { trigger: codaRef.current, start: 'top 75%', end: 'center center', scrub: 0.8 },
       });
     });
     return () => context.revert();
@@ -51,56 +66,133 @@ export default function App() {
   }, []);
 
   const currentPhoto = activePhoto === null ? null : memories[activePhoto];
+
   return (
-    <main>
+    <main className="echo-vale-theme">
       <div className="film-grain" aria-hidden="true" />
-      <header className="masthead"><a href="#home" aria-label="Libreria Project Mùa 8">LIBRERIA <span>PROJECT</span></a><span>MÙA 8 <i>·</i> THƯ GỬI MÙA ĐÔNG</span></header>
 
-      <section ref={intro} className="intro" id="home">
-        <Suspense fallback={<VisualFallback />}><ParticleField density={1150} /></Suspense>
-        <div className="intro-orbit orbit-one" /><div className="intro-orbit orbit-two" />
-        <img className="intro-sleigh" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
-        <div className="intro-content">
-          <p className="intro-kicker"><span className="tiny-star">✳</span> MỘT LỜI NHẮN GỬI, GIỮA MÙA ĐÔNG</p>
-          <h1 className="intro-title"><span>Những trang</span><span className="title-second">đầy <em>ánh sáng.</em></span></h1>
-          <p className="intro-subtitle">Một mùa trao đi, và những điều ấm áp còn ở lại.</p>
-          <p className="intro-note">LỜI TRI ÂN & CHÚC GIÁNG SINH <i>·</i> LIBRERIA PROJECT MÙA 8</p>
+      {/* Top Header */}
+      <header className="echo-masthead">
+        <a href="#home" className="brand-logo" aria-label="Libreria Project Mùa 8">
+          LIBRERIA <span>PROJECT</span>
+        </a>
+        <div className="masthead-badge">
+          <span>MÙA 8 // DỆT SẮC ĐAN MÂY</span>
         </div>
-        <div className="scroll-cue"><span>CUỘN ĐỂ MỞ TRANG</span><i /></div>
-        <div className="intro-coordinate">21°01′ N<br />105°51′ E</div>
-      </section>
+      </header>
 
-      <section className="interlude">
-        <span className="interlude-mark">01 — 02</span>
-        <p>Có những món quà<br />không nằm trong <em>hộp giấy.</em></p>
-        <span className="interlude-foot">CHÚNG MÌNH ĐÃ TÌM THẤY CHÚNG TRONG NHỮNG TRANG SÁCH</span>
-      </section>
+      {/* Echo Vale Landing Hero */}
+      <section ref={heroRef} className="echo-hero" id="home">
+        <ParticleField density={1400} />
 
-      <Suspense fallback={<section className="journey journey-fallback"><div className="fallback-memory"><span>DỆT SẮC ĐAN MÂY</span><h2>Những trang<br />đã đi qua.</h2>{memories.map((photo) => <img key={photo.id} src={photo.src} alt={photo.alt} loading="lazy" />)}<img src={groupPhoto.src} alt={groupPhoto.alt} loading="lazy" /></div></section>}><MemoryJourney onOpen={setActivePhoto} /></Suspense>
+        <img className="hero-sleigh" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
 
-      <section className="chapter-bridge" aria-label="Một lời cảm ơn">
-        <Suspense fallback={<VisualFallback />}><ParticleField density={420} warm /></Suspense>
-        <div className="bridge-content"><span>MỘT ĐIỀU MUỐN GIỮ LẠI</span><p>Đằng sau mỗi trang sách<br />là <em>một người đã ở đó.</em></p><i>✳</i></div>
-      </section>
+        <div className="echo-hero-container">
+          {/* Left Column: Typography & Narrative */}
+          <div className="hero-content">
+            <div className="echo-overline">
+              <span className="dash">——</span> FIELD / MEMORIES — DỆT SẮC ĐAN MÂY
+            </div>
 
-      <section className="coda" ref={coda}>
-        <Suspense fallback={<VisualFallback />}><ParticleField density={1050} warm /></Suspense>
-        <div className="coda-halo" />
-        <div className="coda-content">
-          <span className="coda-eyebrow">GỬI NHỮNG NGƯỜI ĐÃ CÙNG VIẾT NÊN MÙA NÀY</span>
-          <h2 className="coda-title">Cảm ơn vì<br /><em>đã cùng ở đây.</em></h2>
-          <div className="credits">
-            <p className="credit-line">Gửi các em nhỏ — mong những trang sách luôn mở ra những chân trời mới.</p>
-            <p className="credit-line">Gửi thầy cô, gia đình và những người đã đón Libreria bằng sự dịu dàng.</p>
-            <p className="credit-line">Gửi từng thành viên đã góp một điều nhỏ bé để làm nên điều có ý nghĩa.</p>
+            <h1 className="hero-heading">
+              <span>DỆT SẮC</span>
+              <span className="text-glow">ĐAN MÂY.</span>
+            </h1>
+
+            <p className="hero-description">
+              Gom nhặt những nụ cười, trang sách và sắc màu ấm áp gửi trao đến các em nhỏ vùng cao trước thềm mùa đông lạnh.
+            </p>
+
+            {/* Echo Vale 4-Column Chapters Tracker */}
+            <div className="echo-tracker">
+              <button type="button" className="echo-tracker-item" onClick={scrollToJourney}>
+                <span className="tracker-id">A</span>
+                <span className="tracker-name">Trần Quốc Toản</span>
+                <span className="tracker-desc">07.10 — Khởi hành trang sách giữa ngàn sương mây.</span>
+              </button>
+              <button type="button" className="echo-tracker-item" onClick={scrollToJourney}>
+                <span className="tracker-id">B</span>
+                <span className="tracker-name">Lớp học bừng sáng</span>
+                <span className="tracker-desc">08.10 — Nụ cười rạng rỡ và những cánh tay bé nhỏ giơ cao.</span>
+              </button>
+              <button type="button" className="echo-tracker-item" onClick={scrollToJourney}>
+                <span className="tracker-id">C</span>
+                <span className="tracker-name">Vĩnh Phúc</span>
+                <span className="tracker-desc">16.10 — Hơi ấm kết nối cùng những món quà chan chứa.</span>
+              </button>
+              <button type="button" className="echo-tracker-item" onClick={scrollToJourney}>
+                <span className="tracker-id">D</span>
+                <span className="tracker-name">Sum vầy</span>
+                <span className="tracker-desc">Đồng lòng — Khung hình tập thể lưu giữ trọn vẹn yêu thương.</span>
+              </button>
+            </div>
           </div>
-          <p className="christmas-wish">Chúc bạn một mùa Giáng sinh ấm lành,<br />và một năm mới đầy những câu chuyện đẹp.</p>
-          <span className="coda-signoff">VỚI TẤT CẢ SỰ BIẾT ƠN <i>✳</i> LIBRERIA PROJECT MÙA 8</span>
+
+          {/* Right Column: Architectural Glowing Portal */}
+          <div className="portal-frame" aria-hidden="true">
+            <div className="portal-ring portal-ring-outer" />
+            <div className="portal-ring portal-ring-inner" />
+            <div className="portal-window">
+              <img src="/images/tran-quoc-toan-01.jpg" alt="" className="portal-bg" />
+              <div className="portal-glass-overlay" />
+              <div className="portal-center-cross" />
+            </div>
+            <div className="portal-caption">
+              <span>21°01′ N // 105°51′ E</span>
+              <span>SUSPENDED MEMORY</span>
+            </div>
+          </div>
         </div>
-        <div className="coda-baseline"><span>MỖI TRANG SÁCH, MỘT CHÂN TRỜI.</span><span>HẾT MỘT CHƯƠNG <i>·</i> CHƯA HẾT CÂU CHUYỆN</span></div>
+
+        {/* Scroll Cue Indicator */}
+        <div className="echo-scroll-cue">
+          <span>SCROLL TO ENTER</span>
+          <span className="arrow-down">↓</span>
+        </div>
       </section>
-      <footer className="footer"><span>LIBRERIA PROJECT <i>·</i> MÙA 8</span><span>MỘT KỶ NIỆM ĐƯỢC GIỮ LẠI BẰNG TÌNH YÊU.</span><a href="https://tenor.com/view/merry-christmas-santa-claus-reindeer-sleigh-gif-15172082" target="_blank" rel="noreferrer">GIF: Tenor</a></footer>
-      <Suspense fallback={null}><PhotoLightbox photo={currentPhoto} onClose={closeLightbox} onStep={stepLightbox} /></Suspense>
+
+      {/* Horizontal Journey Scroller */}
+      <Suspense fallback={<div className="journey-fallback" />}>
+        <MemoryJourney onOpen={setActivePhoto} />
+      </Suspense>
+
+      {/* Coda & Finale Section */}
+      <section ref={codaRef} className="echo-coda">
+        <div className="coda-inner">
+          <figure className="echo-group-showcase">
+            <img src={groupPhoto.src} alt={groupPhoto.alt} loading="lazy" />
+            <div className="showcase-caption">
+              <span>LIBRERIA PROJECT MÙA 8</span>
+              <h3>CÙNG NHAU, DỆT NÊN MỘT MÙA YÊU THƯƠNG.</h3>
+            </div>
+          </figure>
+
+          <div className="coda-narrative">
+            <h2 className="coda-title">Cảm ơn vì <em>đã cùng ở đây.</em></h2>
+            <div className="coda-credits">
+              <p>Gửi các em nhỏ — mong những trang sách luôn mở ra những chân trời mới.</p>
+              <p>Gửi thầy cô, gia đình và những tấm lòng thơm thảo đã đón Libreria bằng sự dịu dàng.</p>
+              <p>Gửi từng tình nguyện viên đã góp một đốm lửa nhỏ để sưởi ấm mùa đông.</p>
+            </div>
+            <p className="coda-wish">
+              Chúc bạn một mùa Giáng sinh an lành,<br />và một năm mới đầy những câu chuyện đẹp.
+            </p>
+          </div>
+        </div>
+
+        <footer className="echo-footer">
+          <span>LIBRERIA PROJECT <i>·</i> MÙA 8</span>
+          <span>MỘT KỶ NIỆM ĐƯỢC GIỮ LẠI BẰNG TÌNH YÊU.</span>
+          <a href="https://tenor.com/view/merry-christmas-santa-claus-reindeer-sleigh-gif-15172082" target="_blank" rel="noreferrer">
+            GIF: Tenor
+          </a>
+        </footer>
+      </section>
+
+      {/* Interactive Lightbox */}
+      <Suspense fallback={null}>
+        <PhotoLightbox photo={currentPhoto} onClose={closeLightbox} onStep={stepLightbox} />
+      </Suspense>
     </main>
   );
 }
