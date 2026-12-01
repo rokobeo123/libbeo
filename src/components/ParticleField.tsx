@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 type Props = { density?: number };
 
-export function ParticleField({ density = 1200 }: Props) {
+export function ParticleField({ density = 380 }: Props) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,20 +36,13 @@ export function ParticleField({ density = 1200 }: Props) {
       const warmths = new Float32Array(density);
 
       for (let i = 0; i < density; i += 1) {
-        const isPortalRegion = Math.random() < 0.35;
-        if (isPortalRegion) {
-          positions[i * 3] = (Math.random() - 0.5) * 12 + 4.5;
-          positions[i * 3 + 1] = (Math.random() - 0.5) * 10 + 1.0;
-          positions[i * 3 + 2] = (Math.random() - 0.5) * 14;
-          warmths[i] = 0.7 + Math.random() * 0.3;
-        } else {
-          positions[i * 3] = (Math.random() - 0.5) * 32;
-          positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
-          positions[i * 3 + 2] = (Math.random() - 0.5) * 22;
-          warmths[i] = Math.random() * 0.35;
-        }
+        positions[i * 3] = (Math.random() - 0.5) * 32;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 18;
+        // Mix crisp winter snow (0.0-0.25) with warm Christmas candlelight gold (0.75-1.0)
+        warmths[i] = Math.random() < 0.38 ? 0.75 + Math.random() * 0.25 : Math.random() * 0.22;
         phases[i] = Math.random() * Math.PI * 2;
-        scales[i] = 0.6 + Math.random() * 1.8;
+        scales[i] = 0.7 + Math.random() * 1.9;
       }
 
       geometry = new THREE.BufferGeometry();
@@ -77,20 +70,22 @@ export function ParticleField({ density = 1200 }: Props) {
 
           void main() {
             vec3 p = position;
-            p.x += sin(uTime * 0.12 + aPhase + p.y * 0.1) * 0.45;
-            p.y += cos(uTime * 0.16 + aPhase + p.x * 0.08) * 0.35;
-            p.z += sin(uTime * 0.08 + aPhase) * 0.5;
+            // Gentle winter snowfall + subtle horizontal sway
+            float fallSpeed = 0.55 + aScale * 0.18;
+            p.y = mod(p.y - uTime * fallSpeed + 10.0, 20.0) - 10.0;
+            p.x += sin(uTime * 0.45 + aPhase + p.y * 0.25) * 0.42;
 
-            p.x += uMouse.x * (1.2 + aScale * 0.4);
-            p.y += uMouse.y * (0.8 + aScale * 0.3);
+            p.x += uMouse.x * (0.9 + aScale * 0.25);
+            p.y += uMouse.y * (0.6 + aScale * 0.2);
 
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_Position = projectionMatrix * mv;
 
             float pointSize = (aScale * 18.0) / -mv.z;
-            gl_PointSize = clamp(pointSize, 1.2, 5.5);
+            gl_PointSize = clamp(pointSize, 1.4, 5.2);
 
-            vAlpha = 0.2 + 0.65 * (0.5 + 0.5 * sin(uTime * 0.45 + aPhase));
+            float edgeFade = smoothstep(10.0, 7.5, abs(p.y));
+            vAlpha = edgeFade * (0.28 + 0.55 * (0.5 + 0.5 * sin(uTime * 0.65 + aPhase)));
             vWarmth = aWarmth;
           }
         `,
@@ -106,9 +101,9 @@ export function ParticleField({ density = 1200 }: Props) {
             float core = smoothstep(0.5, 0.0, dist);
             float alpha = core * core * vAlpha;
 
-            vec3 coolColor = vec3(0.72, 0.82, 0.88);
-            vec3 warmColor = vec3(1.0, 0.62, 0.28);
-            vec3 color = mix(coolColor, warmColor, vWarmth);
+            vec3 snowColor = vec3(0.92, 0.96, 1.0);
+            vec3 goldColor = vec3(0.98, 0.76, 0.42);
+            vec3 color = mix(snowColor, goldColor, vWarmth);
 
             gl_FragColor = vec4(color, alpha);
           }
@@ -122,8 +117,8 @@ export function ParticleField({ density = 1200 }: Props) {
       const mouseCurrent = new THREE.Vector2(0, 0);
 
       onPointerMove = (e: MouseEvent) => {
-        mouseTarget.x = (e.clientX / window.innerWidth - 0.5) * 1.6;
-        mouseTarget.y = -(e.clientY / window.innerHeight - 0.5) * 1.6;
+        mouseTarget.x = (e.clientX / window.innerWidth - 0.5) * 1.4;
+        mouseTarget.y = -(e.clientY / window.innerHeight - 0.5) * 1.4;
       };
       window.addEventListener('pointermove', onPointerMove, { passive: true });
 
@@ -136,23 +131,31 @@ export function ParticleField({ density = 1200 }: Props) {
       observer = new ResizeObserver(resize);
       observer.observe(element);
 
+      visObserver = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+        },
+        { threshold: 0.01 }
+      );
+      visObserver.observe(element);
+
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let elapsed = 0;
       let previous = performance.now();
 
-      visObserver = new IntersectionObserver(([entry]) => { isVisible = entry.isIntersecting; }, { threshold: 0.01 });
-      visObserver.observe(element);
-
       const draw = (now: number) => {
         frame = requestAnimationFrame(draw);
-        if (!isVisible || document.hidden) { previous = now; return; }
+        if (!isVisible || document.hidden) {
+          previous = now;
+          return;
+        }
         const delta = Math.min((now - previous) / 1000, 0.05);
         previous = now;
 
         if (!motion.matches && material) {
           elapsed += delta;
           material.uniforms.uTime.value = elapsed;
-          mouseCurrent.lerp(mouseTarget, 0.04);
+          mouseCurrent.lerp(mouseTarget, 0.05);
           material.uniforms.uMouse.value.copy(mouseCurrent);
         }
 

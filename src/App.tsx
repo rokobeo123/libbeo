@@ -95,7 +95,7 @@ export default function App() {
 
           <nav className="nav-links" aria-label="Điều hướng chính">
             <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>LỜI CHÚC</a>
-            <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>TINH THẦN</a>
+            <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>GIÁNG SINH</a>
             <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>DỆT SẮC ĐAN MÂY</a>
             <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
             <button
@@ -103,32 +103,41 @@ export default function App() {
               className="nav-cta"
               onClick={() => scrollToSection('#coda')}
             >
-              <span className="micro">MERRY CHRISTMAS</span>
+              <span className="micro">✦ MERRY CHRISTMAS</span>
               <span className="cta-dot" aria-hidden="true" />
             </button>
           </nav>
         </div>
       </header>
 
-      {/* Framed Portal Hero with Full-Bleed Santa Sleigh GIF Background */}
+      {/* Framed Portal Hero with Full-Bleed Christmas Video Background */}
       <section ref={heroRef} className="echo-hero" id="home">
-        <img className="hero-sleigh-bg" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
+        <video
+          className="hero-sleigh-bg"
+          src="/videos/christmas-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="hero-bg-scrim" aria-hidden="true" />
-        <ParticleField density={450} />
+        <ParticleField density={380} />
 
         <div className="hero-shell">
           <div className="hero-gridlines" aria-hidden="true" />
 
           {/* Card Internal Topbar */}
           <div className="hero-topbar">
-            <span className="micro">WINTER LOG / MÙA 8</span>
+            <span className="micro">DEC 2026 // GIÁNG SINH AN LÀNH</span>
             <div className="hero-topbar-links">
               <button type="button" onClick={() => scrollToSection('#intro')}>LỜI CHÚC</button>
               <button type="button" onClick={() => scrollToSection('#places')}>DỆT SẮC ĐAN MÂY</button>
               <button type="button" onClick={() => scrollToSection('#journey')}>SỰ KIỆN</button>
               <button type="button" onClick={() => scrollToSection('#coda')}>SUM VẦY</button>
             </div>
-            <span className="micro">21° N / 105° E</span>
+            <span className="micro text-gold">✦ 24.12 · NOEL</span>
           </div>
 
           {/* Giant Background Watermark */}
@@ -137,7 +146,7 @@ export default function App() {
           {/* Left Hero Copy */}
           <div className="hero-copy">
             <div className="eyebrow micro">
-              LIBRERIA PROJECT · MÙA 8 — MERRY CHRISTMAS
+              LIBRERIA PROJECT · MÙA 8 — GIÁNG SINH 2026
             </div>
 
             <h1 className="hero-heading echo-title">
@@ -152,7 +161,7 @@ export default function App() {
             </h1>
 
             <p className="hero-description">
-              Gửi lời chúc Giáng sinh an lành và ấm áp đến đại gia đình Libreria — cùng nhau mở lại cuốn lưu bút mùa đông và các sự kiện ký ức của Mùa 8.
+              Chúc đại gia đình Libreria một mùa Giáng sinh an lành, ấm áp ánh đèn và tràn ngập niềm vui sum vầy — cùng nhau lật mở những trang ký ức đẹp của Mùa 8.
             </p>
           </div>
 
@@ -169,7 +178,7 @@ export default function App() {
             </button>
             <div className="hero-aside-meta micro">
               <span>DỆT SẮC ĐAN MÂY</span>
-              <span>MÙA 8</span>
+              <span className="text-gold">✦ MÙA 8</span>
             </div>
           </aside>
         </div>
@@ -186,32 +195,32 @@ export default function App() {
         </button>
       </section>
 
-      {/* Section 1: Intro Editorial Statement */}
+      {/* Section 1: Intro Editorial Christmas Greeting */}
       <section id="intro" className="intro section-pad">
         <div className="shell intro-grid">
-          <div className="eyebrow micro">LỜI CHÚC MÙA ĐÔNG</div>
+          <div className="eyebrow micro">✦ LỜI CHÚC GIÁNG SINH</div>
           <div className="intro-content">
             <h2 className="intro-headline">
-              MỘT MÙA GIÁNG SINH AN LÀNH.{' '}
-              <span className="text-ember">MỘT HÀNH TRÌNH ĐÁNG NHỚ.</span>
+              GIÁNG SINH AN LÀNH.{' '}
+              <span className="text-ember">MÙA ĐÔNG ẤM ÁP TÌNH THƯƠNG.</span>
             </h2>
             <p className="intro-note">
-              Giữa những ngày cuối năm se lạnh, trang lưu bút này gửi lời tri ân tới từng thành viên, thầy cô và các em nhỏ đã đồng hành cùng Libreria Project Mùa 8 qua từng sự kiện — khởi đầu với Dệt Sắc Đan Mây.
+              Khi chuông Giáng sinh ngân vang giữa tiết trời se lạnh cuối năm, trang lưu bút này gửi lời chúc bình an và tri ân sâu sắc tới từng thành viên, thầy cô và các em nhỏ đã cùng Libreria Project Mùa 8 tạo nên những kỷ niệm rực rỡ.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Section 2: 3-Column Spirit Grid */}
+      {/* Section 2: 3-Column Christmas Spirit Grid */}
       <section id="method" className="features section-pad">
         <div className="shell">
           <div className="section-head">
             <div>
-              <div className="eyebrow micro">TINH THẦN MÙA 8</div>
-              <h2 className="section-title">ĐƯỢC DỆT NÊN TỪ NHỮNG ĐIỀU GIẢN DỊ.</h2>
+              <div className="eyebrow micro">✦ TINH THẦN GIÁNG SINH MÙA 8</div>
+              <h2 className="section-title">NHỮNG MÓN QUÀ TỪ TRÁI TIM.</h2>
             </div>
             <p className="section-lead">
-              Mỗi sự kiện của Libreria không chỉ mang theo sách vở, mà còn gói ghém sự lắng nghe, lòng kiên nhẫn và niềm vui sum vầy dịp Giáng sinh.
+              Mỗi sự kiện của Libreria là một ngọn nến nhỏ góp phần thắp sáng mùa đông — mang theo tri thức, sự lắng nghe và hơi ấm sẻ chia.
             </p>
           </div>
 
@@ -219,37 +228,37 @@ export default function App() {
             <article className="feature-card">
               <div className="feature-symbol" aria-hidden="true">
                 <span className="symbol-ring" />
-                <span className="symbol-core">01</span>
+                <span className="symbol-core">✦ 01</span>
               </div>
-              <div className="feature-meta micro">01 / TRANG SÁCH</div>
-              <h3>MANG TRI THỨC</h3>
-              <p>Góp nhặt từng đầu sách hay, mở ra những chân trời mới cho các em nhỏ vùng cao trước thềm năm mới.</p>
+              <div className="feature-meta micro">01 / QUÀ TẶNG TRI THỨC</div>
+              <h3>MANG TRANG SÁCH MỚI</h3>
+              <p>Góp nhặt từng đầu sách hay như món quà Giáng sinh sớm, mở ra những chân trời mới cho các em nhỏ.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-symbol" aria-hidden="true">
                 <span className="symbol-ring" />
-                <span className="symbol-core">02</span>
+                <span className="symbol-core">✦ 02</span>
               </div>
-              <div className="feature-meta micro">02 / HƠI ẤM</div>
+              <div className="feature-meta micro">02 / ĐÊM ĐÔNG ẤM ÁP</div>
               <h3>SẺ CHIA YÊU THƯƠNG</h3>
-              <p>Những phần quà nhỏ, cái nắm tay và ánh mắt rạng rỡ đủ sức sưởi ấm cả một mùa đông dài.</p>
+              <p>Những cái nắm tay, tiếng cười giòn tan và ánh mắt rạng rỡ đủ sức sưởi ấm cả một mùa lễ hội.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-symbol" aria-hidden="true">
                 <span className="symbol-ring" />
-                <span className="symbol-core">03</span>
+                <span className="symbol-core">✦ 03</span>
               </div>
-              <div className="feature-meta micro">03 / LƯU BÚT</div>
+              <div className="feature-meta micro">03 / LƯU BÚT GIÁNG SINH</div>
               <h3>KÝ ỨC MÙA 8</h3>
-              <p>Lưu giữ trọn vẹn từng sự kiện đáng nhớ như một món quà Giáng sinh dành riêng cho đại gia đình Libreria.</p>
+              <p>Gói ghém trọn vẹn các sự kiện — mở đầu bằng Dệt Sắc Đan Mây — thành kỷ vật mùa đông cho đại gia đình Libreria.</p>
             </article>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Light Sage-Stone Sticky Showcase — Event 01: Dệt Sắc Đan Mây (2 school stops) */}
+      {/* Section 3: Warm Winter Snow Sticky Showcase — Event 01: Dệt Sắc Đan Mây (2 school stops) */}
       <section id="places" className="showcase section-pad">
         <div className="shell showcase-layout">
           <div className="showcase-sticky">
@@ -285,26 +294,26 @@ export default function App() {
         <MemoryJourney onOpen={setActivePhoto} />
       </Suspense>
 
-      {/* Section 5: Coda & Echo Vale Footer */}
+      {/* Section 5: Coda & Echo Vale Christmas Footer */}
       <section ref={codaRef} id="coda" className="echo-coda">
         <div className="shell coda-inner">
           <figure className="echo-group-showcase">
             <img src={groupPhoto.src} alt={groupPhoto.alt} loading="lazy" />
             <div className="showcase-caption">
-              <span className="micro">MERRY CHRISTMAS · LIBRERIA MÙA 8</span>
-              <h3>CÙNG NHAU, LƯU GIỮ MỘT MÙA GIÁNG SINH ẤM ÁP.</h3>
+              <span className="micro text-gold">✦ MERRY CHRISTMAS · LIBRERIA MÙA 8</span>
+              <h3>CÙNG NHAU, ĐÓN MỘT MÙA GIÁNG SINH AN LÀNH & ẤM ÁP.</h3>
             </div>
           </figure>
 
           <div className="coda-narrative">
-            <div className="eyebrow micro">CODA // MERRY CHRISTMAS</div>
+            <div className="eyebrow micro">✦ CODA // MERRY CHRISTMAS</div>
             <h2 className="coda-heading">
               GIÁNG SINH AN LÀNH, <span className="text-ember">LIBRERIA MÙA 8.</span>
             </h2>
             <div className="coda-credits">
-              <p>Gửi các em nhỏ — mong những trang sách luôn mở ra những chân trời mới.</p>
+              <p>Gửi các em nhỏ — mong những trang sách luôn thắp sáng ước mơ trong mùa lễ hội.</p>
               <p>Gửi thầy cô, gia đình và những tấm lòng thơm thảo đã đón Libreria bằng sự dịu dàng.</p>
-              <p>Gửi từng tình nguyện viên đã góp một đốm lửa nhỏ để sưởi ấm mùa đông.</p>
+              <p>Gửi từng tình nguyện viên đã góp một đốm lửa nhỏ để sưởi ấm đêm đông.</p>
             </div>
           </div>
         </div>
@@ -317,11 +326,11 @@ export default function App() {
                   <span className="brand-mark" aria-hidden="true" />
                   <span className="micro">LIBRERIA PROJECT · MÙA 8</span>
                 </div>
-                <p>Một mùa Giáng sinh an lành và một năm mới đầy ắp những câu chuyện đẹp cùng đại gia đình Libreria.</p>
+                <p>Chúc đại gia đình Libreria một mùa Giáng sinh an lành và một năm mới đầy ắp những câu chuyện đẹp.</p>
               </div>
               <div className="footer-col">
                 <span className="micro footer-col-title">KHÁM PHÁ</span>
-                <a href="#intro">Lời chúc mùa đông</a>
+                <a href="#intro">Lời chúc Giáng sinh</a>
                 <a href="#method">Tinh thần Mùa 8</a>
                 <a href="#places">Dệt Sắc Đan Mây</a>
               </div>
@@ -331,18 +340,16 @@ export default function App() {
                 <a href="#coda">Khung hình tập thể</a>
               </div>
               <div className="footer-col">
-                <span className="micro footer-col-title">GHI NHẬN</span>
+                <span className="micro footer-col-title">MÙA LỄ HỘI</span>
                 <span>Libreria Project Mùa 8</span>
+                <span className="text-gold">✦ 24.12 · MERRY CHRISTMAS</span>
                 <span>21°01′ N // 105°51′ E</span>
-                <a href="https://tenor.com/view/merry-christmas-santa-claus-reindeer-sleigh-gif-15172082" target="_blank" rel="noreferrer">
-                  Background GIF: Tenor ↗
-                </a>
               </div>
             </div>
 
             <div className="footer-bottom micro">
               <span>© 2026 LIBRERIA PROJECT MÙA 8</span>
-              <span>MERRY CHRISTMAS // BUILT WITH WARMTH</span>
+              <span>MERRY CHRISTMAS // WARMTH & STORIES</span>
             </div>
           </div>
         </footer>

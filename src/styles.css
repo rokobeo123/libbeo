@@ -23,9 +23,11 @@
   --bone: #e9ede6;
   --mist: #a9b5b2;
   --line: rgba(233, 237, 230, 0.16);
-  --ember: #e44b3c;
-  --sage-light: #dfe4dd;
-  --sage-ink: #111513;
+  --ember: #d93829;
+  --gold: #e8b86d;
+  --pine: #0d1612;
+  --sage-light: #eae6dc;
+  --sage-ink: #101914;
   --sage-line: rgba(17, 21, 19, 0.22);
   --display: 'Unbounded', 'Manrope', sans-serif;
   --sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -100,6 +102,10 @@ button, a {
 
 .text-ember {
   color: var(--ember);
+}
+
+.text-gold {
+  color: var(--gold);
 }
 
 /* Noise disabled for 60fps compositor performance */
@@ -206,8 +212,8 @@ button, a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ember);
-  box-shadow: 0 0 18px var(--ember);
+  background: var(--gold);
+  box-shadow: 0 0 14px rgba(232, 184, 109, 0.85);
 }
 
 /* Framed Portal Hero with Full-Bleed Santa Sleigh GIF Background */
@@ -230,7 +236,7 @@ button, a {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.56;
+  opacity: 0.62;
   filter: saturate(1.06) contrast(1.05);
   pointer-events: none;
 }
@@ -344,7 +350,7 @@ button, a {
   font-weight: 500;
   line-height: 0.72;
   letter-spacing: -0.09em;
-  color: rgba(233, 237, 230, 0.08);
+  color: rgba(232, 184, 109, 0.09);
   pointer-events: none;
   user-select: none;
 }
@@ -627,7 +633,7 @@ button, a {
 
 /* Section 2: Features / Spirit */
 .features {
-  background: #090c0b;
+  background: linear-gradient(180deg, #090e0b 0%, var(--pine) 50%, #080b09 100%);
   border-top: 1px solid var(--line);
 }
 
