@@ -18,15 +18,15 @@
 }
 
 :root {
-  --ink: #070908;
-  --ink-2: #0d1110;
+  --ink: #14100f;
+  --ink-2: #1a1412;
   --bone: #e9ede6;
   --mist: #a9b5b2;
   --line: rgba(233, 237, 230, 0.16);
   --ember: #d93829;
   --gold: #e8b86d;
-  --pine: #0d1612;
-  --sage-light: #eae6dc;
+  --pine: #16221b;
+  --sage-light: #f4efe6;
   --sage-ink: #101914;
   --sage-line: rgba(17, 21, 19, 0.22);
   --display: 'Unbounded', 'Manrope', sans-serif;
@@ -236,8 +236,8 @@ button, a {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.62;
-  filter: saturate(1.06) contrast(1.05);
+  opacity: 1;
+  filter: brightness(1.08) saturate(1.12);
   pointer-events: none;
 }
 
@@ -245,9 +245,7 @@ button, a {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(7, 9, 8, 0.32) 0%, rgba(7, 9, 8, 0.78) 100%),
-    linear-gradient(180deg, rgba(7, 9, 8, 0.62) 0%, rgba(7, 9, 8, 0.28) 50%, rgba(7, 9, 8, 0.76) 100%);
+  background: radial-gradient(circle at 65% 45%, rgba(16, 12, 10, 0.05) 0%, rgba(16, 12, 10, 0.38) 100%);
   pointer-events: none;
 }
 
@@ -272,7 +270,7 @@ button, a {
   min-height: min(82svh, 840px);
   border: 1px solid rgba(233, 237, 230, 0.21);
   border-radius: 3px;
-  background: linear-gradient(110deg, rgba(11, 15, 14, 0.74) 0%, rgba(11, 15, 14, 0.34) 55%, rgba(11, 15, 14, 0.64) 100%);
+  background: linear-gradient(95deg, rgba(16, 12, 10, 0.56) 0%, rgba(16, 12, 10, 0.16) 50%, rgba(16, 12, 10, 0.06) 100%);
   box-shadow: 0 50px 160px rgba(0, 0, 0, 0.68);
   display: grid;
   grid-template-rows: auto 1fr;
@@ -409,7 +407,8 @@ button, a {
 .hero-description {
   font-size: clamp(0.85rem, 1.05vw, 1.02rem);
   line-height: 1.7;
-  color: rgba(233, 237, 230, 0.76);
+  color: rgba(255, 248, 240, 0.92);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
   max-width: 32rem;
   margin: 0;
 }
@@ -602,7 +601,7 @@ button, a {
 
 /* Section 1: Intro */
 .intro {
-  background: var(--ink);
+  background: radial-gradient(circle at 50% 0%, rgba(232, 184, 109, 0.11) 0%, transparent 65%), var(--ink);
   border-top: 1px solid var(--line);
 }
 
@@ -824,7 +823,7 @@ button, a {
 /* Section 4: Horizontal Living Atlas */
 .echo-journey {
   min-height: 100vh;
-  background: #080a09;
+  background: radial-gradient(circle at 20% 20%, rgba(217, 56, 41, 0.08) 0%, transparent 50%), #131110;
   border-top: 1px solid var(--line);
   position: relative;
   overflow: hidden;
@@ -1125,7 +1124,7 @@ button, a {
 
 /* Footer */
 .echo-footer {
-  background: #050706;
+  background: #0e0b0a;
   border-top: 1px solid var(--line);
   padding: 4rem 0 2.2rem;
 }
