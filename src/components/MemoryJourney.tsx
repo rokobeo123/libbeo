@@ -40,7 +40,7 @@ export function MemoryJourney({ onOpen }: Props) {
       <div className="journey-track-header">
         <div className="header-badge">
           <span className="dot" />
-          <span>JOURNEY // THE HORIZONTAL FILMSTRIP</span>
+          <span>KÝ ỨC MÙA 8 // DỆT SẮC ĐAN MÂY</span>
         </div>
         <div className="header-cue">
           <span>CUỘN ĐỂ KHÁM PHÁ CÁC ĐIỂM DỪNG</span>

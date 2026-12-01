@@ -77,7 +77,7 @@ export default function App() {
           LIBRERIA <span>PROJECT</span>
         </a>
         <div className="masthead-badge">
-          <span>MÙA 8 // DỆT SẮC ĐAN MÂY</span>
+          <span>MÙA 8 // MERRY CHRISTMAS</span>
         </div>
       </header>
 
@@ -85,22 +85,23 @@ export default function App() {
       <section ref={heroRef} className="echo-hero" id="home">
         <ParticleField density={1400} />
 
-        <img className="hero-sleigh" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
+        <img className="hero-sleigh-bg" src="/images/santa-sleigh.gif" alt="" aria-hidden="true" />
+        <div className="hero-bg-scrim" aria-hidden="true" />
 
         <div className="echo-hero-container">
           {/* Left Column: Typography & Narrative */}
           <div className="hero-content">
             <div className="echo-overline">
-              <span className="dash">——</span> FIELD / MEMORIES — DỆT SẮC ĐAN MÂY
+              <span className="dash">——</span> LIBRERIA PROJECT · MÙA 8 — MERRY CHRISTMAS
             </div>
 
             <h1 className="hero-heading">
-              <span>DỆT SẮC</span>
-              <span className="text-glow">ĐAN MÂY.</span>
+              <span>MERRY</span>
+              <span className="text-glow">CHRISTMAS.</span>
             </h1>
 
             <p className="hero-description">
-              Gom nhặt những nụ cười, trang sách và sắc màu ấm áp gửi trao đến các em nhỏ vùng cao trước thềm mùa đông lạnh.
+              Gửi lời chúc Giáng sinh an lành và ấm áp đến đại gia đình Libreria — cùng nhau mở lại cuốn lưu bút mùa đông và hành trình ký ức Dệt Sắc Đan Mây.
             </p>
 
             {/* Echo Vale 4-Column Chapters Tracker */}
@@ -108,7 +109,7 @@ export default function App() {
               <button type="button" className="echo-tracker-item" onClick={scrollToJourney}>
                 <span className="tracker-id">A</span>
                 <span className="tracker-name">Trần Quốc Toản</span>
-                <span className="tracker-desc">07.10 — Khởi hành trang sách giữa ngàn sương mây.</span>
+                <span className="tracker-desc">07.10 — Ký ức Dệt Sắc Đan Mây: khởi hành trang sách giữa ngàn sương mây.</span>
               </button>
               <button type="button" className="echo-tracker-item" onClick={scrollToJourney}>
                 <span className="tracker-id">B</span>
@@ -122,8 +123,8 @@ export default function App() {
               </button>
               <button type="button" className="echo-tracker-item" onClick={scrollToJourney}>
                 <span className="tracker-id">D</span>
-                <span className="tracker-name">Sum vầy</span>
-                <span className="tracker-desc">Đồng lòng — Khung hình tập thể lưu giữ trọn vẹn yêu thương.</span>
+                <span className="tracker-name">Giáng sinh Sum vầy</span>
+                <span className="tracker-desc">Mùa 8 — Khung hình tập thể lưu giữ trọn vẹn yêu thương.</span>
               </button>
             </div>
           </div>
@@ -139,7 +140,7 @@ export default function App() {
             </div>
             <div className="portal-caption">
               <span>21°01′ N // 105°51′ E</span>
-              <span>SUSPENDED MEMORY</span>
+              <span>MERRY CHRISTMAS · MÙA 8</span>
             </div>
           </div>
         </div>
@@ -162,8 +163,8 @@ export default function App() {
           <figure className="echo-group-showcase">
             <img src={groupPhoto.src} alt={groupPhoto.alt} loading="lazy" />
             <div className="showcase-caption">
-              <span>LIBRERIA PROJECT MÙA 8</span>
-              <h3>CÙNG NHAU, DỆT NÊN MỘT MÙA YÊU THƯƠNG.</h3>
+              <span>MERRY CHRISTMAS · LIBRERIA MÙA 8</span>
+              <h3>CÙNG NHAU, LƯU GIỮ MỘT MÙA GIÁNG SINH ẤM ÁP.</h3>
             </div>
           </figure>
 
@@ -182,7 +183,7 @@ export default function App() {
 
         <footer className="echo-footer">
           <span>LIBRERIA PROJECT <i>·</i> MÙA 8</span>
-          <span>MỘT KỶ NIỆM ĐƯỢC GIỮ LẠI BẰNG TÌNH YÊU.</span>
+          <span>MERRY CHRISTMAS — MỘT KỶ NIỆM ĐƯỢC GIỮ LẠI BẰNG TÌNH YÊU.</span>
           <a href="https://tenor.com/view/merry-christmas-santa-claus-reindeer-sleigh-gif-15172082" target="_blank" rel="noreferrer">
             GIF: Tenor
           </a>
