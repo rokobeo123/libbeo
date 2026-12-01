@@ -89,7 +89,7 @@ export default function App() {
       <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="shell nav-inner">
           <a href="#home" className="brand" aria-label="Libreria Project Mùa 8">
-            <span className="brand-mark" aria-hidden="true" />
+            <img className="brand-logo-img" src="/images/jingle-bear-logo.jpg" alt="Jingle Bear — Libreria Project" />
             <span className="micro">LIBRERIA MÙA 8</span>
           </a>
 
@@ -323,7 +323,7 @@ export default function App() {
             <div className="footer-grid">
               <div className="footer-brand">
                 <div className="brand">
-                  <span className="brand-mark" aria-hidden="true" />
+                  <img className="brand-logo-img" src="/images/jingle-bear-logo.jpg" alt="Jingle Bear — Libreria Project" />
                   <span className="micro">LIBRERIA PROJECT · MÙA 8</span>
                 </div>
                 <p>Chúc đại gia đình Libreria một mùa Giáng sinh an lành và một năm mới đầy ắp những câu chuyện đẹp.</p>

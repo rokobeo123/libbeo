@@ -142,6 +142,17 @@ button, a {
   text-decoration: none;
 }
 
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(232, 184, 109, 0.72);
+  box-shadow: 0 0 16px rgba(232, 184, 109, 0.25);
+  flex-shrink: 0;
+  display: block;
+}
+
 .brand-mark {
   width: 35px;
   height: 35px;
