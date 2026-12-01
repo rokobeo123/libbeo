@@ -12,58 +12,26 @@ const useSmoothScroll = import.meta.env.VITE_DISABLE_MOTION !== '1';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const peekScenes = [
+const showcaseStops = [
   {
     id: 'tqt',
-    label: 'TRẦN QUỐC TOẢN',
-    sub: '07–08.10 // HÀ NỘI',
+    label: 'DỆT SẮC ĐAN MÂY · ĐIỂM TRƯỜNG 01 (07–08.10)',
+    title: 'TIỂU HỌC TRẦN QUỐC TOẢN.',
+    body: 'Điểm trường đầu tiên trong chuỗi sự kiện Dệt Sắc Đan Mây — nơi những trang sách được mở ra giữa tiếng cười giòn tan và những cánh tay bé nhỏ giơ cao.',
     src: '/images/tran-quoc-toan-01.jpg',
-    photoIndex: 0,
   },
   {
     id: 'vp',
-    label: 'VĨNH PHÚC',
-    sub: '16.10 // ĐIỂM TRƯỜNG',
-    src: '/images/vinh-phuc-01.jpg',
-    photoIndex: 2,
-  },
-  {
-    id: 'sumvay',
-    label: 'SUM VẦY MÙA 8',
-    sub: '24.12 // GIÁNG SINH',
-    src: groupPhoto.src,
-    photoIndex: 0,
-  },
-];
-
-const showcasePhases = [
-  {
-    id: 'phase-a',
-    label: 'CHẶNG A / 07–08.10',
-    title: 'TIỂU HỌC TRẦN QUỐC TOẢN.',
-    body: 'Những trang sách đầu tiên được mở ra giữa tiếng cười giòn tan, ánh mắt háo hức và những cánh tay bé nhỏ giơ cao trong buổi sáng đầu thu.',
-    src: '/images/tran-quoc-toan-01.jpg',
-  },
-  {
-    id: 'phase-b',
-    label: 'CHẶNG B / 16.10',
+    label: 'DỆT SẮC ĐAN MÂY · ĐIỂM TRƯỜNG 02 (16.10)',
     title: 'TIỂU HỌC VĨNH PHÚC.',
-    body: 'Hành trình tiếp nối với những phần quà nhỏ, góc đọc thân thương và sự đón tiếp dịu dàng từ thầy cô cùng các em học sinh.',
+    body: 'Điểm trường thứ hai của cùng sự kiện Dệt Sắc Đan Mây — tiếp nối hành trình trao sách, tặng quà và lưu giữ những khoảnh khắc dịu dàng cùng thầy cô và học sinh.',
     src: '/images/vinh-phuc-01.jpg',
-  },
-  {
-    id: 'phase-c',
-    label: 'CHẶNG C / MÙA ĐÔNG',
-    title: 'KHÉP LẠI TRONG HƠI ẤM SUM VẦY.',
-    body: 'Khi gió mùa đông về và chuông Giáng sinh ngân vang, Dệt Sắc Đan Mây trở thành một phần ký ức đẹp mà đại gia đình Libreria mang theo.',
-    src: groupPhoto.src,
   },
 ];
 
 export default function App() {
   if (useSmoothScroll) useLenis();
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
-  const [activePeek, setActivePeek] = useState(0);
   const [activePhase, setActivePhase] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
@@ -91,13 +59,12 @@ export default function App() {
 
   useLayoutEffect(() => {
     const context = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.75 } });
-      tl.from('.hero-topbar', { y: -12, duration: 0.55 })
-        .from('.hero-copy .eyebrow', { y: 12, duration: 0.5 }, '-=0.35')
-        .from('.hero-heading .echo-front-line', { yPercent: 28, stagger: 0.08, duration: 0.65 }, '-=0.35')
-        .from('.hero-description', { y: 12, duration: 0.5 }, '-=0.35')
-        .from('.hero-foot-item', { y: 12, stagger: 0.05, duration: 0.45 }, '-=0.3')
-        .from('.hero-aside, .hero-peek', { y: 16, stagger: 0.08, duration: 0.55 }, '-=0.4');
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.7 } });
+      tl.from('.hero-topbar', { y: -12, duration: 0.5 })
+        .from('.hero-copy .eyebrow', { y: 12, duration: 0.45 }, '-=0.3')
+        .from('.hero-heading .echo-front-line', { yPercent: 28, stagger: 0.08, duration: 0.6 }, '-=0.3')
+        .from('.hero-description', { y: 12, duration: 0.45 }, '-=0.3')
+        .from('.hero-aside', { y: 14, duration: 0.5 }, '-=0.35');
 
       gsap.from('.coda-inner', {
         y: 36,
@@ -115,11 +82,9 @@ export default function App() {
   }, []);
 
   const currentPhoto = activePhoto === null ? null : memories[activePhoto];
-  const currentPeek = peekScenes[activePeek];
 
   return (
     <main className="echo-vale-theme">
-
       {/* Fixed Minimalist Top Navigation */}
       <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="shell nav-inner">
@@ -131,8 +96,8 @@ export default function App() {
           <nav className="nav-links" aria-label="Điều hướng chính">
             <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>LỜI CHÚC</a>
             <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>TINH THẦN</a>
-            <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>KÝ ỨC</a>
-            <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>HÀNH TRÌNH</a>
+            <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>DỆT SẮC ĐAN MÂY</a>
+            <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
             <button
               type="button"
               className="nav-cta"
@@ -160,7 +125,7 @@ export default function App() {
             <div className="hero-topbar-links">
               <button type="button" onClick={() => scrollToSection('#intro')}>LỜI CHÚC</button>
               <button type="button" onClick={() => scrollToSection('#places')}>DỆT SẮC ĐAN MÂY</button>
-              <button type="button" onClick={() => scrollToSection('#journey')}>HÀNH TRÌNH</button>
+              <button type="button" onClick={() => scrollToSection('#journey')}>SỰ KIỆN</button>
               <button type="button" onClick={() => scrollToSection('#coda')}>SUM VẦY</button>
             </div>
             <span className="micro">21° N / 105° E</span>
@@ -187,7 +152,7 @@ export default function App() {
             </h1>
 
             <p className="hero-description">
-              Gửi lời chúc Giáng sinh an lành và ấm áp đến đại gia đình Libreria — cùng nhau mở lại cuốn lưu bút mùa đông và hành trình ký ức Dệt Sắc Đan Mây.
+              Gửi lời chúc Giáng sinh an lành và ấm áp đến đại gia đình Libreria — cùng nhau mở lại cuốn lưu bút mùa đông và các sự kiện ký ức của Mùa 8.
             </p>
           </div>
 
@@ -196,58 +161,17 @@ export default function App() {
             <button
               type="button"
               className="hero-aside-card"
-              onClick={() => setActivePhoto(currentPeek.photoIndex)}
-              aria-label={`Xem ảnh ${currentPeek.label}`}
+              onClick={() => setActivePhoto(0)}
+              aria-label="Xem ảnh sự kiện Dệt Sắc Đan Mây"
             >
-              <img src={currentPeek.src} alt={currentPeek.label} />
+              <img src="/images/tran-quoc-toan-01.jpg" alt="Sự kiện Dệt Sắc Đan Mây" />
               <span className="aside-arrow" aria-hidden="true">↗</span>
             </button>
             <div className="hero-aside-meta micro">
-              <span>{currentPeek.label}</span>
-              <span>{currentPeek.sub}</span>
+              <span>DỆT SẮC ĐAN MÂY</span>
+              <span>MÙA 8</span>
             </div>
           </aside>
-
-          {/* 4-Column Bottom Chapters Tracker */}
-          <div className="hero-foot">
-            <button type="button" className="hero-foot-item" onClick={() => scrollToSection('#journey')}>
-              <span className="foot-id">A</span>
-              <span className="foot-desc">07.10 — Ký ức Dệt Sắc Đan Mây: khởi hành tại Trần Quốc Toản.</span>
-            </button>
-            <button type="button" className="hero-foot-item" onClick={() => scrollToSection('#journey')}>
-              <span className="foot-id">B</span>
-              <span className="foot-desc">08.10 — Lớp học bừng sáng với những nụ cười rạng rỡ.</span>
-            </button>
-            <button type="button" className="hero-foot-item" onClick={() => scrollToSection('#journey')}>
-              <span className="foot-id">C</span>
-              <span className="foot-desc">16.10 — Hơi ấm kết nối tại điểm trường Vĩnh Phúc.</span>
-            </button>
-            <button type="button" className="hero-foot-item" onClick={() => scrollToSection('#coda')}>
-              <span className="foot-id">D</span>
-              <span className="foot-desc">24.12 — Khung hình sum vầy khép lại mùa đông yêu thương.</span>
-            </button>
-          </div>
-
-          {/* 3-Card Featured Places Switcher */}
-          <div className="hero-peek" role="tablist" aria-label="Chọn điểm dừng xem nhanh">
-            {peekScenes.map((scene, idx) => (
-              <button
-                key={scene.id}
-                type="button"
-                role="tab"
-                aria-selected={activePeek === idx}
-                className={`peek-card ${activePeek === idx ? 'is-active' : ''}`}
-                onClick={() => setActivePeek(idx)}
-              >
-                <img src={scene.src} alt={scene.label} />
-                <div className="peek-overlay" />
-                <span className="peek-label micro">
-                  {activePeek === idx && <i className="peek-dot" />}
-                  {scene.label}
-                </span>
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Scroll Cue */}
@@ -272,7 +196,7 @@ export default function App() {
               <span className="text-ember">MỘT HÀNH TRÌNH ĐÁNG NHỚ.</span>
             </h2>
             <p className="intro-note">
-              Giữa những ngày cuối năm se lạnh, trang lưu bút này gửi lời tri ân tới từng thành viên, thầy cô và các em nhỏ đã cùng Libreria Project Mùa 8 viết nên chương ký ức mang tên Dệt Sắc Đan Mây.
+              Giữa những ngày cuối năm se lạnh, trang lưu bút này gửi lời tri ân tới từng thành viên, thầy cô và các em nhỏ đã đồng hành cùng Libreria Project Mùa 8 qua từng sự kiện — khởi đầu với Dệt Sắc Đan Mây.
             </p>
           </div>
         </div>
@@ -287,7 +211,7 @@ export default function App() {
               <h2 className="section-title">ĐƯỢC DỆT NÊN TỪ NHỮNG ĐIỀU GIẢN DỊ.</h2>
             </div>
             <p className="section-lead">
-              Mỗi chuyến đi của Libreria không chỉ mang theo sách vở, mà còn gói ghém sự lắng nghe, lòng kiên nhẫn và niềm vui sum vầy dịp Giáng sinh.
+              Mỗi sự kiện của Libreria không chỉ mang theo sách vở, mà còn gói ghém sự lắng nghe, lòng kiên nhẫn và niềm vui sum vầy dịp Giáng sinh.
             </p>
           </div>
 
@@ -317,90 +241,51 @@ export default function App() {
                 <span className="symbol-ring" />
                 <span className="symbol-core">03</span>
               </div>
-              <div className="feature-meta micro">03 / KÝ ỨC</div>
-              <h3>DỆT SẮC ĐAN MÂY</h3>
-              <p>Lưu giữ trọn vẹn từng khung hình đáng nhớ của Mùa 8 như một món quà Giáng sinh dành riêng cho nhau.</p>
+              <div className="feature-meta micro">03 / LƯU BÚT</div>
+              <h3>KÝ ỨC MÙA 8</h3>
+              <p>Lưu giữ trọn vẹn từng sự kiện đáng nhớ như một món quà Giáng sinh dành riêng cho đại gia đình Libreria.</p>
             </article>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Light Sage-Stone Sticky Showcase */}
+      {/* Section 3: Light Sage-Stone Sticky Showcase — Event 01: Dệt Sắc Đan Mây (2 school stops) */}
       <section id="places" className="showcase section-pad">
         <div className="shell showcase-layout">
           <div className="showcase-sticky">
             <div className="showcase-frame">
-              <img src={showcasePhases[activePhase].src} alt={showcasePhases[activePhase].title} />
+              <img src={showcaseStops[activePhase].src} alt={showcaseStops[activePhase].title} />
               <div className="showcase-scrim" />
               <div className="showcase-caption micro">
-                <span>KÝ ỨC MÙA 8 // DỆT SẮC ĐAN MÂY</span>
-                <span>{showcasePhases[activePhase].label}</span>
+                <span>SỰ KIỆN 01 // DỆT SẮC ĐAN MÂY</span>
+                <span>{showcaseStops[activePhase].label}</span>
               </div>
             </div>
           </div>
 
           <div className="showcase-steps">
-            {showcasePhases.map((phase, idx) => (
+            {showcaseStops.map((stop, idx) => (
               <div
-                key={phase.id}
+                key={stop.id}
                 className={`showcase-step ${activePhase === idx ? 'is-active' : ''}`}
                 onMouseEnter={() => setActivePhase(idx)}
                 onClick={() => setActivePhase(idx)}
               >
-                <div className="step-label">{phase.label}</div>
-                <h3>{phase.title}</h3>
-                <p>{phase.body}</p>
+                <div className="step-label">{stop.label}</div>
+                <h3>{stop.title}</h3>
+                <p>{stop.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 4: Horizontal Living Atlas (Memory Journey) */}
+      {/* Section 4: Horizontal Events & Memory Gallery */}
       <Suspense fallback={<div className="journey-fallback" />}>
         <MemoryJourney onOpen={setActivePhoto} />
       </Suspense>
 
-      {/* Section 5: 4-Column Timeline */}
-      <section id="timeline" className="timeline section-pad">
-        <div className="shell">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow micro">DÒNG THỜI GIAN</div>
-              <h2 className="section-title">NHỮNG DẤU MỐC KHÔNG QUÊN.</h2>
-            </div>
-          </div>
-
-          <div className="timeline-grid">
-            <div className="timeline-step">
-              <span className="timeline-node" aria-hidden="true" />
-              <div className="timeline-tag micro">07.10 / KHỞI HÀNH</div>
-              <h3>Trần Quốc Toản</h3>
-              <p>Chuyến xe đầu tiên lăn bánh, mang theo những thùng sách và sự háo hức của cả đội ngũ.</p>
-            </div>
-            <div className="timeline-step">
-              <span className="timeline-node" aria-hidden="true" />
-              <div className="timeline-tag micro">08.10 / LỚP HỌC</div>
-              <h3>Trang sách mở ra</h3>
-              <p>Những giờ đọc chung đầy ắp tiếng cười và những cánh tay bé nhỏ giơ cao.</p>
-            </div>
-            <div className="timeline-step">
-              <span className="timeline-node" aria-hidden="true" />
-              <div className="timeline-tag micro">16.10 / VĨNH PHÚC</div>
-              <h3>Chặng dừng thứ hai</h3>
-              <p>Tiếp tục lan tỏa hơi ấm, trao quà và lưu lại những khoảnh khắc dịu dàng.</p>
-            </div>
-            <div className="timeline-step">
-              <span className="timeline-node" aria-hidden="true" />
-              <div className="timeline-tag micro">24.12 / GIÁNG SINH</div>
-              <h3>Thư gửi mùa đông</h3>
-              <p>Gói trọn hành trình Dệt Sắc Đan Mây thành lời chúc Merry Christmas ấm áp.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 6: Coda & Echo Vale Footer */}
+      {/* Section 5: Coda & Echo Vale Footer */}
       <section ref={codaRef} id="coda" className="echo-coda">
         <div className="shell coda-inner">
           <figure className="echo-group-showcase">
@@ -441,9 +326,8 @@ export default function App() {
                 <a href="#places">Dệt Sắc Đan Mây</a>
               </div>
               <div className="footer-col">
-                <span className="micro footer-col-title">KÝ ỨC</span>
-                <a href="#journey">Trần Quốc Toản</a>
-                <a href="#journey">Vĩnh Phúc</a>
+                <span className="micro footer-col-title">SỰ KIỆN</span>
+                <a href="#journey">Dệt Sắc Đan Mây (2 điểm trường)</a>
                 <a href="#coda">Khung hình tập thể</a>
               </div>
               <div className="footer-col">

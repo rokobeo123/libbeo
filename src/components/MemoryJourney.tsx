@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Props = { onOpen: (index: number) => void };
 
-const chapterLetterMap = ['A', 'B', 'C', 'D'];
+const stopLabelMap = ['ĐIỂM TRƯỜNG 01', 'ĐIỂM TRƯỜNG 02', 'ĐIỂM TRƯỜNG 03', 'ĐIỂM TRƯỜNG 04'];
 
 export function MemoryJourney({ onOpen }: Props) {
   const root = useRef<HTMLElement>(null);
@@ -36,34 +36,43 @@ export function MemoryJourney({ onOpen }: Props) {
   let photoIndex = 0;
 
   return (
-    <section id="journey" ref={root} className="journey echo-journey" aria-label="Hành trình ký ức Dệt Sắc Đan Mây">
+    <section id="journey" ref={root} className="journey echo-journey" aria-label="Các sự kiện ký ức Libreria Mùa 8">
       <div className="journey-track-header">
         <div className="header-badge">
           <span className="dot" />
-          <span className="micro">KÝ ỨC MÙA 8 // DỆT SẮC ĐAN MÂY</span>
+          <span className="micro">CÁC SỰ KIỆN // LIBRERIA MÙA 8</span>
         </div>
         <div className="header-cue micro">
           <span className="progress-line" aria-hidden="true" />
-          <span>CUỘN ĐỂ KHÁM PHÁ CÁC ĐIỂM DỪNG →</span>
+          <span>CUỘN ĐỂ KHÁM PHÁ →</span>
         </div>
       </div>
 
       <div className="echo-track">
-        {chapters.map((chapter) => (
+        {chapters.map((chapter, chapterIdx) => (
           <div className="echo-chapter-container" key={chapter.id}>
+            {/* Shared Event Overview Card */}
+            <div className="echo-stop-card event-card">
+              <div className="stop-badge micro">
+                <span className="letter">{String(chapterIdx + 1).padStart(2, '0')}</span>
+                <span className="date">SỰ KIỆN CHUNG · {chapter.stops.length} ĐIỂM TRƯỜNG</span>
+              </div>
+              <h2 className="stop-title">{chapter.title}</h2>
+              <p className="stop-desc">{chapter.introduction}</p>
+            </div>
+
             {chapter.stops.map((stop, stopIdx) => {
               const stopPhotos = memories.filter((photo) => photo.stopId === stop.id);
-              const letter = chapterLetterMap[stopIdx] || String(stopIdx + 1);
+              const stopLabel = stopLabelMap[stopIdx] || `ĐIỂM DỪNG ${stopIdx + 1}`;
 
               return (
                 <div className="echo-stop-group" key={stop.id}>
                   <div className="echo-stop-card intro-card">
                     <div className="stop-badge micro">
-                      <span className="letter">{letter}</span>
-                      <span className="date">{stop.date}</span>
+                      <span className="letter">{String.fromCharCode(65 + stopIdx)}</span>
+                      <span className="date">{stopLabel} · {stop.date}</span>
                     </div>
-                    <h2 className="stop-title">{stop.title}</h2>
-                    <p className="stop-desc">{chapter.introduction}</p>
+                    <h3 className="stop-title">{stop.title}</h3>
                     <a className="stop-link micro" href={stop.source} target="_blank" rel="noreferrer">
                       XEM NHẬT KÝ GỐC ↗
                     </a>
