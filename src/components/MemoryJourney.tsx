@@ -13,10 +13,12 @@ export function MemoryJourney({ onOpen }: Props) {
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const context = gsap.context(() => {
       const track = document.querySelector<HTMLElement>('.echo-track');
+      const progressFill = document.querySelector<HTMLElement>('.progress-fill');
       if (track) {
-        gsap.to(track, {
+        const scrollTween = gsap.to(track, {
           x: () => -(track.scrollWidth - window.innerWidth),
           ease: 'none',
           scrollTrigger: {
@@ -26,7 +28,31 @@ export function MemoryJourney({ onOpen }: Props) {
             pin: true,
             scrub: 0.75,
             invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progressFill) {
+                progressFill.style.transform = `scaleX(${self.progress})`;
+              }
+            },
           },
+        });
+
+        // Subtle Ken Burns scale on each photo card as it glides through the filmstrip
+        gsap.utils.toArray<HTMLElement>('.photo-card .photo-wrapper img').forEach((img) => {
+          gsap.fromTo(
+            img,
+            { scale: 1.09 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: img,
+                containerAnimation: scrollTween,
+                start: 'left right',
+                end: 'center center',
+                scrub: true,
+              },
+            }
+          );
         });
       }
     }, root);
@@ -43,15 +69,16 @@ export function MemoryJourney({ onOpen }: Props) {
           <span className="micro">CÁC SỰ KIỆN // LIBRERIA MÙA 8</span>
         </div>
         <div className="header-cue micro">
-          <span className="progress-line" aria-hidden="true" />
-          <span>CUỘN ĐỂ KHÁM PHÁ →</span>
+          <span className="progress-track" aria-hidden="true">
+            <span className="progress-fill" />
+          </span>
+          <span>CUỘN ĐỂ XEM TIẾP →</span>
         </div>
       </div>
 
       <div className="echo-track">
         {chapters.map((chapter, chapterIdx) => (
           <div className="echo-chapter-container" key={chapter.id}>
-            {/* Shared Event Overview Card */}
             <div className="echo-stop-card event-card">
               <div className="stop-badge micro">
                 <span className="letter">{String(chapterIdx + 1).padStart(2, '0')}</span>

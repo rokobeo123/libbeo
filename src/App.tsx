@@ -36,7 +36,11 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const activeStop = showcaseStops[activePhase];
 
+  const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLElement>(null);
+  const methodRef = useRef<HTMLElement>(null);
+  const placesRef = useRef<HTMLElement>(null);
   const codaRef = useRef<HTMLElement>(null);
 
   const closeLightbox = useCallback(() => setActivePhoto(null), []);
@@ -61,29 +65,138 @@ export default function App() {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const context = gsap.context(() => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduceMotion) {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.7 } });
-        tl.from('.hero-topbar', { y: -12, duration: 0.5 })
-          .from('.hero-copy .eyebrow', { y: 12, duration: 0.45 }, '-=0.3')
-          .from('.hero-heading .echo-front-line', { yPercent: 28, stagger: 0.08, duration: 0.6 }, '-=0.3')
-          .from('.hero-description, .hero-signature', { y: 12, duration: 0.45 }, '-=0.3')
-          .from('.hero-aside', { y: 14, duration: 0.5 }, '-=0.35');
-      }
+      // 1. Opening film title sequence
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.75 } });
+      tl.from('.hero-topbar', { y: -12, opacity: 0, duration: 0.5 })
+        .from('.hero-heading .echo-front-line', { yPercent: 32, opacity: 0, stagger: 0.1, duration: 0.65 }, '-=0.3')
+        .from('.hero-description', { y: 14, opacity: 0, duration: 0.5 }, '-=0.35')
+        .from('.hero-aside', { y: 18, opacity: 0, duration: 0.55 }, '-=0.4');
 
-      if (!reduceMotion) {
-        gsap.from('.coda-inner', {
-          y: 24,
-          duration: 0.85,
-          ease: 'none',
-          scrollTrigger: { trigger: codaRef.current, start: 'top 80%', end: 'center center', scrub: 0.75 },
-        });
-      }
-    });
+      // 2. Global cinema timeline progress bar
+      gsap.to('.cinema-rail-fill', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: mainRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+        },
+      });
+
+      // 3. Multi-plane parallax exit on Hero
+      gsap.to('.hero-copy', {
+        y: -70,
+        opacity: 0.15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+      gsap.to('.hero-aside', {
+        y: -36,
+        opacity: 0.25,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+      gsap.to('.hero-word', {
+        x: 90,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+
+      // 4. Scene 2 (#intro): scrubbed editorial reveal
+      gsap.from('#intro .intro-headline, #intro .intro-note', {
+        y: 44,
+        opacity: 0,
+        stagger: 0.14,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: introRef.current,
+          start: 'top 82%',
+          end: 'top 35%',
+          scrub: 0.7,
+        },
+      });
+
+      // 5. Scene 3 (#method): project cards staggered choreography
+      gsap.from('#method .section-head > *', {
+        y: 32,
+        opacity: 0,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: methodRef.current,
+          start: 'top 82%',
+          end: 'top 42%',
+          scrub: 0.65,
+        },
+      });
+      gsap.from('#method .feature-card', {
+        y: 48,
+        opacity: 0,
+        stagger: 0.14,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#method .feature-grid',
+          start: 'top 85%',
+          end: 'top 42%',
+          scrub: 0.7,
+        },
+      });
+
+      // 6. Scene 4 (#places): scroll-driven stop switching (0 -> 1)
+      ScrollTrigger.create({
+        trigger: placesRef.current,
+        start: 'top center',
+        end: 'bottom center',
+        onUpdate: (self) => {
+          const nextPhase = self.progress >= 0.48 ? 1 : 0;
+          setActivePhase((prev) => (prev === nextPhase ? prev : nextPhase));
+        },
+      });
+
+      // 7. Scene 6 (#coda): cinema letterbox reveal & closing credits
+      gsap.from('.echo-group-showcase', {
+        clipPath: 'inset(6% 4% 6% 4%)',
+        scale: 0.96,
+        opacity: 0.5,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: codaRef.current,
+          start: 'top 85%',
+          end: 'top 25%',
+          scrub: 0.75,
+        },
+      });
+      gsap.from('.coda-narrative > *', {
+        y: 36,
+        opacity: 0,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.coda-narrative',
+          start: 'top 85%',
+          end: 'top 45%',
+          scrub: 0.7,
+        },
+      });
+    }, mainRef);
     return () => context.revert();
   }, []);
-
-
 
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
@@ -94,7 +207,12 @@ export default function App() {
   const currentPhoto = activePhoto === null ? null : memories[activePhoto];
 
   return (
-    <main className="echo-vale-theme">
+    <main ref={mainRef} className="echo-vale-theme">
+      {/* Global Video-Timeline Progress Bar */}
+      <div className="cinema-rail" aria-hidden="true">
+        <div className="cinema-rail-fill" />
+      </div>
+
       {/* Fixed Minimalist Top Navigation */}
       <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="shell nav-inner">
@@ -105,7 +223,7 @@ export default function App() {
 
           <nav className="nav-links" aria-label="Điều hướng chính">
             <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>LỜI CHÚC</a>
-            <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>GIÁNG SINH</a>
+            <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>DỰ ÁN</a>
             <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>DỆT SẮC ĐAN MÂY</a>
             <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
             <button
@@ -133,14 +251,10 @@ export default function App() {
           aria-hidden="true"
         />
         <div className="hero-bg-scrim" aria-hidden="true" />
-        <div className="holiday-light holiday-light-one" aria-hidden="true" />
-        <div className="holiday-light holiday-light-two" aria-hidden="true" />
         <ParticleField density={380} />
 
         <div className="hero-shell">
           <div className="hero-gridlines" aria-hidden="true" />
-          <span className="hero-ornament ornament-one" aria-hidden="true" />
-          <span className="hero-ornament ornament-two" aria-hidden="true" />
 
           {/* Card Internal Topbar */}
           <div className="hero-topbar">
@@ -159,7 +273,6 @@ export default function App() {
 
           {/* Left Hero Copy */}
           <div className="hero-copy">
-
             <h1 className="hero-heading echo-title">
               <span className="echo-line">
                 <span className="echo-ghost" aria-hidden="true">MERRY</span>
@@ -201,13 +314,13 @@ export default function App() {
           onClick={() => scrollToSection('#intro')}
           aria-label="Cuộn xuống"
         >
-          <span className="micro">Cuộn để mở trang đầu</span>
+          <span className="micro">Cuộn để xem hành trình</span>
           <span className="scroll-cue-circle" aria-hidden="true">↓</span>
         </button>
       </section>
 
       {/* Section 1: Intro Christmas Greeting */}
-      <section id="intro" className="intro section-pad">
+      <section ref={introRef} id="intro" className="intro section-pad">
         <div className="shell intro-grid">
           <div className="eyebrow micro">LIBRERIA PROJECT · MÙA 8</div>
           <div className="intro-content">
@@ -222,7 +335,7 @@ export default function App() {
       </section>
 
       {/* Section 2: Project Overview */}
-      <section id="method" className="features section-pad">
+      <section ref={methodRef} id="method" className="features section-pad">
         <div className="shell">
           <div className="section-head">
             <div>
@@ -257,12 +370,12 @@ export default function App() {
       </section>
 
       {/* Section 3: Warm Winter Snow Sticky Showcase — Event 01: Dệt Sắc Đan Mây (2 school stops) */}
-      <section id="places" className="showcase section-pad">
+      <section ref={placesRef} id="places" className="showcase section-pad">
         <div className="shell showcase-layout">
           <div className="showcase-sticky">
             <div className="showcase-chapter-mark" aria-hidden="true">01<span> / 01</span></div>
             <div className="showcase-frame">
-              <img key={activeStop.id} src={activeStop.src} alt={activeStop.title} />
+              <img key={activeStop.id} className="showcase-photo-fade" src={activeStop.src} alt={activeStop.title} />
               <div className="showcase-scrim" />
               <div className="showcase-caption micro">
                 <span>{activeStop.label}</span>
@@ -275,7 +388,7 @@ export default function App() {
           <div className="showcase-steps">
             <div className="eyebrow micro showcase-kicker">Một sự kiện · Hai điểm trường</div>
             <h2 className="showcase-chapter-title">Dệt sắc<br /><em>đan mây.</em></h2>
-            <p className="showcase-chapter-note">Cùng một chuyến đi, những cuộc gặp gỡ khác nhau. Mỗi điểm dừng mở thêm một trang mới của hành trình sẻ chia.</p>
+            <p className="showcase-chapter-note">Cùng một chuyến đi, những cuộc gặp gỡ khác nhau. Cuộn xuống để chuyển qua từng điểm dừng của hành trình.</p>
             {showcaseStops.map((stop, idx) => (
               <button
                 type="button"
@@ -300,26 +413,26 @@ export default function App() {
         <MemoryJourney onOpen={setActivePhoto} />
       </Suspense>
 
-      {/* Section 5: Coda & Echo Vale Christmas Footer */}
+      {/* Section 5: Coda */}
       <section ref={codaRef} id="coda" className="echo-coda">
         <div className="shell coda-inner">
           <figure className="echo-group-showcase">
             <img src={groupPhoto.src} alt={groupPhoto.alt} loading="lazy" />
             <div className="showcase-caption">
               <span className="micro text-gold">✦ MERRY CHRISTMAS · LIBRERIA MÙA 8</span>
-              <h3>CÙNG NHAU, ĐÓN MỘT MÙA GIÁNG SINH AN LÀNH & ẤM ÁP.</h3>
+              <h3>CÙNG NHAU, ĐÓN MỘT MÙA GIÁNG SINH AN LÀNH &amp; ẤM ÁP.</h3>
             </div>
           </figure>
 
           <div className="coda-narrative">
-            <div className="eyebrow micro">✦ CODA // MERRY CHRISTMAS</div>
+            <div className="eyebrow micro">MERRY CHRISTMAS · LIBRERIA MÙA 8</div>
             <h2 className="coda-heading">
-              Cảm ơn vì đã<br /><span className="text-ember">cùng nhau viết tiếp.</span>
+              Cảm ơn vì đã cùng nhau <span className="text-ember">viết tiếp.</span>
             </h2>
             <div className="coda-credits">
-              <p>Gửi các em nhỏ — mong những trang sách luôn thắp sáng ước mơ trong mùa lễ hội.</p>
-              <p>Gửi thầy cô, gia đình và những tấm lòng thơm thảo đã đón Libreria bằng sự dịu dàng.</p>
-              <p>Gửi từng tình nguyện viên đã góp một đốm lửa nhỏ để sưởi ấm đêm đông.</p>
+              <p>Gửi các em nhỏ — mong những trang sách luôn mang đến thật nhiều niềm vui.</p>
+              <p>Gửi thầy cô, gia đình và những tấm lòng đã đón Libreria bằng sự dịu dàng.</p>
+              <p>Gửi từng tình nguyện viên đã cùng nhau làm nên một Mùa 8 đáng nhớ.</p>
             </div>
           </div>
         </div>
