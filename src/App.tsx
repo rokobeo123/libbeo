@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
 import { ParticleField } from './components/ParticleField';
+import { HeroThreeScene } from './components/HeroThreeScene';
 
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
 const PhotoLightbox = lazy(() => import('./components/PhotoLightbox').then((m) => ({ default: m.PhotoLightbox })));
@@ -259,6 +260,7 @@ export default function App() {
 
           {/* Giant Background Watermark */}
           <div className="hero-word" aria-hidden="true">christmas</div>
+          <div className="hero-stage-grid">
 
           {/* Left Hero Copy */}
           <div className="hero-copy">
@@ -278,7 +280,9 @@ export default function App() {
             </p>
           </div>
 
-          {/* Right Floating Preview Card */}
+            {/* Right Interactive ThreeUI 3D Portal */}
+            <HeroThreeScene />
+          </div>
         </div>
 
         {/* Scroll Cue */}
@@ -296,7 +300,14 @@ export default function App() {
       {/* Section 1: Intro Christmas Greeting */}
       <section ref={introRef} id="intro" className="intro section-pad">
         <div className="shell intro-grid">
-          <div className="eyebrow micro">LIBRERIA PROJECT · MÙA 8</div>
+          <div className="intro-meta-col">
+            <div className="eyebrow micro">LIBRERIA PROJECT · MÙA 8</div>
+            <dl className="intro-ledger">
+              <div><dt className="micro">CHỦ ĐỀ</dt><dd>Giáng sinh 2026</dd></div>
+              <div><dt className="micro">SỰ KIỆN</dt><dd>Dệt Sắc Đan Mây</dd></div>
+              <div><dt className="micro">ĐIỂM TRƯỜNG</dt><dd>Trần Quốc Toản · Vĩnh Phúc</dd></div>
+            </dl>
+          </div>
           <div className="intro-content">
             <h2 className="intro-headline">
               Chúc mừng Giáng sinh, <span className="text-ember">Libreria.</span>
@@ -323,18 +334,21 @@ export default function App() {
 
           <div className="feature-grid">
             <article className="feature-card">
+              <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg></div>
               <div className="feature-meta micro">01 · HOẠT ĐỘNG</div>
               <h3>Trao sách &amp; sinh hoạt cùng học sinh</h3>
               <p>Tổ chức các buổi đọc sách, giao lưu và trao quà trực tiếp tại trường tiểu học với sự tham gia của tình nguyện viên dự án.</p>
             </article>
 
             <article className="feature-card">
+              <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V8.5"/></svg></div>
               <div className="feature-meta micro">02 · ĐÃ THỰC HIỆN (MÙA 8)</div>
               <h3>Dệt Sắc Đan Mây — 2 điểm trường</h3>
               <p>Đã hoàn thành hai điểm dừng trong tháng 10 tại Tiểu học Trần Quốc Toản (07–08.10) và Tiểu học Vĩnh Phúc (16.10).</p>
             </article>
 
             <article className="feature-card">
+              <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
               <div className="feature-meta micro">03 · CHẶNG TIẾP THEO</div>
               <h3>Cập nhật thêm sự kiện sau</h3>
               <p>Thông tin và hình ảnh của hoạt động tiếp theo trong Mùa 8 sẽ được bổ sung trực tiếp vào trang khi chương trình hoàn tất.</p>
