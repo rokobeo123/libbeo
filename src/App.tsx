@@ -70,7 +70,7 @@ export default function App() {
       tl.from('.hero-topbar', { y: -12, opacity: 0, duration: 0.5 })
         .from('.hero-heading .echo-front-line', { yPercent: 32, opacity: 0, stagger: 0.1, duration: 0.65 }, '-=0.3')
         .from('.hero-description', { y: 14, opacity: 0, duration: 0.5 }, '-=0.35')
-        .from('.hero-aside', { y: 18, opacity: 0, duration: 0.55 }, '-=0.4');
+;
 
       // 2. Global cinema timeline progress bar
       gsap.to('.cinema-rail-fill', {
@@ -88,17 +88,6 @@ export default function App() {
       gsap.to('.hero-copy', {
         y: -70,
         opacity: 0.15,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
-      });
-      gsap.to('.hero-aside', {
-        y: -36,
-        opacity: 0.25,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
@@ -290,21 +279,6 @@ export default function App() {
           </div>
 
           {/* Right Floating Preview Card */}
-          <aside className="hero-aside" aria-label="Khoảnh khắc của Dệt Sắc Đan Mây">
-            <button
-              type="button"
-              className="hero-aside-card"
-              onClick={() => setActivePhoto(0)}
-              aria-label="Xem ảnh sự kiện Dệt Sắc Đan Mây"
-            >
-              <img src="/images/tran-quoc-toan-01.jpg" alt="Sự kiện Dệt Sắc Đan Mây" />
-              <span className="aside-arrow" aria-hidden="true">↗</span>
-            </button>
-            <div className="hero-aside-meta micro">
-              <span>DỆT SẮC ĐAN MÂY</span>
-              <span className="text-gold">✦ MÙA 8</span>
-            </div>
-          </aside>
         </div>
 
         {/* Scroll Cue */}
