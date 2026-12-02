@@ -156,13 +156,9 @@ export default function App() {
 
           {/* Giant Background Watermark */}
           <div className="hero-word" aria-hidden="true">christmas</div>
-          <div className="hero-ribbon"><span>Mùa 8</span><i aria-hidden="true" /><span>Giáng sinh · Bình an · Tri ân</span></div>
 
           {/* Left Hero Copy */}
           <div className="hero-copy">
-            <div className="eyebrow micro">
-              Một mùa đọc · Một mùa sẻ chia
-            </div>
 
             <h1 className="hero-heading echo-title">
               <span className="echo-line">
@@ -178,7 +174,6 @@ export default function App() {
             <p className="hero-description">
               Gửi đại gia đình Libreria — chúc một mùa Giáng sinh an lành, ấm áp ánh đèn và tràn đầy niềm vui sum vầy. Cảm ơn vì đã cùng nhau viết nên những trang ký ức đẹp của Mùa 8.
             </p>
-            <p className="hero-signature">Một mùa đã khép lại. Những điều tử tế còn ở lại.</p>
           </div>
 
           {/* Right Floating Preview Card */}
@@ -211,54 +206,51 @@ export default function App() {
         </button>
       </section>
 
-      {/* Section 1: Intro Editorial Christmas Greeting */}
+      {/* Section 1: Intro Christmas Greeting */}
       <section id="intro" className="intro section-pad">
         <div className="shell intro-grid">
-          <div className="eyebrow micro">Gửi những người đã cùng đi qua mùa 8</div>
+          <div className="eyebrow micro">LIBRERIA PROJECT · MÙA 8</div>
           <div className="intro-content">
             <h2 className="intro-headline">
-              Một mùa đông <span className="text-ember">được sưởi ấm bằng sẻ chia.</span>
+              Chúc mừng Giáng sinh, <span className="text-ember">Libreria.</span>
             </h2>
             <p className="intro-note">
-              Khi chuông Giáng sinh ngân vang giữa tiết trời se lạnh cuối năm, trang lưu bút này gửi lời chúc bình an và tri ân sâu sắc tới từng thành viên, thầy cô và các em nhỏ đã cùng Libreria Project Mùa 8 tạo nên những kỷ niệm rực rỡ.
+              Cảm ơn các thành viên, tình nguyện viên, thầy cô và những người đã đồng hành cùng Libreria Project Mùa 8. Trang này lưu lại lời chúc cuối năm và những hình ảnh từ các điểm trường đã đi qua.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Section 2: 3-Column Christmas Spirit Grid */}
+      {/* Section 2: Project Overview */}
       <section id="method" className="features section-pad">
         <div className="shell">
           <div className="section-head">
             <div>
-              <div className="eyebrow micro">Một mùa trao đi, nhiều mùa ở lại</div>
-              <h2 className="section-title">Những điều ta cùng giữ gìn.</h2>
+              <div className="eyebrow micro">VỀ DỰ ÁN</div>
+              <h2 className="section-title">Libreria Project · Mùa 8</h2>
             </div>
             <p className="section-lead">
-              Mỗi sự kiện của Libreria là một ngọn nến nhỏ góp phần thắp sáng mùa đông — mang theo tri thức, sự lắng nghe và hơi ấm sẻ chia.
+              Dự án cộng đồng lan tỏa thói quen đọc sách và đồng hành cùng học sinh tiểu học qua các chuyến đi trao sách, tặng quà và sinh hoạt tại điểm trường.
             </p>
           </div>
 
           <div className="feature-grid">
             <article className="feature-card">
-              <div className="feature-symbol" aria-hidden="true"><span className="symbol-book">Aa</span><span className="symbol-star">✦</span></div>
-              <div className="feature-meta micro">Những trang đầu tiên</div>
-              <h3>Mở ra chân trời mới</h3>
-              <p>Mỗi cuốn sách trao tay là một ô cửa nhỏ mở ra thế giới rộng hơn cho các em.</p>
+              <div className="feature-meta micro">01 · HOẠT ĐỘNG</div>
+              <h3>Trao sách &amp; sinh hoạt cùng học sinh</h3>
+              <p>Tổ chức các buổi đọc sách, giao lưu và trao quà trực tiếp tại trường tiểu học với sự tham gia của tình nguyện viên dự án.</p>
             </article>
 
             <article className="feature-card">
-              <div className="feature-symbol" aria-hidden="true"><span className="symbol-book">♡</span><span className="symbol-star">✦</span></div>
-              <div className="feature-meta micro">Những bàn tay chung sức</div>
-              <h3>Trao nhau hơi ấm</h3>
-              <p>Thầy cô, gia đình, tình nguyện viên và các em nhỏ — mỗi người góp một chút dịu dàng.</p>
+              <div className="feature-meta micro">02 · ĐÃ THỰC HIỆN (MÙA 8)</div>
+              <h3>Dệt Sắc Đan Mây — 2 điểm trường</h3>
+              <p>Đã hoàn thành hai điểm dừng trong tháng 10 tại Tiểu học Trần Quốc Toản (07–08.10) và Tiểu học Vĩnh Phúc (16.10).</p>
             </article>
 
             <article className="feature-card">
-              <div className="feature-symbol" aria-hidden="true"><span className="symbol-book">❄</span><span className="symbol-star">✦</span></div>
-              <div className="feature-meta micro">Những điều còn vang vọng</div>
-              <h3>Giữ lại mùa thương</h3>
-              <p>Gom những khoảnh khắc đẹp thành một trang lưu bút dành cho đại gia đình Libreria.</p>
+              <div className="feature-meta micro">03 · CHẶNG TIẾP THEO</div>
+              <h3>Cập nhật thêm sự kiện sau</h3>
+              <p>Thông tin và hình ảnh của hoạt động tiếp theo trong Mùa 8 sẽ được bổ sung trực tiếp vào trang khi chương trình hoàn tất.</p>
             </article>
           </div>
         </div>
