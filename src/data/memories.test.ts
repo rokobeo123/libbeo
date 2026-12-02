@@ -18,4 +18,9 @@ describe('Libreria Mùa 8 memory archive', () => {
     expect(memories.every(({ src, source }) => src.startsWith('/images/') && source.startsWith('https://www.facebook.com/'))).toBe(true);
     expect(groupPhoto.src).toBe('/images/group.jpg');
   });
+
+  it('keeps the memory journey as one shared-event chapter with two stops', () => {
+    expect(chapters).toHaveLength(1);
+    expect(chapters[0].stops).toHaveLength(2);
+  });
 });

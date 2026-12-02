@@ -15,16 +15,16 @@ gsap.registerPlugin(ScrollTrigger);
 const showcaseStops = [
   {
     id: 'tqt',
-    label: 'DỆT SẮC ĐAN MÂY · ĐIỂM TRƯỜNG 01 (07–08.10)',
-    title: 'TIỂU HỌC TRẦN QUỐC TOẢN.',
-    body: 'Điểm trường đầu tiên trong chuỗi sự kiện Dệt Sắc Đan Mây — nơi những trang sách được mở ra giữa tiếng cười giòn tan và những cánh tay bé nhỏ giơ cao.',
+    label: 'ĐIỂM TRƯỜNG · 07–08.10',
+    title: 'Tiểu học Trần Quốc Toản',
+    body: 'Những trang sách được mở ra giữa tiếng cười giòn tan và những cánh tay bé nhỏ giơ cao.',
     src: '/images/tran-quoc-toan-01.jpg',
   },
   {
     id: 'vp',
-    label: 'DỆT SẮC ĐAN MÂY · ĐIỂM TRƯỜNG 02 (16.10)',
-    title: 'TIỂU HỌC VĨNH PHÚC.',
-    body: 'Điểm trường thứ hai của cùng sự kiện Dệt Sắc Đan Mây — tiếp nối hành trình trao sách, tặng quà và lưu giữ những khoảnh khắc dịu dàng cùng thầy cô và học sinh.',
+    label: 'ĐIỂM TRƯỜNG · 16.10',
+    title: 'Tiểu học Vĩnh Phúc',
+    body: 'Cùng một hành trình trao sách, tặng quà và sẻ chia những khoảnh khắc dịu dàng với thầy cô và học sinh.',
     src: '/images/vinh-phuc-01.jpg',
   },
 ];
@@ -34,6 +34,7 @@ export default function App() {
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
   const [activePhase, setActivePhase] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const activeStop = showcaseStops[activePhase];
 
   const heroRef = useRef<HTMLElement>(null);
   const codaRef = useRef<HTMLElement>(null);
@@ -58,22 +59,31 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const context = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.7 } });
-      tl.from('.hero-topbar', { y: -12, duration: 0.5 })
-        .from('.hero-copy .eyebrow', { y: 12, duration: 0.45 }, '-=0.3')
-        .from('.hero-heading .echo-front-line', { yPercent: 28, stagger: 0.08, duration: 0.6 }, '-=0.3')
-        .from('.hero-description', { y: 12, duration: 0.45 }, '-=0.3')
-        .from('.hero-aside', { y: 14, duration: 0.5 }, '-=0.35');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.7 } });
+        tl.from('.hero-topbar', { y: -12, duration: 0.5 })
+          .from('.hero-copy .eyebrow', { y: 12, duration: 0.45 }, '-=0.3')
+          .from('.hero-heading .echo-front-line', { yPercent: 28, stagger: 0.08, duration: 0.6 }, '-=0.3')
+          .from('.hero-description, .hero-signature', { y: 12, duration: 0.45 }, '-=0.3')
+          .from('.hero-aside', { y: 14, duration: 0.5 }, '-=0.35');
+      }
 
-      gsap.from('.coda-inner', {
-        y: 36,
-        duration: 0.85,
-        scrollTrigger: { trigger: codaRef.current, start: 'top 80%', end: 'center center', scrub: 0.75 },
-      });
+      if (!reduceMotion) {
+        gsap.from('.coda-inner', {
+          y: 24,
+          duration: 0.85,
+          ease: 'none',
+          scrollTrigger: { trigger: codaRef.current, start: 'top 80%', end: 'center center', scrub: 0.75 },
+        });
+      }
     });
     return () => context.revert();
   }, []);
+
+
 
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
@@ -123,10 +133,14 @@ export default function App() {
           aria-hidden="true"
         />
         <div className="hero-bg-scrim" aria-hidden="true" />
+        <div className="holiday-light holiday-light-one" aria-hidden="true" />
+        <div className="holiday-light holiday-light-two" aria-hidden="true" />
         <ParticleField density={380} />
 
         <div className="hero-shell">
           <div className="hero-gridlines" aria-hidden="true" />
+          <span className="hero-ornament ornament-one" aria-hidden="true" />
+          <span className="hero-ornament ornament-two" aria-hidden="true" />
 
           {/* Card Internal Topbar */}
           <div className="hero-topbar">
@@ -142,11 +156,12 @@ export default function App() {
 
           {/* Giant Background Watermark */}
           <div className="hero-word" aria-hidden="true">christmas</div>
+          <div className="hero-ribbon"><span>Mùa 8</span><i aria-hidden="true" /><span>Giáng sinh · Bình an · Tri ân</span></div>
 
           {/* Left Hero Copy */}
           <div className="hero-copy">
             <div className="eyebrow micro">
-              LIBRERIA PROJECT · MÙA 8 — GIÁNG SINH 2026
+              Một mùa đọc · Một mùa sẻ chia
             </div>
 
             <h1 className="hero-heading echo-title">
@@ -161,12 +176,13 @@ export default function App() {
             </h1>
 
             <p className="hero-description">
-              Chúc đại gia đình Libreria một mùa Giáng sinh an lành, ấm áp ánh đèn và tràn ngập niềm vui sum vầy — cùng nhau lật mở những trang ký ức đẹp của Mùa 8.
+              Gửi đại gia đình Libreria — chúc một mùa Giáng sinh an lành, ấm áp ánh đèn và tràn đầy niềm vui sum vầy. Cảm ơn vì đã cùng nhau viết nên những trang ký ức đẹp của Mùa 8.
             </p>
+            <p className="hero-signature">Một mùa đã khép lại. Những điều tử tế còn ở lại.</p>
           </div>
 
           {/* Right Floating Preview Card */}
-          <aside className="hero-aside">
+          <aside className="hero-aside" aria-label="Khoảnh khắc của Dệt Sắc Đan Mây">
             <button
               type="button"
               className="hero-aside-card"
@@ -190,7 +206,7 @@ export default function App() {
           onClick={() => scrollToSection('#intro')}
           aria-label="Cuộn xuống"
         >
-          <span className="micro">SCROLL TO ENTER</span>
+          <span className="micro">Cuộn để mở trang đầu</span>
           <span className="scroll-cue-circle" aria-hidden="true">↓</span>
         </button>
       </section>
@@ -198,11 +214,10 @@ export default function App() {
       {/* Section 1: Intro Editorial Christmas Greeting */}
       <section id="intro" className="intro section-pad">
         <div className="shell intro-grid">
-          <div className="eyebrow micro">✦ LỜI CHÚC GIÁNG SINH</div>
+          <div className="eyebrow micro">Gửi những người đã cùng đi qua mùa 8</div>
           <div className="intro-content">
             <h2 className="intro-headline">
-              GIÁNG SINH AN LÀNH.{' '}
-              <span className="text-ember">MÙA ĐÔNG ẤM ÁP TÌNH THƯƠNG.</span>
+              Một mùa đông <span className="text-ember">được sưởi ấm bằng sẻ chia.</span>
             </h2>
             <p className="intro-note">
               Khi chuông Giáng sinh ngân vang giữa tiết trời se lạnh cuối năm, trang lưu bút này gửi lời chúc bình an và tri ân sâu sắc tới từng thành viên, thầy cô và các em nhỏ đã cùng Libreria Project Mùa 8 tạo nên những kỷ niệm rực rỡ.
@@ -216,8 +231,8 @@ export default function App() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <div className="eyebrow micro">✦ TINH THẦN GIÁNG SINH MÙA 8</div>
-              <h2 className="section-title">NHỮNG MÓN QUÀ TỪ TRÁI TIM.</h2>
+              <div className="eyebrow micro">Một mùa trao đi, nhiều mùa ở lại</div>
+              <h2 className="section-title">Những điều ta cùng giữ gìn.</h2>
             </div>
             <p className="section-lead">
               Mỗi sự kiện của Libreria là một ngọn nến nhỏ góp phần thắp sáng mùa đông — mang theo tri thức, sự lắng nghe và hơi ấm sẻ chia.
@@ -226,33 +241,24 @@ export default function App() {
 
           <div className="feature-grid">
             <article className="feature-card">
-              <div className="feature-symbol" aria-hidden="true">
-                <span className="symbol-ring" />
-                <span className="symbol-core">✦ 01</span>
-              </div>
-              <div className="feature-meta micro">01 / QUÀ TẶNG TRI THỨC</div>
-              <h3>MANG TRANG SÁCH MỚI</h3>
-              <p>Góp nhặt từng đầu sách hay như món quà Giáng sinh sớm, mở ra những chân trời mới cho các em nhỏ.</p>
+              <div className="feature-symbol" aria-hidden="true"><span className="symbol-book">Aa</span><span className="symbol-star">✦</span></div>
+              <div className="feature-meta micro">Những trang đầu tiên</div>
+              <h3>Mở ra chân trời mới</h3>
+              <p>Mỗi cuốn sách trao tay là một ô cửa nhỏ mở ra thế giới rộng hơn cho các em.</p>
             </article>
 
             <article className="feature-card">
-              <div className="feature-symbol" aria-hidden="true">
-                <span className="symbol-ring" />
-                <span className="symbol-core">✦ 02</span>
-              </div>
-              <div className="feature-meta micro">02 / ĐÊM ĐÔNG ẤM ÁP</div>
-              <h3>SẺ CHIA YÊU THƯƠNG</h3>
-              <p>Những cái nắm tay, tiếng cười giòn tan và ánh mắt rạng rỡ đủ sức sưởi ấm cả một mùa lễ hội.</p>
+              <div className="feature-symbol" aria-hidden="true"><span className="symbol-book">♡</span><span className="symbol-star">✦</span></div>
+              <div className="feature-meta micro">Những bàn tay chung sức</div>
+              <h3>Trao nhau hơi ấm</h3>
+              <p>Thầy cô, gia đình, tình nguyện viên và các em nhỏ — mỗi người góp một chút dịu dàng.</p>
             </article>
 
             <article className="feature-card">
-              <div className="feature-symbol" aria-hidden="true">
-                <span className="symbol-ring" />
-                <span className="symbol-core">✦ 03</span>
-              </div>
-              <div className="feature-meta micro">03 / LƯU BÚT GIÁNG SINH</div>
-              <h3>KÝ ỨC MÙA 8</h3>
-              <p>Gói ghém trọn vẹn các sự kiện — mở đầu bằng Dệt Sắc Đan Mây — thành kỷ vật mùa đông cho đại gia đình Libreria.</p>
+              <div className="feature-symbol" aria-hidden="true"><span className="symbol-book">❄</span><span className="symbol-star">✦</span></div>
+              <div className="feature-meta micro">Những điều còn vang vọng</div>
+              <h3>Giữ lại mùa thương</h3>
+              <p>Gom những khoảnh khắc đẹp thành một trang lưu bút dành cho đại gia đình Libreria.</p>
             </article>
           </div>
         </div>
@@ -262,28 +268,36 @@ export default function App() {
       <section id="places" className="showcase section-pad">
         <div className="shell showcase-layout">
           <div className="showcase-sticky">
+            <div className="showcase-chapter-mark" aria-hidden="true">01<span> / 01</span></div>
             <div className="showcase-frame">
-              <img src={showcaseStops[activePhase].src} alt={showcaseStops[activePhase].title} />
+              <img key={activeStop.id} src={activeStop.src} alt={activeStop.title} />
               <div className="showcase-scrim" />
               <div className="showcase-caption micro">
-                <span>SỰ KIỆN 01 // DỆT SẮC ĐAN MÂY</span>
-                <span>{showcaseStops[activePhase].label}</span>
+                <span>{activeStop.label}</span>
+                <span>ẢNH LƯU NIỆM</span>
               </div>
             </div>
+            <p className="showcase-image-credit">Ảnh tư liệu do Libreria Project cung cấp</p>
           </div>
 
           <div className="showcase-steps">
+            <div className="eyebrow micro showcase-kicker">Một sự kiện · Hai điểm trường</div>
+            <h2 className="showcase-chapter-title">Dệt sắc<br /><em>đan mây.</em></h2>
+            <p className="showcase-chapter-note">Cùng một chuyến đi, những cuộc gặp gỡ khác nhau. Mỗi điểm dừng mở thêm một trang mới của hành trình sẻ chia.</p>
             {showcaseStops.map((stop, idx) => (
-              <div
+              <button
+                type="button"
                 key={stop.id}
                 className={`showcase-step ${activePhase === idx ? 'is-active' : ''}`}
                 onMouseEnter={() => setActivePhase(idx)}
+                onFocus={() => setActivePhase(idx)}
                 onClick={() => setActivePhase(idx)}
+                aria-pressed={activePhase === idx}
               >
-                <div className="step-label">{stop.label}</div>
-                <h3>{stop.title}</h3>
-                <p>{stop.body}</p>
-              </div>
+                <span className="step-label">{stop.label}</span>
+                <span className="step-heading">{stop.title}</span>
+                <span className="step-body">{stop.body}</span>
+              </button>
             ))}
           </div>
         </div>
@@ -308,7 +322,7 @@ export default function App() {
           <div className="coda-narrative">
             <div className="eyebrow micro">✦ CODA // MERRY CHRISTMAS</div>
             <h2 className="coda-heading">
-              GIÁNG SINH AN LÀNH, <span className="text-ember">LIBRERIA MÙA 8.</span>
+              Cảm ơn vì đã<br /><span className="text-ember">cùng nhau viết tiếp.</span>
             </h2>
             <div className="coda-credits">
               <p>Gửi các em nhỏ — mong những trang sách luôn thắp sáng ước mơ trong mùa lễ hội.</p>
