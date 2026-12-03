@@ -212,7 +212,7 @@ export default function App() {
           </a>
 
           <nav className="nav-links" aria-label="Điều hướng chính">
-            <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>LỜI CHÚC</a>
+            <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>GIỚI THIỆU</a>
             <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>DỰ ÁN</a>
             <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>ĐIỂM TRƯỜNG</a>
             <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
@@ -250,7 +250,7 @@ export default function App() {
           <div className="hero-topbar">
             <span className="micro">DEC 2026 // GIÁNG SINH AN LÀNH</span>
             <div className="hero-topbar-links">
-              <button type="button" onClick={() => scrollToSection('#intro')}>LỜI CHÚC</button>
+              <button type="button" onClick={() => scrollToSection('#intro')}>GIỚI THIỆU</button>
               <button type="button" onClick={() => scrollToSection('#places')}>ĐIỂM TRƯỜNG</button>
               <button type="button" onClick={() => scrollToSection('#journey')}>SỰ KIỆN</button>
               <button type="button" onClick={() => scrollToSection('#coda')}>SUM VẦY</button>
@@ -297,23 +297,23 @@ export default function App() {
         </button>
       </section>
 
-      {/* Section 1: Intro Christmas Greeting */}
+      {/* Section 1: Libreria Project Introduction (Project Info Only) */}
       <section ref={introRef} id="intro" className="intro section-pad">
         <div className="shell intro-grid">
           <div className="intro-meta-col">
-            <div className="eyebrow micro">LIBRERIA PROJECT · MÙA 8</div>
+            <div className="eyebrow micro">GIỚI THIỆU DỰ ÁN</div>
             <dl className="intro-ledger">
               <div><dt className="micro">DỰ ÁN</dt><dd>Libreria Project</dd></div>
-              <div><dt className="micro">CHẶNG</dt><dd>Mùa 8 · 2026</dd></div>
-              <div><dt className="micro">DỊP</dt><dd>Merry Christmas</dd></div>
+              <div><dt className="micro">LĨNH VỰC</dt><dd>Thiện nguyện &amp; Văn hóa đọc</dd></div>
+              <div><dt className="micro">CHẶNG HIỆN TẠI</dt><dd>Mùa 8</dd></div>
             </dl>
           </div>
           <div className="intro-content">
             <h2 className="intro-headline">
-              Chúc mừng Giáng sinh, <span className="text-ember">Libreria.</span>
+              Libreria Project.
             </h2>
             <p className="intro-note">
-              Cảm ơn các thành viên, tình nguyện viên, thầy cô và những người đã đồng hành cùng Libreria Project Mùa 8. Trang này lưu lại lời chúc cuối năm và những hình ảnh từ các điểm trường đã đi qua.
+              Libreria Project là dự án cộng đồng hướng tới việc mang sách và các hoạt động đọc đến gần hơn với học sinh tiểu học. Mỗi mùa hoạt động là một chuỗi các chuyến đi thực tế tại trường học — nơi tình nguyện viên cùng chuẩn bị đầu sách, phần quà và tổ chức các buổi giao lưu trực tiếp cùng các em.
             </p>
           </div>
         </div>
@@ -324,34 +324,34 @@ export default function App() {
         <div className="shell">
           <div className="section-head">
             <div>
-              <div className="eyebrow micro">VỀ DỰ ÁN</div>
+              <div className="eyebrow micro">THÔNG TIN DỰ ÁN</div>
               <h2 className="section-title">Libreria Project · Mùa 8</h2>
             </div>
             <p className="section-lead">
-              Dự án cộng đồng lan tỏa thói quen đọc sách và đồng hành cùng học sinh tiểu học qua các chuyến đi trao sách, tặng quà và sinh hoạt tại điểm trường.
+              Tổng quan mục tiêu, hình thức tổ chức và cấu trúc hoạt động của Libreria Project trong Mùa 8.
             </p>
           </div>
 
           <div className="feature-grid">
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg></div>
-              <div className="feature-meta micro">01 · HOẠT ĐỘNG</div>
-              <h3>Trao sách &amp; sinh hoạt cùng học sinh</h3>
-              <p>Tổ chức các buổi đọc sách, giao lưu và trao quà trực tiếp tại trường tiểu học với sự tham gia của tình nguyện viên dự án.</p>
+              <div className="feature-meta micro">01 · MỤC TIÊU</div>
+              <h3>Lan tỏa thói quen đọc sách</h3>
+              <p>Xây dựng tủ sách, trao tặng đầu sách phù hợp lứa tuổi và tổ chức các hoạt động đọc tại trường tiểu học.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V8.5"/></svg></div>
-              <div className="feature-meta micro">02 · ĐÃ THỰC HIỆN (MÙA 8)</div>
-              <h3>Dệt Sắc Đan Mây — 2 điểm trường</h3>
-              <p>Đã hoàn thành hai điểm dừng trong tháng 10 tại Tiểu học Trần Quốc Toản (07–08.10) và Tiểu học Vĩnh Phúc (16.10).</p>
+              <div className="feature-meta micro">02 · HÌNH THỨC</div>
+              <h3>Hoạt động trực tiếp tại điểm trường</h3>
+              <p>Tình nguyện viên của dự án trực tiếp chuẩn bị chương trình, trao quà và đồng hành cùng thầy cô, học sinh.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
-              <div className="feature-meta micro">03 · CHẶNG TIẾP THEO</div>
-              <h3>Cập nhật thêm sự kiện sau</h3>
-              <p>Thông tin và hình ảnh của hoạt động tiếp theo trong Mùa 8 sẽ được bổ sung trực tiếp vào trang khi chương trình hoàn tất.</p>
+              <div className="feature-meta micro">03 · LƯU TRỮ MÙA 8</div>
+              <h3>Tổng kết từng chặng sự kiện</h3>
+              <p>Mỗi sự kiện trong Mùa 8 được lưu lại theo từng chặng và cập nhật thêm khi các hoạt động tiếp theo hoàn tất.</p>
             </article>
           </div>
         </div>
