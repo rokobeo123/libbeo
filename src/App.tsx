@@ -214,7 +214,7 @@ export default function App() {
           <nav className="nav-links" aria-label="Điều hướng chính">
             <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>LỜI CHÚC</a>
             <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>DỰ ÁN</a>
-            <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>DỆT SẮC ĐAN MÂY</a>
+            <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>ĐIỂM TRƯỜNG</a>
             <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
             <button
               type="button"
@@ -251,7 +251,7 @@ export default function App() {
             <span className="micro">DEC 2026 // GIÁNG SINH AN LÀNH</span>
             <div className="hero-topbar-links">
               <button type="button" onClick={() => scrollToSection('#intro')}>LỜI CHÚC</button>
-              <button type="button" onClick={() => scrollToSection('#places')}>DỆT SẮC ĐAN MÂY</button>
+              <button type="button" onClick={() => scrollToSection('#places')}>ĐIỂM TRƯỜNG</button>
               <button type="button" onClick={() => scrollToSection('#journey')}>SỰ KIỆN</button>
               <button type="button" onClick={() => scrollToSection('#coda')}>SUM VẦY</button>
             </div>
@@ -303,9 +303,9 @@ export default function App() {
           <div className="intro-meta-col">
             <div className="eyebrow micro">LIBRERIA PROJECT · MÙA 8</div>
             <dl className="intro-ledger">
-              <div><dt className="micro">CHỦ ĐỀ</dt><dd>Giáng sinh 2026</dd></div>
-              <div><dt className="micro">SỰ KIỆN</dt><dd>Dệt Sắc Đan Mây</dd></div>
-              <div><dt className="micro">ĐIỂM TRƯỜNG</dt><dd>Trần Quốc Toản · Vĩnh Phúc</dd></div>
+              <div><dt className="micro">DỰ ÁN</dt><dd>Libreria Project</dd></div>
+              <div><dt className="micro">CHẶNG</dt><dd>Mùa 8 · 2026</dd></div>
+              <div><dt className="micro">DỊP</dt><dd>Merry Christmas</dd></div>
             </dl>
           </div>
           <div className="intro-content">
@@ -374,7 +374,7 @@ export default function App() {
           </div>
 
           <div className="showcase-steps">
-            <div className="eyebrow micro showcase-kicker">Một sự kiện · Hai điểm trường</div>
+            <div className="eyebrow micro showcase-kicker">SỰ KIỆN 01 · HAI ĐIỂM TRƯỜNG</div>
             <h2 className="showcase-chapter-title">Dệt sắc<br /><em>đan mây.</em></h2>
             <p className="showcase-chapter-note">Cùng một chuyến đi, những cuộc gặp gỡ khác nhau. Cuộn xuống để chuyển qua từng điểm dừng của hành trình.</p>
             {showcaseStops.map((stop, idx) => (
