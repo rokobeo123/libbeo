@@ -1,0 +1,435 @@
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { groupPhoto, memories } from './data/memories';
+import { useLenis } from './lib/useLenis';
+import { ParticleField } from './components/ParticleField';
+import { HeroThreeScene } from './components/HeroThreeScene';
+
+const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
+const PhotoLightbox = lazy(() => import('./components/PhotoLightbox').then((m) => ({ default: m.PhotoLightbox })));
+
+const useSmoothScroll = import.meta.env.VITE_DISABLE_MOTION !== '1';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const showcaseStops = [
+  {
+    id: 'tqt',
+    label: 'ĐIỂM TRƯỜNG · 07–08.10',
+    title: 'Tiểu học Trần Quốc Toản',
+    body: 'Những trang sách được mở ra giữa tiếng cười giòn tan và những cánh tay bé nhỏ giơ cao.',
+    src: '/images/tran-quoc-toan-01.jpg',
+  },
+  {
+    id: 'vp',
+    label: 'ĐIỂM TRƯỜNG · 16.10',
+    title: 'Tiểu học Vĩnh Phúc',
+    body: 'Cùng một hành trình trao sách, tặng quà và sẻ chia những khoảnh khắc dịu dàng với thầy cô và học sinh.',
+    src: '/images/vinh-phuc-01.jpg',
+  },
+];
+
+export default function App() {
+  if (useSmoothScroll) useLenis();
+  const [activePhoto, setActivePhoto] = useState<number | null>(null);
+  const [activePhase, setActivePhase] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const activeStop = showcaseStops[activePhase];
+
+  const mainRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLElement>(null);
+  const methodRef = useRef<HTMLElement>(null);
+  const placesRef = useRef<HTMLElement>(null);
+  const codaRef = useRef<HTMLElement>(null);
+
+  const closeLightbox = useCallback(() => setActivePhoto(null), []);
+  const stepLightbox = useCallback((direction: number) => {
+    setActivePhoto((current) => (current === null ? null : (current + direction + memories.length) % memories.length));
+  }, []);
+
+  const scrollToSection = (selector: string) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const context = gsap.context(() => {
+      // 1. Opening film title sequence
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.75 } });
+      tl.from('.hero-topbar', { y: -12, opacity: 0, duration: 0.5 })
+        .from('.hero-heading .echo-front-line', { yPercent: 32, opacity: 0, stagger: 0.1, duration: 0.65 }, '-=0.3')
+        .from('.hero-description', { y: 14, opacity: 0, duration: 0.5 }, '-=0.35')
+;
+
+      // 2. Global cinema timeline progress bar
+      gsap.to('.cinema-rail-fill', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: mainRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+        },
+      });
+
+      // 3. Multi-plane parallax exit on Hero
+      gsap.to('.hero-copy', {
+        y: -70,
+        opacity: 0.15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+      gsap.to('.hero-word', {
+        x: 90,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+
+      // 4. Scene 2 (#intro): scrubbed editorial reveal
+      gsap.from('#intro .intro-headline, #intro .intro-note', {
+        y: 44,
+        opacity: 0,
+        stagger: 0.14,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: introRef.current,
+          start: 'top 82%',
+          end: 'top 35%',
+          scrub: 0.7,
+        },
+      });
+
+      // 5. Scene 3 (#method): project cards staggered choreography
+      gsap.from('#method .section-head > *', {
+        y: 32,
+        opacity: 0,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: methodRef.current,
+          start: 'top 82%',
+          end: 'top 42%',
+          scrub: 0.65,
+        },
+      });
+      gsap.from('#method .feature-card', {
+        y: 48,
+        opacity: 0,
+        stagger: 0.14,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#method .feature-grid',
+          start: 'top 85%',
+          end: 'top 42%',
+          scrub: 0.7,
+        },
+      });
+
+      // 6. Scene 4 (#places): scroll-driven stop switching (0 -> 1)
+      ScrollTrigger.create({
+        trigger: placesRef.current,
+        start: 'top center',
+        end: 'bottom center',
+        onUpdate: (self) => {
+          const nextPhase = self.progress >= 0.48 ? 1 : 0;
+          setActivePhase((prev) => (prev === nextPhase ? prev : nextPhase));
+        },
+      });
+
+      // 7. Scene 6 (#coda): cinema letterbox reveal & closing credits
+      gsap.from('.echo-group-showcase', {
+        clipPath: 'inset(6% 4% 6% 4%)',
+        scale: 0.96,
+        opacity: 0.5,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: codaRef.current,
+          start: 'top 85%',
+          end: 'top 25%',
+          scrub: 0.75,
+        },
+      });
+      gsap.from('.coda-narrative > *', {
+        y: 36,
+        opacity: 0,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.coda-narrative',
+          start: 'top 85%',
+          end: 'top 45%',
+          scrub: 0.7,
+        },
+      });
+    }, mainRef);
+    return () => context.revert();
+  }, []);
+
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refresh);
+    return () => window.removeEventListener('load', refresh);
+  }, []);
+
+  const currentPhoto = activePhoto === null ? null : memories[activePhoto];
+
+  return (
+    <main ref={mainRef} className="echo-vale-theme">
+      {/* Global Video-Timeline Progress Bar */}
+      <div className="cinema-rail" aria-hidden="true">
+        <div className="cinema-rail-fill" />
+      </div>
+
+      {/* Fixed Minimalist Top Navigation */}
+      <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="shell nav-inner">
+          <a href="#home" className="brand" aria-label="Libreria Project Mùa 8">
+            <img className="brand-logo-img" src="/images/jingle-bear-logo.jpg" alt="Jingle Bear — Libreria Project" />
+            <span className="micro">LIBRERIA MÙA 8</span>
+          </a>
+
+          <nav className="nav-links" aria-label="Điều hướng chính">
+            <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>GIỚI THIỆU</a>
+            <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>DỰ ÁN</a>
+            <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>ĐIỂM TRƯỜNG</a>
+            <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
+            <button
+              type="button"
+              className="nav-cta"
+              onClick={() => scrollToSection('#coda')}
+            >
+              <span className="micro">✦ MERRY CHRISTMAS</span>
+              <span className="cta-dot" aria-hidden="true" />
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {/* Framed Portal Hero with Full-Bleed Christmas Video Background */}
+      <section ref={heroRef} className="echo-hero" id="home">
+        <video
+          className="hero-sleigh-bg"
+          src="/videos/christmas-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
+        <div className="hero-bg-scrim" aria-hidden="true" />
+        <ParticleField density={380} />
+
+        <div className="hero-shell">
+          <div className="hero-gridlines" aria-hidden="true" />
+
+          {/* Card Internal Topbar */}
+          <div className="hero-topbar">
+            <span className="micro">DEC 2026 // GIÁNG SINH AN LÀNH</span>
+            <div className="hero-topbar-links">
+              <button type="button" onClick={() => scrollToSection('#intro')}>GIỚI THIỆU</button>
+              <button type="button" onClick={() => scrollToSection('#places')}>ĐIỂM TRƯỜNG</button>
+              <button type="button" onClick={() => scrollToSection('#journey')}>SỰ KIỆN</button>
+              <button type="button" onClick={() => scrollToSection('#coda')}>SUM VẦY</button>
+            </div>
+            <span className="micro text-gold">✦ 24.12 · NOEL</span>
+          </div>
+
+          {/* Giant Background Watermark */}
+          <div className="hero-word" aria-hidden="true">christmas</div>
+          <div className="hero-stage-grid">
+
+          {/* Left Hero Copy */}
+          <div className="hero-copy">
+            <h1 className="hero-heading echo-title">
+              <span className="echo-line">
+                <span className="echo-ghost" aria-hidden="true">MERRY</span>
+                <span className="echo-front-line">MERRY</span>
+              </span>
+              <span className="echo-line">
+                <span className="echo-ghost" aria-hidden="true">CHRISTMAS.</span>
+                <span className="echo-front-line text-glow">CHRISTMAS.</span>
+              </span>
+            </h1>
+
+            <p className="hero-description">
+              Gửi đại gia đình Libreria — chúc một mùa Giáng sinh an lành, ấm áp ánh đèn và tràn đầy niềm vui sum vầy. Cảm ơn vì đã cùng nhau viết nên những trang ký ức đẹp của Mùa 8.
+            </p>
+          </div>
+
+            {/* Right Interactive ThreeUI 3D Portal */}
+            <HeroThreeScene />
+          </div>
+        </div>
+
+        {/* Scroll Cue */}
+        <button
+          type="button"
+          className="scroll-cue"
+          onClick={() => scrollToSection('#intro')}
+          aria-label="Cuộn xuống"
+        >
+          <span className="micro">Cuộn để xem hành trình</span>
+          <span className="scroll-cue-circle" aria-hidden="true">↓</span>
+        </button>
+      </section>
+
+      {/* Section 1: Libreria Project Introduction (Project Info Only) */}
+      <section ref={introRef} id="intro" className="intro section-pad">
+        <div className="shell intro-grid">
+          <div className="intro-meta-col">
+            <div className="eyebrow micro">GIỚI THIỆU DỰ ÁN</div>
+            <dl className="intro-ledger">
+              <div><dt className="micro">DỰ ÁN</dt><dd>Libreria Project</dd></div>
+              <div><dt className="micro">LĨNH VỰC</dt><dd>Thiện nguyện &amp; Văn hóa đọc</dd></div>
+              <div><dt className="micro">CHẶNG HIỆN TẠI</dt><dd>Mùa 8</dd></div>
+            </dl>
+          </div>
+          <div className="intro-content">
+            <h2 className="intro-headline">
+              Libreria Project.
+            </h2>
+            <p className="intro-note">
+              Libreria Project là dự án cộng đồng hướng tới việc mang sách và các hoạt động đọc đến gần hơn với học sinh tiểu học. Mỗi mùa hoạt động là một chuỗi các chuyến đi thực tế tại trường học — nơi tình nguyện viên cùng chuẩn bị đầu sách, phần quà và tổ chức các buổi giao lưu trực tiếp cùng các em.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: Project Overview */}
+      <section ref={methodRef} id="method" className="features section-pad">
+        <div className="shell">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow micro">THÔNG TIN DỰ ÁN</div>
+              <h2 className="section-title">Libreria Project · Mùa 8</h2>
+            </div>
+            <p className="section-lead">
+              Tổng quan mục tiêu, hình thức tổ chức và cấu trúc hoạt động của Libreria Project trong Mùa 8.
+            </p>
+          </div>
+
+          <div className="feature-grid">
+            <article className="feature-card">
+              <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg></div>
+              <div className="feature-meta micro">01 · MỤC TIÊU</div>
+              <h3>Lan tỏa thói quen đọc sách</h3>
+              <p>Xây dựng tủ sách, trao tặng đầu sách phù hợp lứa tuổi và tổ chức các hoạt động đọc tại trường tiểu học.</p>
+            </article>
+
+            <article className="feature-card">
+              <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V8.5"/></svg></div>
+              <div className="feature-meta micro">02 · HÌNH THỨC</div>
+              <h3>Hoạt động trực tiếp tại điểm trường</h3>
+              <p>Tình nguyện viên của dự án trực tiếp chuẩn bị chương trình, trao quà và đồng hành cùng thầy cô, học sinh.</p>
+            </article>
+
+            <article className="feature-card">
+              <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+              <div className="feature-meta micro">03 · LƯU TRỮ MÙA 8</div>
+              <h3>Tổng kết từng chặng sự kiện</h3>
+              <p>Mỗi sự kiện trong Mùa 8 được lưu lại theo từng chặng và cập nhật thêm khi các hoạt động tiếp theo hoàn tất.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Warm Winter Snow Sticky Showcase — Event 01: Dệt Sắc Đan Mây (2 school stops) */}
+      <section ref={placesRef} id="places" className="showcase section-pad">
+        <div className="shell showcase-layout">
+          <div className="showcase-sticky">
+            <div className="showcase-chapter-mark" aria-hidden="true">01<span> / 01</span></div>
+            <div className="showcase-frame">
+              <img key={activeStop.id} className="showcase-photo-fade" src={activeStop.src} alt={activeStop.title} />
+              <div className="showcase-scrim" />
+              <div className="showcase-caption micro">
+                <span>{activeStop.label}</span>
+                <span>ẢNH LƯU NIỆM</span>
+              </div>
+            </div>
+            <p className="showcase-image-credit">Ảnh tư liệu do Libreria Project cung cấp</p>
+          </div>
+
+          <div className="showcase-steps">
+            <div className="eyebrow micro showcase-kicker">SỰ KIỆN 01 · HAI ĐIỂM TRƯỜNG</div>
+            <h2 className="showcase-chapter-title">Dệt sắc<br /><em>đan mây.</em></h2>
+            <p className="showcase-chapter-note">Cùng một chuyến đi, những cuộc gặp gỡ khác nhau. Cuộn xuống để chuyển qua từng điểm dừng của hành trình.</p>
+            {showcaseStops.map((stop, idx) => (
+              <button
+                type="button"
+                key={stop.id}
+                className={`showcase-step ${activePhase === idx ? 'is-active' : ''}`}
+                onMouseEnter={() => setActivePhase(idx)}
+                onFocus={() => setActivePhase(idx)}
+                onClick={() => setActivePhase(idx)}
+                aria-pressed={activePhase === idx}
+              >
+                <span className="step-label">{stop.label}</span>
+                <span className="step-heading">{stop.title}</span>
+                <span className="step-body">{stop.body}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Horizontal Events & Memory Gallery */}
+      <Suspense fallback={<div className="journey-fallback" />}>
+        <MemoryJourney onOpen={setActivePhoto} />
+      </Suspense>
+
+      {/* Section 5: Coda */}
+      <section ref={codaRef} id="coda" className="echo-coda">
+        <div className="shell coda-inner">
+          <figure className="echo-group-showcase">
+            <img src={groupPhoto.src} alt={groupPhoto.alt} loading="lazy" />
+            <div className="showcase-caption">
+              <span className="micro text-gold">✦ MERRY CHRISTMAS · LIBRERIA MÙA 8</span>
+              <h3>CÙNG NHAU, ĐÓN MỘT MÙA GIÁNG SINH AN LÀNH &amp; ẤM ÁP.</h3>
+            </div>
+          </figure>
+
+          <div className="coda-narrative">
+            <div className="eyebrow micro">MERRY CHRISTMAS · LIBRERIA MÙA 8</div>
+            <h2 className="coda-heading">
+              Cảm ơn vì đã cùng nhau <span className="text-ember">viết tiếp.</span>
+            </h2>
+            <div className="coda-credits">
+              <p>Gửi các em nhỏ — mong những trang sách luôn mang đến thật nhiều niềm vui.</p>
+              <p>Gửi thầy cô, gia đình và những tấm lòng đã đón Libreria bằng sự dịu dàng.</p>
+              <p>Gửi từng tình nguyện viên đã cùng nhau làm nên một Mùa 8 đáng nhớ.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Lightbox */}
+      <Suspense fallback={null}>
+        <PhotoLightbox photo={currentPhoto} onClose={closeLightbox} onStep={stepLightbox} />
+      </Suspense>
+    </main>
+  );
+}
