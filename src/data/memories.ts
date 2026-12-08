@@ -57,7 +57,6 @@ export const memories: MemoryPhoto[] = [
   { id: 'jingle-01', stopId: 'the-coffee-links', src: '/images/jingle-bear-01.jpg', alt: 'Những chồng sách quyên góp cùng túi quà Giáng sinh tại Jingle Bear', source: jingleBearSource, focalPoint: '50% 50%' },
   { id: 'jingle-02', stopId: 'the-coffee-links', src: '/images/jingle-bear-02.jpg', alt: 'Thành viên nhà Gấu và khách tham dự quây quần bên bàn sách, khay quà thủ công và cây thông nhỏ', source: jingleBearSource, focalPoint: '50% 45%' },
   { id: 'jingle-03', stopId: 'the-coffee-links', src: '/images/jingle-bear-03.jpg', alt: 'Khách tham dự nhận giấy chứng nhận Jingle Bear cùng tình nguyện viên nhà Gấu', source: jingleBearSource, focalPoint: '50% 35%' },
-  { id: 'jingle-04', stopId: 'the-coffee-links', src: '/images/jingle-bear-04.jpg', alt: 'Những phần quà nhỏ và cây thông mini được trao tận tay khách tham dự tại The Coffee Links', source: jingleBearSource, focalPoint: '50% 40%' },
   { id: 'jingle-05', stopId: 'the-coffee-links', src: '/images/jingle-bear-05.jpg', alt: 'Tình nguyện viên chụp ảnh Polaroid cho hai bạn tham dự ôm gấu bông trước cây thông Giáng sinh', source: jingleBearSource, focalPoint: '50% 42%' },
 ];
 

@@ -19,7 +19,7 @@ const jingleHighlights = [
   },
   {
     id: 'polaroid',
-    photoPos: 4,
+    photoPos: 3,
     label: 'HOẠT ĐỘNG 02 · CHỤP ẢNH POLAROID',
     title: 'Góc Giáng sinh bên nhà Gấu',
     body: 'Khoảnh khắc gặp gỡ và những tấm ảnh Polaroid lưu niệm bên cây thông Noel cùng chú gấu bông của Libreria Project.',

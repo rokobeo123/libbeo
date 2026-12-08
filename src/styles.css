@@ -2045,10 +2045,72 @@ html { scrollbar-color: #b84035 #101820; }
 }
 
 
-/* Unified Showcase Variant for Event 02: Jingle Bear */
+/* Unified Showcase Variant for Event 02: Jingle Bear (Pine Green) */
 .showcase-jb {
-  background: #ece5d8;
-  border-top: 1px solid var(--sage-line);
+  background: radial-gradient(circle at 86% 18%, rgba(217, 56, 41, 0.14), transparent 44%),
+    radial-gradient(circle at 14% 82%, rgba(232, 184, 109, 0.08), transparent 48%),
+    var(--pine);
+  color: var(--bone);
+  border-top: 1px solid var(--line);
+}
+
+.showcase-jb .showcase-kicker {
+  color: var(--gold);
+}
+
+.showcase-jb .showcase-chapter-title {
+  color: var(--bone);
+}
+
+.showcase-jb .showcase-chapter-title em {
+  color: var(--gold);
+}
+
+.showcase-jb .showcase-chapter-note {
+  color: rgba(233, 237, 230, 0.78);
+}
+
+.showcase-jb .showcase-chapter-mark {
+  color: var(--bone);
+}
+
+.showcase-jb .showcase-chapter-mark span {
+  color: rgba(233, 237, 230, 0.36);
+}
+
+.showcase-jb .showcase-step {
+  border-color: var(--line);
+  background: rgba(20, 16, 15, 0.42);
+}
+
+.showcase-jb .showcase-step:hover,
+.showcase-jb .showcase-step.is-active {
+  border-color: var(--gold);
+  background: rgba(20, 16, 15, 0.72);
+}
+
+.showcase-jb .step-label {
+  color: var(--gold);
+}
+
+.showcase-jb .step-heading {
+  color: var(--bone);
+}
+
+.showcase-jb .showcase-step.is-active .step-heading {
+  color: var(--gold);
+}
+
+.showcase-jb .step-body {
+  color: rgba(233, 237, 230, 0.76);
+}
+
+.showcase-jb .showcase-frame {
+  border-color: rgba(232, 184, 109, 0.35);
+}
+
+.showcase-jb .showcase-image-credit {
+  color: rgba(233, 237, 230, 0.6);
 }
 
 .showcase-layout-reverse {
@@ -2068,23 +2130,24 @@ html { scrollbar-color: #b84035 #101820; }
 
 .jb-thumb-strip-light {
   margin-top: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .jb-thumb-strip-light .jb-thumb {
-  background: #dfd6c6;
-  border-color: rgba(17, 21, 19, 0.22);
-  opacity: 0.72;
+  background: rgba(20, 16, 15, 0.65);
+  border-color: rgba(233, 237, 230, 0.22);
+  opacity: 0.65;
 }
 
 .jb-thumb-strip-light .jb-thumb:hover,
 .jb-thumb-strip-light .jb-thumb.is-active {
   opacity: 1;
-  border-color: #913c34;
+  border-color: var(--gold);
 }
 
 .jb-inline-footer {
   padding-top: 1.5rem;
-  border-top: 1px solid var(--sage-line);
+  border-top: 1px solid var(--line);
   display: grid;
   gap: 0.75rem;
 }
@@ -2093,17 +2156,21 @@ html { scrollbar-color: #b84035 #101820; }
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.6;
-  color: rgba(28, 40, 34, 0.78);
+  color: rgba(233, 237, 230, 0.76);
+}
+
+.jb-inline-contacts strong {
+  color: var(--bone);
 }
 
 .jb-inline-contacts a {
-  color: #913c34;
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .jb-inline-link {
-  color: #913c34;
+  color: var(--gold);
   justify-self: start;
 }
 
