@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { jingleBearSource, memories } from '../data/memories';
+import { memories } from '../data/memories';
 
 type Props = {
   onOpenPhoto: (index: number) => void;
@@ -19,7 +19,7 @@ const jingleHighlights = [
   },
   {
     id: 'polaroid',
-    photoPos: 3,
+    photoPos: 4,
     label: 'HOẠT ĐỘNG 02 · CHỤP ẢNH POLAROID',
     title: 'Góc Giáng sinh bên nhà Gấu',
     body: 'Khoảnh khắc gặp gỡ và những tấm ảnh Polaroid lưu niệm bên cây thông Noel cùng chú gấu bông của Libreria Project.',
@@ -74,16 +74,6 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
               <span className="step-body">{item.body}</span>
             </button>
           ))}
-
-          <div className="jb-inline-footer">
-            <p className="jb-inline-contacts">
-              <strong>BTC Mùa 8:</strong> Trịnh Phương Anh (0944 326 464) · Nguyễn Mai Anh (0902 215 110) · Nguyễn Hà Vy (0388 533 623) ·{' '}
-              <a href="mailto:libreriaproject.hr@gmail.com">libreriaproject.hr@gmail.com</a>
-            </p>
-            <a className="stop-link jb-inline-link micro" href={jingleBearSource} target="_blank" rel="noreferrer">
-              XEM TRỌN 16 ẢNH TRÊN FACEBOOK ↗
-            </a>
-          </div>
         </div>
 
         <div className="showcase-sticky">

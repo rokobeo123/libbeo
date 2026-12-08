@@ -2130,7 +2130,7 @@ html { scrollbar-color: #b84035 #101820; }
 
 .jb-thumb-strip-light {
   margin-top: 12px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .jb-thumb-strip-light .jb-thumb {
@@ -2143,6 +2143,16 @@ html { scrollbar-color: #b84035 #101820; }
 .jb-thumb-strip-light .jb-thumb.is-active {
   opacity: 1;
   border-color: var(--gold);
+}
+
+#places .jb-thumb-strip-light .jb-thumb {
+  background: #dfd6c6;
+  border-color: rgba(17, 21, 19, 0.22);
+}
+
+#places .jb-thumb-strip-light .jb-thumb:hover,
+#places .jb-thumb-strip-light .jb-thumb.is-active {
+  border-color: #913c34;
 }
 
 .jb-inline-footer {

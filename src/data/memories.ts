@@ -52,11 +52,13 @@ export const chapters: MemoryChapter[] = [
 export const memories: MemoryPhoto[] = [
   { id: 'tran-01', stopId: 'tran-quoc-toan', src: '/images/tran-quoc-toan-01.jpg', alt: 'Học sinh cùng khám phá những trang sách tại Tiểu học Trần Quốc Toản', source: tranQuocToanSource, focalPoint: '50% 48%' },
   { id: 'tran-02', stopId: 'tran-quoc-toan', src: '/images/tran-quoc-toan-02.jpg', alt: 'Một khoảnh khắc từ hoạt động Libreria tại Tiểu học Trần Quốc Toản', source: tranQuocToanSource, focalPoint: '50% 50%' },
+  { id: 'tran-03', stopId: 'tran-quoc-toan', src: '/images/tran-quoc-toan-03.jpg', alt: 'Những phần quà dán sticker Dệt Sắc Đan Mây được chuẩn bị trao tới các em học sinh', source: tranQuocToanSource, focalPoint: '50% 50%' },
   { id: 'vinh-01', stopId: 'vinh-phuc', src: '/images/vinh-phuc-01.jpg', alt: 'Một khoảnh khắc từ hoạt động Libreria tại Tiểu học Vĩnh Phúc', source: vinhPhucSource, focalPoint: '50% 50%' },
   { id: 'vinh-02', stopId: 'vinh-phuc', src: '/images/vinh-phuc-02.jpg', alt: 'Kỷ niệm từ hoạt động tại Tiểu học Vĩnh Phúc', source: vinhPhucSource, focalPoint: '50% 50%' },
   { id: 'jingle-01', stopId: 'the-coffee-links', src: '/images/jingle-bear-01.jpg', alt: 'Những chồng sách quyên góp cùng túi quà Giáng sinh tại Jingle Bear', source: jingleBearSource, focalPoint: '50% 50%' },
   { id: 'jingle-02', stopId: 'the-coffee-links', src: '/images/jingle-bear-02.jpg', alt: 'Thành viên nhà Gấu và khách tham dự quây quần bên bàn sách, khay quà thủ công và cây thông nhỏ', source: jingleBearSource, focalPoint: '50% 45%' },
   { id: 'jingle-03', stopId: 'the-coffee-links', src: '/images/jingle-bear-03.jpg', alt: 'Khách tham dự nhận giấy chứng nhận Jingle Bear cùng tình nguyện viên nhà Gấu', source: jingleBearSource, focalPoint: '50% 35%' },
+  { id: 'jingle-04', stopId: 'the-coffee-links', src: '/images/jingle-bear-04.jpg', alt: 'Những phần quà nhỏ và cây thông mini được trao tận tay khách tham dự tại The Coffee Links', source: jingleBearSource, focalPoint: '50% 40%' },
   { id: 'jingle-05', stopId: 'the-coffee-links', src: '/images/jingle-bear-05.jpg', alt: 'Tình nguyện viên chụp ảnh Polaroid cho hai bạn tham dự ôm gấu bông trước cây thông Giáng sinh', source: jingleBearSource, focalPoint: '50% 42%' },
 ];
 

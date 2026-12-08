@@ -88,12 +88,6 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
             TIỀN SỰ KIỆN {String(chapterIdx + 1).padStart(2, '0')} // {chapter.title.toUpperCase()}
           </span>
         </div>
-        <div className="header-cue micro">
-          <span className="progress-track" aria-hidden="true">
-            <span className="progress-fill" />
-          </span>
-          <span>{isLeftToRight ? 'CUỘN TRÁI → PHẢI' : '← CUỘN PHẢI → TRÁI'}</span>
-        </div>
       </div>
 
       <div className={`echo-track ${isLeftToRight ? 'echo-track-ltr' : 'echo-track-rtl'}`}>
@@ -147,7 +141,6 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
                         <div className="photo-scrim" />
                       </div>
                       <div className="photo-meta micro">
-                        <span>KÝ ỨC {String(currentIndex + 1).padStart(2, '0')}</span>
                         <span>PHÓNG TO ↗</span>
                       </div>
                     </button>

@@ -35,8 +35,11 @@ export default function App() {
   if (useSmoothScroll) useLenis();
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
   const [activePhase, setActivePhase] = useState(0);
+  const [selectedStopPhoto, setSelectedStopPhoto] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const activeStop = showcaseStops[activePhase];
+  const detSacPhotos = memories.slice(0, 5);
+  const activeDetSacPhoto = detSacPhotos[selectedStopPhoto] || detSacPhotos[0];
 
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -367,14 +370,45 @@ export default function App() {
           <div className="showcase-sticky">
             <div className="showcase-chapter-mark" aria-hidden="true">01<span> / 02</span></div>
             <div className="showcase-frame">
-              <img key={activeStop.id} className="showcase-photo-fade" src={activeStop.src} alt={activeStop.title} />
-              <div className="showcase-scrim" />
-              <div className="showcase-caption micro">
-                <span>{activeStop.label}</span>
-                <span>ẢNH LƯU NIỆM</span>
-              </div>
+              <button
+                type="button"
+                className="jb-frame-trigger"
+                onClick={() => setActivePhoto(selectedStopPhoto)}
+                aria-label={`Phóng to ảnh Dệt Sắc Đan Mây: ${activeDetSacPhoto.alt}`}
+              >
+                <img
+                  key={activeDetSacPhoto.id}
+                  className="showcase-photo-fade"
+                  src={activeDetSacPhoto.src}
+                  alt={activeDetSacPhoto.alt}
+                  style={{ objectPosition: activeDetSacPhoto.focalPoint }}
+                />
+                <div className="showcase-scrim" />
+                <div className="showcase-caption micro">
+                  <span>{activeStop.label}</span>
+                  <span>PHÓNG TO ↗</span>
+                </div>
+              </button>
             </div>
-            <p className="showcase-image-credit">Ảnh tư liệu do Libreria Project cung cấp</p>
+            <div className="jb-thumb-strip jb-thumb-strip-light" role="tablist" aria-label="Chọn ảnh Tiền sự kiện 01 Dệt Sắc Đan Mây">
+              {detSacPhotos.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedStopPhoto === idx}
+                  className={`jb-thumb ${selectedStopPhoto === idx ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setSelectedStopPhoto(idx);
+                    setActivePhase(idx < 3 ? 0 : 1);
+                  }}
+                  aria-label={`Xem ảnh ${idx + 1}: ${item.alt}`}
+                >
+                  <img src={item.src} alt="" />
+                </button>
+              ))}
+            </div>
+            <p className="showcase-image-credit">Ảnh tư liệu Tiền sự kiện I do Libreria Project cung cấp</p>
           </div>
 
           <div className="showcase-steps">
@@ -386,9 +420,18 @@ export default function App() {
                 type="button"
                 key={stop.id}
                 className={`showcase-step ${activePhase === idx ? 'is-active' : ''}`}
-                onMouseEnter={() => setActivePhase(idx)}
-                onFocus={() => setActivePhase(idx)}
-                onClick={() => setActivePhase(idx)}
+                onMouseEnter={() => {
+                  setActivePhase(idx);
+                  setSelectedStopPhoto(idx === 0 ? 0 : 3);
+                }}
+                onFocus={() => {
+                  setActivePhase(idx);
+                  setSelectedStopPhoto(idx === 0 ? 0 : 3);
+                }}
+                onClick={() => {
+                  setActivePhase(idx);
+                  setSelectedStopPhoto(idx === 0 ? 0 : 3);
+                }}
                 aria-pressed={activePhase === idx}
               >
                 <span className="step-label">{stop.label}</span>
