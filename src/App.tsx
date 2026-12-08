@@ -7,6 +7,7 @@ import { ParticleField } from './components/ParticleField';
 import { HeroThreeScene } from './components/HeroThreeScene';
 
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
+const JingleBearRecap = lazy(() => import('./components/JingleBearRecap').then((m) => ({ default: m.JingleBearRecap })));
 const PhotoLightbox = lazy(() => import('./components/PhotoLightbox').then((m) => ({ default: m.PhotoLightbox })));
 
 const useSmoothScroll = import.meta.env.VITE_DISABLE_MOTION !== '1';
@@ -215,6 +216,7 @@ export default function App() {
             <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>GIỚI THIỆU</a>
             <a href="#method" onClick={(e) => { e.preventDefault(); scrollToSection('#method'); }}>DỰ ÁN</a>
             <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>ĐIỂM TRƯỜNG</a>
+            <a href="#jingle-bear" onClick={(e) => { e.preventDefault(); scrollToSection('#jingle-bear'); }}>JINGLE BEAR</a>
             <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
             <button
               type="button"
@@ -252,6 +254,7 @@ export default function App() {
             <div className="hero-topbar-links">
               <button type="button" onClick={() => scrollToSection('#intro')}>GIỚI THIỆU</button>
               <button type="button" onClick={() => scrollToSection('#places')}>ĐIỂM TRƯỜNG</button>
+              <button type="button" onClick={() => scrollToSection('#jingle-bear')}>JINGLE BEAR</button>
               <button type="button" onClick={() => scrollToSection('#journey')}>SỰ KIỆN</button>
               <button type="button" onClick={() => scrollToSection('#coda')}>SUM VẦY</button>
             </div>
@@ -361,7 +364,7 @@ export default function App() {
       <section ref={placesRef} id="places" className="showcase section-pad">
         <div className="shell showcase-layout">
           <div className="showcase-sticky">
-            <div className="showcase-chapter-mark" aria-hidden="true">01<span> / 01</span></div>
+            <div className="showcase-chapter-mark" aria-hidden="true">01<span> / 02</span></div>
             <div className="showcase-frame">
               <img key={activeStop.id} className="showcase-photo-fade" src={activeStop.src} alt={activeStop.title} />
               <div className="showcase-scrim" />
@@ -395,6 +398,11 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Section 3B: Event 02 — Jingle Bear Christmas Recap */}
+      <Suspense fallback={<div className="journey-fallback" />}>
+        <JingleBearRecap onOpenPhoto={setActivePhoto} />
+      </Suspense>
 
       {/* Section 4: Horizontal Events & Memory Gallery */}
       <Suspense fallback={<div className="journey-fallback" />}>

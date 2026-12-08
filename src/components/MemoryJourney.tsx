@@ -82,7 +82,7 @@ export function MemoryJourney({ onOpen }: Props) {
             <div className="echo-stop-card event-card">
               <div className="stop-badge micro">
                 <span className="letter">{String(chapterIdx + 1).padStart(2, '0')}</span>
-                <span className="date">SỰ KIỆN CHUNG · {chapter.stops.length} ĐIỂM TRƯỜNG</span>
+                <span className="date">{chapter.kindLabel || `SỰ KIỆN CHUNG · ${chapter.stops.length} ĐIỂM DỪNG`}</span>
               </div>
               <h2 className="stop-title">{chapter.title}</h2>
               <p className="stop-desc">{chapter.introduction}</p>
@@ -90,7 +90,7 @@ export function MemoryJourney({ onOpen }: Props) {
 
             {chapter.stops.map((stop, stopIdx) => {
               const stopPhotos = memories.filter((photo) => photo.stopId === stop.id);
-              const stopLabel = stopLabelMap[stopIdx] || `ĐIỂM DỪNG ${stopIdx + 1}`;
+              const stopLabel = stop.stopKind || stopLabelMap[stopIdx] || `ĐIỂM DỪNG ${stopIdx + 1}`;
 
               return (
                 <div className="echo-stop-group" key={stop.id}>
