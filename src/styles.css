@@ -2043,3 +2043,57 @@ html { scrollbar-color: #b84035 #101820; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Dual opposite-direction event tracks in #journey */
+.echo-tracks-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vh, 1.8rem);
+  padding: 6.2rem 0 1.8rem;
+  width: 100%;
+}
+
+.echo-tracks-stack .echo-track {
+  padding: 0 5vw;
+  gap: 2.4vw;
+  will-change: transform;
+}
+
+.echo-tracks-stack .echo-chapter-container,
+.echo-tracks-stack .echo-stop-group {
+  gap: 2.2vw;
+}
+
+.echo-tracks-stack .echo-stop-card.event-card {
+  width: min(76vw, 330px);
+  padding: 1.45rem 1.6rem;
+  gap: 0.65rem;
+}
+
+.echo-tracks-stack .echo-stop-card.intro-card {
+  width: min(72vw, 300px);
+  padding: 1.35rem 1.5rem;
+  gap: 0.65rem;
+}
+
+.echo-tracks-stack .stop-title {
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+}
+
+.echo-tracks-stack .stop-desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.echo-tracks-stack .echo-stop-card.photo-card {
+  width: min(64vw, 300px);
+}
+
+.echo-tracks-stack .echo-stop-card.photo-card.is-staggered {
+  transform: translateY(8px);
+}
+
+.echo-tracks-stack .photo-wrapper img {
+  height: clamp(135px, 21vh, 195px);
+}
