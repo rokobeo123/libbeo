@@ -1,5 +1,9 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { memories } from '../data/memories';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type Props = {
   onOpenPhoto: (index: number) => void;
@@ -34,9 +38,34 @@ const jingleHighlights = [
 ];
 
 export function JingleBearRecap({ onOpenPhoto }: Props) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeCard, setActiveCard] = useState(0);
   const [selectedPhotoPos, setSelectedPhotoPos] = useState(jinglePhotos.length - 1);
   const activeItem = jinglePhotos[selectedPhotoPos] || jinglePhotos[0];
+
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.showcase-jb .showcase-chapter-title', {
+        clipPath: 'inset(0 0 100% 0)',
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+      });
+      gsap.from('.showcase-jb .showcase-step', {
+        y: 22,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 76%' },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   const handleSelectHighlight = (idx: number, photoPos: number) => {
     setActiveCard(idx);
@@ -46,7 +75,7 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
   };
 
   return (
-    <section id="jingle-bear" className="showcase showcase-jb section-pad" aria-label="Tiền sự kiện 02 Jingle Bear">
+    <section ref={sectionRef} id="jingle-bear" className="showcase showcase-jb section-pad" aria-label="Tiền sự kiện 02 Jingle Bear">
       <div className="shell showcase-layout showcase-layout-reverse">
         <div className="showcase-steps">
           <div className="eyebrow micro showcase-kicker">TIỀN SỰ KIỆN 02 · 05.12 · THE COFFEE LINKS</div>

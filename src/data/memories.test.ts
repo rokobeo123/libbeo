@@ -12,9 +12,9 @@ describe('Libreria Mùa 8 memory archive', () => {
     expect(chapters[1].stops.map(({ title }) => title)).toEqual(['The Coffee Links']);
   });
 
-  it('keeps ten distinct sourced event photos (5 per event) and a separate local group photo', () => {
-    expect(memories).toHaveLength(10);
-    expect(new Set(memories.map(({ src }) => src)).size).toBe(10);
+  it('keeps fifteen distinct sourced event photos (5 per stop) and a separate local group photo', () => {
+    expect(memories).toHaveLength(15);
+    expect(new Set(memories.map(({ src }) => src)).size).toBe(15);
     expect(new Set(memories.map(({ stopId }) => stopId))).toEqual(
       new Set(['tran-quoc-toan', 'vinh-phuc', 'the-coffee-links'])
     );

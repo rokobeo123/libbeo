@@ -38,8 +38,9 @@ export default function App() {
   const [selectedStopPhoto, setSelectedStopPhoto] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const activeStop = showcaseStops[activePhase];
-  const detSacPhotos = memories.slice(0, 5);
-  const activeDetSacPhoto = detSacPhotos[selectedStopPhoto] || detSacPhotos[0];
+  const stopPhotoOffset = activePhase === 0 ? 0 : 5;
+  const activeSchoolPhotos = memories.slice(stopPhotoOffset, stopPhotoOffset + 5);
+  const activeDetSacPhoto = activeSchoolPhotos[selectedStopPhoto] || activeSchoolPhotos[0];
 
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -112,17 +113,65 @@ export default function App() {
         },
       });
 
-      // 4. Scene 2 (#intro): scrubbed editorial reveal
-      gsap.from('#intro .intro-headline, #intro .intro-note', {
-        y: 44,
+      // 4. Scene 2 (#intro): GSAP clip-path + expo text reveal
+      gsap.from('#intro .intro-headline', {
+        clipPath: 'inset(0 0 100% 0)',
+        y: 28,
         opacity: 0,
-        stagger: 0.14,
-        ease: 'power2.out',
+        duration: 0.85,
+        ease: 'expo.out',
         scrollTrigger: {
           trigger: introRef.current,
+          start: 'top 80%',
+        },
+      });
+      gsap.from('#intro .intro-note, #intro .intro-ledger div', {
+        y: 24,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: introRef.current,
+          start: 'top 76%',
+        },
+      });
+
+      // 5. Scene 3 (#method): 60fps staggered reveal
+      gsap.from('#method .section-title, #method .section-lead', {
+        clipPath: 'inset(0 0 100% 0)',
+        y: 24,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: methodRef.current,
+          start: 'top 80%',
+        },
+      });
+      gsap.from('#method .feature-card', {
+        y: 32,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.75,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: '#method .feature-grid',
           start: 'top 82%',
-          end: 'top 35%',
-          scrub: 0.7,
+        },
+      });
+
+      // 6. Scene 4 (#places): smooth showcase entrance
+      gsap.from('#places .showcase-chapter-title', {
+        clipPath: 'inset(0 0 100% 0)',
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: placesRef.current,
+          start: 'top 80%',
         },
       });
 
@@ -373,8 +422,8 @@ export default function App() {
               <button
                 type="button"
                 className="jb-frame-trigger"
-                onClick={() => setActivePhoto(selectedStopPhoto)}
-                aria-label={`Phóng to ảnh Dệt Sắc Đan Mây: ${activeDetSacPhoto.alt}`}
+                onClick={() => setActivePhoto(stopPhotoOffset + selectedStopPhoto)}
+                aria-label={`Phóng to ảnh ${activeStop.title}: ${activeDetSacPhoto.alt}`}
               >
                 <img
                   key={activeDetSacPhoto.id}
@@ -390,47 +439,48 @@ export default function App() {
                 </div>
               </button>
             </div>
-            <div className="jb-thumb-strip jb-thumb-strip-light" role="tablist" aria-label="Chọn ảnh Tiền sự kiện 01 Dệt Sắc Đan Mây">
-              {detSacPhotos.map((item, idx) => (
+            <div className="jb-thumb-strip jb-thumb-strip-light" role="tablist" aria-label={`Chọn ảnh ${activeStop.title}`}>
+              {activeSchoolPhotos.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   role="tab"
                   aria-selected={selectedStopPhoto === idx}
                   className={`jb-thumb ${selectedStopPhoto === idx ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSelectedStopPhoto(idx);
-                    setActivePhase(idx < 3 ? 0 : 1);
-                  }}
+                  onClick={() => setSelectedStopPhoto(idx)}
                   aria-label={`Xem ảnh ${idx + 1}: ${item.alt}`}
                 >
                   <img src={item.src} alt="" />
                 </button>
               ))}
             </div>
-            <p className="showcase-image-credit">Ảnh tư liệu Tiền sự kiện I do Libreria Project cung cấp</p>
+            <p className="showcase-image-credit">Ảnh tư liệu {activeStop.title} do Libreria Project cung cấp</p>
           </div>
 
           <div className="showcase-steps">
             <div className="eyebrow micro showcase-kicker">TIỀN SỰ KIỆN 01 · CHUỖI TOUR TIỂU HỌC</div>
             <h2 className="showcase-chapter-title">Dệt sắc<br /><em>đan mây.</em></h2>
-            <p className="showcase-chapter-note">Cùng một chuyến đi, những cuộc gặp gỡ khác nhau. Cuộn xuống để chuyển qua từng điểm dừng của hành trình.</p>
+            <p className="showcase-chapter-note">Hai bộ ảnh riêng cho từng điểm trường. Chọn điểm trường để chuyển bộ 5 ảnh tương ứng.</p>
             {showcaseStops.map((stop, idx) => (
               <button
                 type="button"
                 key={stop.id}
                 className={`showcase-step ${activePhase === idx ? 'is-active' : ''}`}
                 onMouseEnter={() => {
-                  setActivePhase(idx);
-                  setSelectedStopPhoto(idx === 0 ? 0 : 3);
+                  if (activePhase !== idx) {
+                    setActivePhase(idx);
+                    setSelectedStopPhoto(0);
+                  }
                 }}
                 onFocus={() => {
-                  setActivePhase(idx);
-                  setSelectedStopPhoto(idx === 0 ? 0 : 3);
+                  if (activePhase !== idx) {
+                    setActivePhase(idx);
+                    setSelectedStopPhoto(0);
+                  }
                 }}
                 onClick={() => {
                   setActivePhase(idx);
-                  setSelectedStopPhoto(idx === 0 ? 0 : 3);
+                  setSelectedStopPhoto(0);
                 }}
                 aria-pressed={activePhase === idx}
               >
