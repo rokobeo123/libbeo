@@ -48,20 +48,20 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
     const ctx = gsap.context(() => {
       gsap.from('.showcase-jb .showcase-chapter-title', {
         clipPath: 'inset(0 0 100% 0)',
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
+        y: 22,
+        duration: 0.75,
         ease: 'expo.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+        clearProps: 'clipPath,transform',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 92%', once: true },
       });
       gsap.from('.showcase-jb .showcase-step', {
-        y: 22,
+        y: 18,
         opacity: 0,
-        stagger: 0.1,
-        duration: 0.7,
+        stagger: 0.09,
+        duration: 0.65,
         ease: 'power3.out',
         clearProps: 'opacity,transform',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 76%' },
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 90%', once: true },
       });
     }, sectionRef);
     return () => ctx.revert();

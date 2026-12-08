@@ -116,92 +116,71 @@ export default function App() {
       // 4. Scene 2 (#intro): GSAP clip-path + expo text reveal
       gsap.from('#intro .intro-headline', {
         clipPath: 'inset(0 0 100% 0)',
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
+        y: 22,
+        duration: 0.75,
         ease: 'expo.out',
+        clearProps: 'clipPath,transform',
         scrollTrigger: {
           trigger: introRef.current,
-          start: 'top 80%',
+          start: 'top 92%',
+          once: true,
         },
       });
       gsap.from('#intro .intro-note, #intro .intro-ledger div', {
-        y: 24,
+        y: 18,
+        opacity: 0,
+        stagger: 0.06,
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: introRef.current,
+          start: 'top 92%',
+          once: true,
+        },
+      });
+
+      // 5. Scene 3 (#method): single clean 60fps staggered reveal (never stuck at opacity 0)
+      gsap.from('#method .section-title, #method .section-lead', {
+        y: 18,
         opacity: 0,
         stagger: 0.08,
         duration: 0.7,
-        ease: 'power3.out',
+        ease: 'expo.out',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
-          trigger: introRef.current,
-          start: 'top 76%',
+          trigger: methodRef.current,
+          start: 'top 92%',
+          once: true,
         },
       });
-
-      // 5. Scene 3 (#method): 60fps staggered reveal
-      gsap.from('#method .section-title, #method .section-lead', {
-        clipPath: 'inset(0 0 100% 0)',
-        y: 24,
+      gsap.from('#method .feature-card', {
+        y: 22,
         opacity: 0,
         stagger: 0.1,
-        duration: 0.8,
+        duration: 0.7,
         ease: 'expo.out',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: methodRef.current,
-          start: 'top 80%',
-        },
-      });
-      gsap.from('#method .feature-card', {
-        y: 32,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.75,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: '#method .feature-grid',
-          start: 'top 82%',
+          start: 'top 90%',
+          once: true,
         },
       });
 
-      // 6. Scene 4 (#places): smooth showcase entrance
+      // 6. Scene 4 (#places): smooth showcase entrance + scroll-driven stop switching (0 -> 1)
       gsap.from('#places .showcase-chapter-title', {
         clipPath: 'inset(0 0 100% 0)',
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
+        y: 22,
+        duration: 0.75,
         ease: 'expo.out',
+        clearProps: 'clipPath,transform',
         scrollTrigger: {
           trigger: placesRef.current,
-          start: 'top 80%',
+          start: 'top 92%',
+          once: true,
         },
       });
-
-      // 5. Scene 3 (#method): project cards staggered choreography
-      gsap.from('#method .section-head > *', {
-        y: 32,
-        opacity: 0,
-        stagger: 0.12,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: methodRef.current,
-          start: 'top 82%',
-          end: 'top 42%',
-          scrub: 0.65,
-        },
-      });
-      gsap.from('#method .feature-card', {
-        y: 48,
-        opacity: 0,
-        stagger: 0.14,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '#method .feature-grid',
-          start: 'top 85%',
-          end: 'top 42%',
-          scrub: 0.7,
-        },
-      });
-
-      // 6. Scene 4 (#places): scroll-driven stop switching (0 -> 1)
       ScrollTrigger.create({
         trigger: placesRef.current,
         start: 'top center',
@@ -212,29 +191,30 @@ export default function App() {
         },
       });
 
-      // 7. Scene 6 (#coda): cinema letterbox reveal & closing credits
+      // 7. Scene 6 (#coda): cinema reveal
       gsap.from('.echo-group-showcase', {
-        clipPath: 'inset(6% 4% 6% 4%)',
-        scale: 0.96,
-        opacity: 0.5,
-        ease: 'none',
+        scale: 0.97,
+        opacity: 0.65,
+        duration: 0.75,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: codaRef.current,
-          start: 'top 85%',
-          end: 'top 25%',
-          scrub: 0.75,
+          start: 'top 90%',
+          once: true,
         },
       });
       gsap.from('.coda-narrative > *', {
-        y: 36,
+        y: 22,
         opacity: 0,
-        stagger: 0.12,
-        ease: 'power2.out',
+        stagger: 0.09,
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
-          trigger: '.coda-narrative',
-          start: 'top 85%',
-          end: 'top 45%',
-          scrub: 0.7,
+          trigger: codaRef.current,
+          start: 'top 88%',
+          once: true,
         },
       });
     }, mainRef);
@@ -527,6 +507,47 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Editorial Footer */}
+      <footer className="site-footer" aria-label="Thông tin Libreria Project">
+        <div className="shell footer-shell">
+          <div className="footer-brand-col">
+            <div className="footer-brand-row">
+              <img className="brand-logo-img" src="/images/jingle-bear-logo.jpg" alt="Libreria Project" />
+              <div>
+                <div className="micro text-gold">LIBRERIA PROJECT · EST. 2020</div>
+                <p className="footer-tagline">Dự án phi lợi nhuận lan tỏa văn hóa đọc &amp; thu hẹp khoảng cách giáo dục.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="footer-links-col">
+            <span className="micro">CHẶNG MÙA 8</span>
+            <nav className="footer-nav" aria-label="Điều hướng cuối trang">
+              <a href="#intro" onClick={(e) => { e.preventDefault(); scrollToSection('#intro'); }}>Giới thiệu</a>
+              <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>Tiền sự kiện 01</a>
+              <a href="#jingle-bear" onClick={(e) => { e.preventDefault(); scrollToSection('#jingle-bear'); }}>Tiền sự kiện 02</a>
+              <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>Thư viện ảnh</a>
+            </nav>
+          </div>
+
+          <div className="footer-links-col">
+            <span className="micro">KẾT NỐI</span>
+            <div className="footer-nav">
+              <a href="https://www.facebook.com/Libreriaproject" target="_blank" rel="noreferrer">Facebook</a>
+              <a href="https://www.instagram.com/libreriaproject" target="_blank" rel="noreferrer">Instagram</a>
+              <a href="https://www.tiktok.com/@libreria.project" target="_blank" rel="noreferrer">TikTok</a>
+              <a href="mailto:libreriaproject.hr@gmail.com">libreriaproject.hr@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div className="shell footer-bottom">
+          <span className="micro">LIBRERIA PROJECT MÙA 8 · HÀ NỘI</span>
+          <button type="button" className="footer-top-btn micro" onClick={() => scrollToSection('#home')}>
+            LÊN ĐẦU TRANG ↑
+          </button>
+        </div>
+      </footer>
 
       {/* Interactive Lightbox */}
       <Suspense fallback={null}>
