@@ -76,7 +76,7 @@ export function MemoryJourney({ onOpen }: Props) {
           <span className="progress-track" aria-hidden="true">
             <span className="progress-fill" />
           </span>
-          <span>SK 01 → · ← SK 02</span>
+          <span>TIỀN SK 01 → · ← TIỀN SK 02</span>
         </div>
       </div>
 

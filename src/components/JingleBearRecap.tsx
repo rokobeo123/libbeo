@@ -59,7 +59,7 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
       <div className="shell">
         <div className="jb-head jb-reveal">
           <div>
-            <div className="eyebrow micro">SỰ KIỆN 02 · RECAP CHIẾN DỊCH GIÁNG SINH</div>
+            <div className="eyebrow micro">TIỀN SỰ KIỆN 02 · RECAP WORKSHOP &amp; GÂY QUỸ</div>
             <h2 className="jb-title">
               Jingle <em>Bear.</em>
             </h2>
@@ -156,9 +156,11 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
 
             <div className="jb-footer-row">
               <div className="jb-contacts">
-                <span className="micro">BAN TỔ CHỨC · LIBRERIA PROJECT</span>
+                <span className="micro">BAN TỔ CHỨC · LIBRERIA PROJECT MÙA 8</span>
                 <p>
-                  Trịnh Phương Anh (0944 326 464) · Đoàn Nguyễn Đức Khôi (0397 781 944) · Phan Hà An (0852 240 210) ·{' '}
+                  Trưởng BTC: Trịnh Phương Anh (0944 326 464) · Phó BTC: Nguyễn Mai Anh (0902 215 110) · Nguyễn Hà Vy (0388 533 623)
+                  <br />
+                  Truyền thông Jingle Bear: Đoàn Nguyễn Đức Khôi (0397 781 944) · Phan Hà An (0852 240 210) ·{' '}
                   <a href="mailto:libreriaproject.hr@gmail.com">libreriaproject.hr@gmail.com</a>
                 </p>
               </div>

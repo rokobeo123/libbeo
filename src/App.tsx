@@ -300,15 +300,16 @@ export default function App() {
         </button>
       </section>
 
-      {/* Section 1: Libreria Project Introduction (Project Info Only) */}
+      {/* Section 1: Libreria Project Introduction (from Hồ sơ tài trợ Mùa 8) */}
       <section ref={introRef} id="intro" className="intro section-pad">
         <div className="shell intro-grid">
           <div className="intro-meta-col">
             <div className="eyebrow micro">GIỚI THIỆU DỰ ÁN</div>
             <dl className="intro-ledger">
-              <div><dt className="micro">DỰ ÁN</dt><dd>Libreria Project</dd></div>
-              <div><dt className="micro">LĨNH VỰC</dt><dd>Thiện nguyện &amp; Văn hóa đọc</dd></div>
-              <div><dt className="micro">CHẶNG HIỆN TẠI</dt><dd>Mùa 8</dd></div>
+              <div><dt className="micro">THÀNH LẬP</dt><dd>2020 · Học sinh THPT Hà Nội</dd></div>
+              <div><dt className="micro">QUY MÔ</dt><dd>800+ thành viên (7 mùa) · 100+ BTC/mùa</dd></div>
+              <div><dt className="micro">DẤU ẤN MÙA 7</dt><dd>3.000+ đầu sách · TH&amp;THCS Hữu Liên</dd></div>
+              <div><dt className="micro">CHẶNG HIỆN TẠI</dt><dd>Mùa 8 · 2 Tiền sự kiện &amp; Sự kiện chính</dd></div>
             </dl>
           </div>
           <div className="intro-content">
@@ -316,51 +317,51 @@ export default function App() {
               Libreria Project.
             </h2>
             <p className="intro-note">
-              Libreria Project là dự án cộng đồng hướng tới việc mang sách và các hoạt động đọc đến gần hơn với học sinh tiểu học. Mỗi mùa hoạt động là một chuỗi các chuyến đi thực tế tại trường học — nơi tình nguyện viên cùng chuẩn bị đầu sách, phần quà và tổ chức các buổi giao lưu trực tiếp cùng các em.
+              Thành lập từ năm 2020 bởi học sinh các trường THPT Chuyên tại Hà Nội, Libreria Project là dự án phi lợi nhuận với sứ mệnh lan tỏa văn hóa đọc và thu hẹp khoảng cách giáo dục — lấy cảm hứng từ câu nói của G.V. Leibniz: “Thư viện là kho tàng chứa tất cả của cải tinh thần của loài người”. Sau 7 mùa với hơn 800 thành viên cùng 3.000+ đầu sách gửi tới vùng cao Lạng Sơn, Mùa 8 tiếp tục mở rộng kết nối học sinh, sinh viên trên khắp Hà Nội hướng tới Sự kiện chính tại điểm trường miền núi phía Bắc.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Section 2: Project Overview */}
+      {/* Section 2: Project Overview — Mùa 8 Roadmap */}
       <section ref={methodRef} id="method" className="features section-pad">
         <div className="shell">
           <div className="section-head">
             <div>
-              <div className="eyebrow micro">THÔNG TIN DỰ ÁN</div>
-              <h2 className="section-title">Libreria Project · Mùa 8</h2>
+              <div className="eyebrow micro">LỘ TRÌNH LIBRERIA MÙA 8</div>
+              <h2 className="section-title">Ba chặng hành trình Mùa 8</h2>
             </div>
             <p className="section-lead">
-              Tổng quan mục tiêu, hình thức tổ chức và cấu trúc hoạt động của Libreria Project trong Mùa 8.
+              Toàn bộ sách và nguồn quỹ từ hai Tiền sự kiện được chuyển trực tiếp tới Sự kiện chính tại điểm trường miền núi phía Bắc vào đầu tháng 4.
             </p>
           </div>
 
           <div className="feature-grid">
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg></div>
-              <div className="feature-meta micro">01 · MỤC TIÊU</div>
-              <h3>Lan tỏa thói quen đọc sách</h3>
-              <p>Xây dựng tủ sách, trao tặng đầu sách phù hợp lứa tuổi và tổ chức các hoạt động đọc tại trường tiểu học.</p>
+              <div className="feature-meta micro">TIỀN SỰ KIỆN I · DỆT SẮC ĐAN MÂY</div>
+              <h3>Chuỗi tour các trường tiểu học</h3>
+              <p>Đổi sách lấy quà kết hợp booth games phát triển kỹ năng, workshop thủ công và talkshow lan tỏa văn hóa đọc tại Hà Nội.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V8.5"/></svg></div>
-              <div className="feature-meta micro">02 · HÌNH THỨC</div>
-              <h3>Hoạt động trực tiếp tại điểm trường</h3>
-              <p>Tình nguyện viên của dự án trực tiếp chuẩn bị chương trình, trao quà và đồng hành cùng thầy cô, học sinh.</p>
+              <div className="feature-meta micro">TIỀN SỰ KIỆN II · JINGLE BEAR</div>
+              <h3>Workshop sáng tạo &amp; gây quỹ</h3>
+              <p>Tổ chức tại The Coffee Links (50 Vũ Phạm Hàm, 05.12) với hoạt động workshop, chụp ảnh Polaroid, gây quỹ và thu gom sách quy mô lớn.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
-              <div className="feature-meta micro">03 · LƯU TRỮ MÙA 8</div>
-              <h3>Tổng kết từng chặng sự kiện</h3>
-              <p>Mỗi sự kiện trong Mùa 8 được lưu lại theo từng chặng và cập nhật thêm khi các hoạt động tiếp theo hoàn tất.</p>
+              <div className="feature-meta micro">SỰ KIỆN CHÍNH · DỰ KIẾN ĐẦU THÁNG 4</div>
+              <h3>Kỹ năng sống &amp; tủ sách vùng cao</h3>
+              <p>Giảng dạy kỹ năng sống, tân trang cơ sở vật chất và xây dựng tủ sách cho học sinh tại điểm trường miền núi phía Bắc.</p>
             </article>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Warm Winter Snow Sticky Showcase — Event 01: Dệt Sắc Đan Mây (2 school stops) */}
+      {/* Section 3: Warm Winter Snow Sticky Showcase — Tiền sự kiện 01: Dệt Sắc Đan Mây */}
       <section ref={placesRef} id="places" className="showcase section-pad">
         <div className="shell showcase-layout">
           <div className="showcase-sticky">
@@ -377,7 +378,7 @@ export default function App() {
           </div>
 
           <div className="showcase-steps">
-            <div className="eyebrow micro showcase-kicker">SỰ KIỆN 01 · HAI ĐIỂM TRƯỜNG</div>
+            <div className="eyebrow micro showcase-kicker">TIỀN SỰ KIỆN 01 · CHUỖI TOUR TIỂU HỌC</div>
             <h2 className="showcase-chapter-title">Dệt sắc<br /><em>đan mây.</em></h2>
             <p className="showcase-chapter-note">Cùng một chuyến đi, những cuộc gặp gỡ khác nhau. Cuộn xuống để chuyển qua từng điểm dừng của hành trình.</p>
             {showcaseStops.map((stop, idx) => (
