@@ -1,9 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useState } from 'react';
 import { jingleBearSource, memories } from '../data/memories';
-
-gsap.registerPlugin(ScrollTrigger);
 
 type Props = {
   onOpenPhoto: (index: number) => void;
@@ -13,162 +9,125 @@ const jinglePhotos = memories
   .map((photo, index) => ({ photo, index }))
   .filter(({ photo }) => photo.stopId === 'the-coffee-links');
 
-const highlights = [
+const jingleHighlights = [
   {
-    code: '01',
-    title: 'Trao đổi & lan tỏa sách',
-    body: 'Những chồng sách được quyên góp, sắp xếp ngay trên bàn gỗ tại The Coffee Links để tìm thấy người bạn đồng hành mới.',
+    id: 'books',
+    photoPos: 0,
+    label: 'HOẠT ĐỘNG 01 · THU GOM & TRAO SÁCH',
+    title: 'Lan tỏa từng trang sách',
+    body: 'Những chồng sách quyên góp được sắp xếp ngay tại The Coffee Links để tìm thấy người bạn đồng hành mới trước khi gửi về điểm trường vùng cao.',
   },
   {
-    code: '02',
-    title: 'Ảnh Polaroid lưu niệm',
-    body: 'Khoảnh khắc gặp gỡ đầu tiên và những tấm ảnh Polaroid bên cây thông Noel cùng chú gấu bông nhà Gấu.',
+    id: 'polaroid',
+    photoPos: 4,
+    label: 'HOẠT ĐỘNG 02 · CHỤP ẢNH POLAROID',
+    title: 'Góc Giáng sinh bên nhà Gấu',
+    body: 'Khoảnh khắc gặp gỡ và những tấm ảnh Polaroid lưu niệm bên cây thông Noel cùng chú gấu bông của Libreria Project.',
   },
   {
-    code: '03',
-    title: 'Quà tặng & Certificate',
-    body: 'Từng phần quà thủ công nhỏ xinh và giấy chứng nhận Jingle Bear được trao tận tay thay lời cảm ơn.',
+    id: 'gifts',
+    photoPos: 2,
+    label: 'HOẠT ĐỘNG 03 · QUÀ TẶNG & CERTIFICATE',
+    title: 'Gửi trao quà & chứng nhận',
+    body: 'Từng phần quà thủ công nhỏ xinh và giấy chứng nhận Jingle Bear được trao tận tay khách tham dự thay lời tri ân.',
   },
 ];
 
 export function JingleBearRecap({ onOpenPhoto }: Props) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [selectedIdx, setSelectedIdx] = useState(jinglePhotos.length - 1);
-  const activeItem = jinglePhotos[selectedIdx] || jinglePhotos[0];
+  const [activeCard, setActiveCard] = useState(0);
+  const [selectedPhotoPos, setSelectedPhotoPos] = useState(jinglePhotos.length - 1);
+  const activeItem = jinglePhotos[selectedPhotoPos] || jinglePhotos[0];
 
-  useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const context = gsap.context(() => {
-      gsap.from('.jb-reveal', {
-        y: 32,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.7,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-        },
-      });
-    }, sectionRef);
-    return () => context.revert();
-  }, []);
+  const handleSelectHighlight = (idx: number, photoPos: number) => {
+    setActiveCard(idx);
+    if (jinglePhotos[photoPos]) {
+      setSelectedPhotoPos(photoPos);
+    }
+  };
 
   return (
-    <section ref={sectionRef} id="jingle-bear" className="jb-recap section-pad" aria-label="Recap Sự kiện 02 Jingle Bear">
-      <div className="shell">
-        <div className="jb-head jb-reveal">
-          <div>
-            <div className="eyebrow micro">TIỀN SỰ KIỆN 02 · RECAP WORKSHOP &amp; GÂY QUỸ</div>
-            <h2 className="jb-title">
-              Jingle <em>Bear.</em>
-            </h2>
-          </div>
-          <div className="jb-chapter-mark" aria-hidden="true">
-            02<span> / 02</span>
+    <section id="jingle-bear" className="showcase showcase-jb section-pad" aria-label="Tiền sự kiện 02 Jingle Bear">
+      <div className="shell showcase-layout showcase-layout-reverse">
+        <div className="showcase-steps">
+          <div className="eyebrow micro showcase-kicker">TIỀN SỰ KIỆN 02 · 05.12 · THE COFFEE LINKS</div>
+          <h2 className="showcase-chapter-title">
+            Jingle
+            <br />
+            <em>Bear.</em>
+          </h2>
+          <p className="showcase-chapter-note">
+            Workshop trải nghiệm sáng tạo, gây quỹ và thu gom sách quy mô lớn tại The Coffee Links (50 Vũ Phạm Hàm) cùng thành viên nhà Gấu.
+          </p>
+
+          {jingleHighlights.map((item, idx) => (
+            <button
+              type="button"
+              key={item.id}
+              className={`showcase-step ${activeCard === idx ? 'is-active' : ''}`}
+              onMouseEnter={() => handleSelectHighlight(idx, item.photoPos)}
+              onFocus={() => handleSelectHighlight(idx, item.photoPos)}
+              onClick={() => handleSelectHighlight(idx, item.photoPos)}
+              aria-pressed={activeCard === idx}
+            >
+              <span className="step-label">{item.label}</span>
+              <span className="step-heading">{item.title}</span>
+              <span className="step-body">{item.body}</span>
+            </button>
+          ))}
+
+          <div className="jb-inline-footer">
+            <p className="jb-inline-contacts">
+              <strong>BTC Mùa 8:</strong> Trịnh Phương Anh (0944 326 464) · Nguyễn Mai Anh (0902 215 110) · Nguyễn Hà Vy (0388 533 623) ·{' '}
+              <a href="mailto:libreriaproject.hr@gmail.com">libreriaproject.hr@gmail.com</a>
+            </p>
+            <a className="stop-link jb-inline-link micro" href={jingleBearSource} target="_blank" rel="noreferrer">
+              XEM TRỌN 16 ẢNH TRÊN FACEBOOK ↗
+            </a>
           </div>
         </div>
 
-        <div className="jb-grid">
-          <div className="jb-media-col jb-reveal">
-            <div className="jb-polaroid-frame">
+        <div className="showcase-sticky">
+          <div className="showcase-chapter-mark" aria-hidden="true">
+            02<span> / 02</span>
+          </div>
+          <div className="showcase-frame">
+            <button
+              type="button"
+              className="jb-frame-trigger"
+              onClick={() => onOpenPhoto(activeItem.index)}
+              aria-label={`Phóng to ảnh Jingle Bear: ${activeItem.photo.alt}`}
+            >
+              <img
+                key={activeItem.photo.id}
+                className="showcase-photo-fade"
+                src={activeItem.photo.src}
+                alt={activeItem.photo.alt}
+                style={{ objectPosition: activeItem.photo.focalPoint }}
+              />
+              <div className="showcase-scrim" />
+              <div className="showcase-caption micro">
+                <span>THE COFFEE LINKS · 05.12</span>
+                <span>PHÓNG TO ↗</span>
+              </div>
+            </button>
+          </div>
+
+          <div className="jb-thumb-strip jb-thumb-strip-light" role="tablist" aria-label="Chọn ảnh Tiền sự kiện 02 Jingle Bear">
+            {jinglePhotos.map((item, idx) => (
               <button
+                key={item.photo.id}
                 type="button"
-                className="jb-main-photo-btn"
-                onClick={() => onOpenPhoto(activeItem.index)}
-                aria-label={`Phóng to ảnh Jingle Bear: ${activeItem.photo.alt}`}
+                role="tab"
+                aria-selected={selectedPhotoPos === idx}
+                className={`jb-thumb ${selectedPhotoPos === idx ? 'is-active' : ''}`}
+                onClick={() => setSelectedPhotoPos(idx)}
+                aria-label={`Xem ảnh ${idx + 1}: ${item.photo.alt}`}
               >
-                <img
-                  key={activeItem.photo.id}
-                  className="jb-main-photo"
-                  src={activeItem.photo.src}
-                  alt={activeItem.photo.alt}
-                  style={{ objectPosition: activeItem.photo.focalPoint }}
-                />
-                <span className="jb-zoom-pill micro">MỞ ẢNH LỚN ↗</span>
+                <img src={item.photo.src} alt="" />
               </button>
-
-              <div className="jb-polaroid-meta">
-                <span className="micro text-gold">THE COFFEE LINKS · 05.12</span>
-                <p>{activeItem.photo.alt}</p>
-              </div>
-            </div>
-
-            <div className="jb-thumb-strip" role="tablist" aria-label="Chọn khoảnh khắc Jingle Bear">
-              {jinglePhotos.map((item, idx) => (
-                <button
-                  key={item.photo.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedIdx === idx}
-                  className={`jb-thumb ${selectedIdx === idx ? 'is-active' : ''}`}
-                  onClick={() => setSelectedIdx(idx)}
-                  aria-label={`Xem ảnh ${idx + 1}: ${item.photo.alt}`}
-                >
-                  <img src={item.photo.src} alt="" />
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
-
-          <div className="jb-story-col jb-reveal">
-            <dl className="jb-facts">
-              <div>
-                <dt className="micro">THỜI GIAN</dt>
-                <dd>05.12.2026</dd>
-              </div>
-              <div>
-                <dt className="micro">ĐỊA ĐIỂM</dt>
-                <dd>The Coffee Links · 50 Vũ Phạm Hàm</dd>
-              </div>
-              <div>
-                <dt className="micro">TƯ LIỆU</dt>
-                <dd>16 khoảnh khắc (5 ảnh chọn lọc)</dd>
-              </div>
-            </dl>
-
-            <div className="jb-narrative">
-              <p>
-                Giữa những ngày se lạnh cuối năm, Libreria Project đã cùng mọi người viết nên chiến dịch{' '}
-                <strong>“Jingle Bear”</strong> — nơi những trang sách trở thành nhịp cầu kết nối, tri thức được lan tỏa
-                đi muôn phương và những khoảnh khắc đẹp được lưu giữ trọn vẹn.
-              </p>
-              <p>
-                Tại <strong>The Coffee Links</strong> ngày <strong>05/12</strong> vừa qua, không khí Giáng Sinh trở nên
-                rộn ràng với sự góp mặt của các thành viên nhà Gấu và đông đảo khách tham dự: từ những tấm ảnh Polaroid
-                xinh đẹp đến niềm vui sẻ chia qua từng phần quà và cuốn sách trao tay.
-              </p>
-              <blockquote className="jb-quote">
-                “Mong rằng những cuốn sách được trao đi sẽ tìm thấy những người bạn mới, và những tình cảm được gửi gắm
-                sẽ tiếp tục được vun đắp trong những tấm ảnh đầy ắp kỷ niệm.”
-              </blockquote>
-            </div>
-
-            <div className="jb-highlights">
-              {highlights.map((item) => (
-                <article className="jb-highlight-card" key={item.code}>
-                  <span className="micro text-gold">{item.code}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="jb-footer-row">
-              <div className="jb-contacts">
-                <span className="micro">BAN TỔ CHỨC · LIBRERIA PROJECT MÙA 8</span>
-                <p>
-                  Trưởng BTC: Trịnh Phương Anh (0944 326 464) · Phó BTC: Nguyễn Mai Anh (0902 215 110) · Nguyễn Hà Vy (0388 533 623)
-                  <br />
-                  Truyền thông Jingle Bear: Đoàn Nguyễn Đức Khôi (0397 781 944) · Phan Hà An (0852 240 210) ·{' '}
-                  <a href="mailto:libreriaproject.hr@gmail.com">libreriaproject.hr@gmail.com</a>
-                </p>
-              </div>
-              <a className="jb-fb-link micro" href={jingleBearSource} target="_blank" rel="noreferrer">
-                XEM TRỌN 16 ẢNH TRÊN FACEBOOK ↗
-              </a>
-            </div>
-          </div>
+          <p className="showcase-image-credit">Ảnh tư liệu Tiền sự kiện II do Libreria Project cung cấp</p>
         </div>
       </div>
     </section>
