@@ -54,14 +54,14 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
       gsap.utils.toArray<HTMLElement>('.photo-card .photo-wrapper img', sectionRef.current).forEach((img) => {
         gsap.fromTo(
           img,
-          { scale: 1.08 },
+          { scale: 1.07 },
           {
             scale: 1,
             ease: 'none',
             scrollTrigger: {
               trigger: img,
               containerAnimation: scrollTween,
-              start: 'left right',
+              start: isLeftToRight ? 'right left' : 'left right',
               end: 'center center',
               scrub: true,
             },

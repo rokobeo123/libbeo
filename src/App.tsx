@@ -5,6 +5,15 @@ import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
 import { ParticleField } from './components/ParticleField';
 import { HeroThreeScene } from './components/HeroThreeScene';
+import { WishDrawerModal } from './components/WishDrawerModal';
+import {
+  fetchRemoteWishes,
+  loadLocalWishes,
+  mergeWishes,
+  SEEDED_WISHES,
+  submitWish,
+  type TreeWish,
+} from './data/wishes';
 
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
 const JingleBearRecap = lazy(() => import('./components/JingleBearRecap').then((m) => ({ default: m.JingleBearRecap })));
@@ -37,10 +46,38 @@ export default function App() {
   const [activePhase, setActivePhase] = useState(0);
   const [selectedStopPhoto, setSelectedStopPhoto] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [wishes, setWishes] = useState<TreeWish[]>(() => mergeWishes(loadLocalWishes(), SEEDED_WISHES));
+  const [activeWish, setActiveWish] = useState<TreeWish | null>(() => SEEDED_WISHES[0]);
+  const [wishModalOpen, setWishModalOpen] = useState(false);
   const activeStop = showcaseStops[activePhase];
   const stopPhotoOffset = activePhase === 0 ? 0 : 5;
   const activeSchoolPhotos = memories.slice(stopPhotoOffset, stopPhotoOffset + 5);
   const activeDetSacPhoto = activeSchoolPhotos[selectedStopPhoto] || activeSchoolPhotos[0];
+
+  useEffect(() => {
+    let mounted = true;
+    fetchRemoteWishes().then((remote) => {
+      if (!mounted || remote.length === 0) return;
+      setWishes((prev) => mergeWishes(remote, prev, SEEDED_WISHES));
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const handleAddWish = useCallback(async (draft: Omit<TreeWish, 'id' | 'createdAt'>) => {
+    const created = await submitWish(draft);
+    setWishes((prev) => mergeWishes([created], prev));
+    setActiveWish(created);
+  }, []);
+
+  const handleCycleWish = useCallback(() => {
+    setActiveWish((current) => {
+      if (!wishes.length) return null;
+      const idx = current ? wishes.findIndex((w) => w.id === current.id) : -1;
+      return wishes[(idx + 1) % wishes.length];
+    });
+  }, [wishes]);
 
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -138,6 +175,26 @@ export default function App() {
           start: 'top 92%',
           once: true,
         },
+      });
+
+      // 4b. Impact Counters (800+, 3000+, 35000+, 70+)
+      gsap.utils.toArray<HTMLElement>('.impact-num').forEach((el) => {
+        const target = parseInt(el.dataset.target || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const counter = { val: 0 };
+        gsap.to(counter, {
+          val: target,
+          duration: 1.4,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#impact',
+            start: 'top 90%',
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `${Math.round(counter.val).toLocaleString('vi-VN')}${suffix}`;
+          },
+        });
       });
 
       // 5. Scene 3 (#method): single clean 60fps staggered reveal (never stuck at opacity 0)
@@ -315,8 +372,14 @@ export default function App() {
             </p>
           </div>
 
-            {/* Right Interactive ThreeUI 3D Portal */}
-            <HeroThreeScene />
+            {/* Right Interactive ThreeUI 3D Christmas Tree Portal */}
+            <HeroThreeScene
+              wishes={wishes}
+              activeWish={activeWish}
+              onSelectWish={setActiveWish}
+              onOpenComposer={() => setWishModalOpen(true)}
+              onCycleWish={handleCycleWish}
+            />
           </div>
         </div>
 
@@ -351,6 +414,49 @@ export default function App() {
             <p className="intro-note">
               Thành lập từ năm 2020 bởi học sinh các trường THPT Chuyên tại Hà Nội, Libreria Project là dự án phi lợi nhuận với sứ mệnh lan tỏa văn hóa đọc và thu hẹp khoảng cách giáo dục — lấy cảm hứng từ câu nói của G.V. Leibniz: “Thư viện là kho tàng chứa tất cả của cải tinh thần của loài người”. Sau 7 mùa với hơn 800 thành viên cùng 3.000+ đầu sách gửi tới vùng cao Lạng Sơn, Mùa 8 tiếp tục mở rộng kết nối học sinh, sinh viên trên khắp Hà Nội hướng tới Sự kiện chính tại điểm trường miền núi phía Bắc.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 1B: Impact Numbers & Press Marquee (from Hồ sơ tài trợ Mùa 8) */}
+      <section id="impact" className="impact-band" aria-label="Thành tựu và đối tác truyền thông">
+        <div className="shell">
+          <div className="impact-grid">
+            <div className="impact-card">
+              <div className="impact-num" data-target="800" data-suffix="+">800+</div>
+              <div className="impact-label micro">THÀNH VIÊN QUA 7 MÙA</div>
+            </div>
+            <div className="impact-card">
+              <div className="impact-num" data-target="3000" data-suffix="+">3.000+</div>
+              <div className="impact-label micro">ĐẦU SÁCH QUYÊN GÓP MÙA 7</div>
+            </div>
+            <div className="impact-card">
+              <div className="impact-num" data-target="35000" data-suffix="+">35.000+</div>
+              <div className="impact-label micro">LƯỢT THEO DÕI FANPAGE</div>
+            </div>
+            <div className="impact-card">
+              <div className="impact-num" data-target="70" data-suffix="+">70+</div>
+              <div className="impact-label micro">ĐƠN VỊ BÁO CHÍ &amp; ĐÀI ĐƯA TIN</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="press-marquee" aria-label="Các đơn vị báo chí và truyền thông đồng hành">
+          <div className="press-marquee-track micro">
+            {[0, 1].map((dup) => (
+              <div className="press-marquee-group" key={dup} aria-hidden={dup === 1}>
+                <span>VTV3</span>
+                <span>VOV1</span>
+                <span>TRUYỀN HÌNH NHÂN DÂN</span>
+                <span>BÁO TUỔI TRẺ</span>
+                <span>BÁO THANH NIÊN</span>
+                <span>BÁO DÂN TRÍ</span>
+                <span>HOA HỌC TRÒ</span>
+                <span>GIÁO DỤC &amp; THỜI ĐẠI</span>
+                <span>VIETNAMNET</span>
+                <span>HÀ NỘI MỚI</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -549,10 +655,16 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Interactive Lightbox */}
+      {/* Interactive Lightbox & Wishes Modal */}
       <Suspense fallback={null}>
         <PhotoLightbox photo={currentPhoto} onClose={closeLightbox} onStep={stepLightbox} />
       </Suspense>
+      <WishDrawerModal
+        open={wishModalOpen}
+        wishes={wishes}
+        onClose={() => setWishModalOpen(false)}
+        onAddWish={handleAddWish}
+      />
     </main>
   );
 }

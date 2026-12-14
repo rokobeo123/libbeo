@@ -1,5 +1,14 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import type { TreeWish } from '../data/wishes';
+
+type Props = {
+  wishes: TreeWish[];
+  activeWish: TreeWish | null;
+  onSelectWish: (wish: TreeWish) => void;
+  onOpenComposer: () => void;
+  onCycleWish: () => void;
+};
 
 function createGlowTexture(starPoints = false): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -47,8 +56,12 @@ function createStarShape(outerR = 0.24, innerR = 0.105): THREE.Shape {
   return shape;
 }
 
-export function HeroThreeScene() {
+export function HeroThreeScene({ wishes, activeWish, onSelectWish, onOpenComposer, onCycleWish }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const wishesRef = useRef<TreeWish[]>(wishes);
+  const onSelectRef = useRef(onSelectWish);
+  wishesRef.current = wishes;
+  onSelectRef.current = onSelectWish;
 
   useEffect(() => {
     const container = hostRef.current;
@@ -60,7 +73,8 @@ export function HeroThreeScene() {
     let visObs: IntersectionObserver | null = null;
     let isVisible = true;
     let onPointerMove: ((e: PointerEvent) => void) | null = null;
-    let onPointerDown: (() => void) | null = null;
+    let onCanvasMove: ((e: PointerEvent) => void) | null = null;
+    let onCanvasClick: ((e: PointerEvent) => void) | null = null;
 
     const disposables: Array<{ dispose: () => void }> = [];
 
@@ -80,7 +94,6 @@ export function HeroThreeScene() {
       const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 50);
       camera.position.set(0, 0.2, 7.6);
 
-      // Lighting for rich evergreen depth & glossy ornaments
       const ambient = new THREE.AmbientLight(0xdbeafe, 0.9);
       const hemi = new THREE.HemisphereLight(0xfef3c7, 0x0b291c, 0.95);
       const keyLight = new THREE.PointLight(0xffe4b5, 22, 18);
@@ -92,9 +105,8 @@ export function HeroThreeScene() {
       scene.add(ambient, hemi, keyLight, rimLight, warmUnder);
 
       const rootGroup = new THREE.Group();
-      // Scaled compactly so the full tree + star + snow mound sit comfortably inside the Hero portal
       rootGroup.scale.setScalar(0.88);
-      rootGroup.position.y = -0.18;
+      rootGroup.position.y = -0.14;
       scene.add(rootGroup);
 
       const treeGroup = new THREE.Group();
@@ -115,7 +127,6 @@ export function HeroThreeScene() {
       snowMound.position.y = -1.62;
       treeGroup.add(snowMound);
 
-      // Trunk hint at base
       const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a2e1b, roughness: 0.9 });
       const trunkGeo = new THREE.CylinderGeometry(0.14, 0.2, 0.45, 12);
       disposables.push(trunkMat, trunkGeo);
@@ -123,7 +134,7 @@ export function HeroThreeScene() {
       trunk.position.y = -1.28;
       treeGroup.add(trunk);
 
-      // 2. Layered evergreen foliage boughs (10 dense tiers with subtle color variation)
+      // 2. Layered evergreen foliage boughs
       const foliageMats = [
         new THREE.MeshStandardMaterial({ color: 0x0e4429, roughness: 0.78, metalness: 0.06 }),
         new THREE.MeshStandardMaterial({ color: 0x145333, roughness: 0.74, metalness: 0.08 }),
@@ -140,14 +151,13 @@ export function HeroThreeScene() {
         const radialSegs = i % 2 === 0 ? 11 : 13;
 
         const coneGeo = new THREE.ConeGeometry(radius, heightTier, radialSegs, 1);
-        // Slightly perturb vertices for organic pine needle silhouette
         const pos = coneGeo.attributes.position;
         for (let v = 0; v < pos.count; v += 1) {
           const py = pos.getY(v);
           if (py < 0) {
             const px = pos.getX(v);
             const pz = pos.getZ(v);
-            const jitter = 1 + (Math.sin(v * 2.7 + i) * 0.08);
+            const jitter = 1 + Math.sin(v * 2.7 + i) * 0.08;
             pos.setXYZ(v, px * jitter, py + Math.cos(v * 1.9) * 0.04, pz * jitter);
           }
         }
@@ -160,7 +170,7 @@ export function HeroThreeScene() {
         treeGroup.add(tierMesh);
       }
 
-      // 3. Glowing helical garland ribbon (Elevate North cyan/ice-gold shimmer)
+      // 3. Helical glowing garland ribbon
       const helixPoints: THREE.Vector3[] = [];
       const turns = 3.8;
       const steps = 110;
@@ -182,35 +192,18 @@ export function HeroThreeScene() {
         opacity: 0.92,
       });
       disposables.push(garlandGeo, garlandMat);
-      const garlandMesh = new THREE.Mesh(garlandGeo, garlandMat);
-      treeGroup.add(garlandMesh);
+      treeGroup.add(new THREE.Mesh(garlandGeo, garlandMat));
 
-      // 4. Glossy colorful 3D baubles with gold caps
-      const baubleColors = [
-        0xd93829, // crimson
-        0xe8b86d, // warm gold
-        0x22c55e, // emerald
-        0x38bdf8, // sky blue
-        0xec4899, // festive pink
-        0xf97316, // orange
-        0xf4efe6, // pearl white
-        0xa855f7, // violet
-      ];
-      const baubleMats = baubleColors.map(
-        (color) =>
-          new THREE.MeshStandardMaterial({
-            color,
-            metalness: 0.72,
-            roughness: 0.16,
-            emissive: color,
-            emissiveIntensity: 0.14,
-          })
-      );
+      // 4. Interactive 3D Baubles with dangling paper wish tags
+      const baubleColors = [0xd93829, 0xe8b86d, 0x22c55e, 0x38bdf8, 0xec4899, 0xf4efe6];
       const capMat = new THREE.MeshStandardMaterial({ color: 0xe8b86d, metalness: 0.85, roughness: 0.2 });
-      const baubleGeo = new THREE.SphereGeometry(0.088, 16, 16);
+      const tagMat = new THREE.MeshBasicMaterial({ color: 0xfaf5ec, side: THREE.DoubleSide });
+      const baubleGeo = new THREE.SphereGeometry(0.092, 16, 16);
       const capGeo = new THREE.CylinderGeometry(0.026, 0.03, 0.036, 10);
-      disposables.push(...baubleMats, capMat, baubleGeo, capGeo);
+      const tagGeo = new THREE.PlaneGeometry(0.055, 0.075);
+      disposables.push(capMat, tagMat, baubleGeo, capGeo, tagGeo);
 
+      const baubleMeshes: THREE.Mesh[] = [];
       const baubleCount = 30;
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
       for (let i = 0; i < baubleCount; i += 1) {
@@ -219,15 +212,31 @@ export function HeroThreeScene() {
         const radius = THREE.MathUtils.lerp(1.18, 0.24, p);
         const theta = i * goldenAngle;
 
-        const ornament = new THREE.Group();
-        const ball = new THREE.Mesh(baubleGeo, baubleMats[i % baubleMats.length]);
-        const cap = new THREE.Mesh(capGeo, capMat);
-        cap.position.y = 0.092;
-        ornament.add(ball, cap);
+        const colorHex = wishesRef.current[i]?.color || baubleColors[i % baubleColors.length];
+        const mat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          metalness: 0.72,
+          roughness: 0.16,
+          emissive: colorHex,
+          emissiveIntensity: 0.16,
+        });
+        disposables.push(mat);
 
-        const scale = THREE.MathUtils.lerp(1.08, 0.74, p);
-        ornament.scale.setScalar(scale);
+        const ornament = new THREE.Group();
+        const ball = new THREE.Mesh(baubleGeo, mat);
+        ball.userData = { wishIndex: i, baseScale: THREE.MathUtils.lerp(1.08, 0.76, p) };
+        baubleMeshes.push(ball);
+
+        const cap = new THREE.Mesh(capGeo, capMat);
+        cap.position.y = 0.094;
+        const tag = new THREE.Mesh(tagGeo, tagMat);
+        tag.position.set(0, -0.115, 0.04);
+        tag.rotation.z = Math.sin(i) * 0.14;
+        ornament.add(ball, cap, tag);
+
+        ornament.scale.setScalar(ball.userData.baseScale);
         ornament.position.set(Math.cos(theta) * radius, y, Math.sin(theta) * radius);
+        ornament.lookAt(Math.cos(theta) * (radius + 1), y, Math.sin(theta) * (radius + 1));
         treeGroup.add(ornament);
       }
 
@@ -257,7 +266,7 @@ export function HeroThreeScene() {
       starLight.position.set(0, 1.82, 0.25);
       treeGroup.add(starLight);
 
-      // 6. Twinkling fairy lights on the tree
+      // 6. Twinkling fairy lights
       const lightCount = 65;
       const lightPos = new Float32Array(lightCount * 3);
       for (let i = 0; i < lightCount; i += 1) {
@@ -282,10 +291,9 @@ export function HeroThreeScene() {
         blending: THREE.AdditiveBlending,
       });
       disposables.push(lightGeo, starTex, lightMat);
-      const fairyLights = new THREE.Points(lightGeo, lightMat);
-      treeGroup.add(fairyLights);
+      treeGroup.add(new THREE.Points(lightGeo, lightMat));
 
-      // 7. Gentle falling snow inside the portal
+      // 7. Gentle falling snow
       const snowCount = 75;
       const snowPos = new Float32Array(snowCount * 3);
       for (let i = 0; i < snowCount; i += 1) {
@@ -306,20 +314,55 @@ export function HeroThreeScene() {
         blending: THREE.AdditiveBlending,
       });
       disposables.push(snowPGeo, softTex, snowPMat);
-      const snowField = new THREE.Points(snowPGeo, snowPMat);
-      rootGroup.add(snowField);
+      rootGroup.add(new THREE.Points(snowPGeo, snowPMat));
 
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let hoveredBall: THREE.Mesh | null = null;
       const targetRot = { x: 0, y: 0 };
       let spinBoost = 0;
+
+      const pickBauble = (e: PointerEvent): THREE.Mesh | null => {
+        const rect = container.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(baubleMeshes, false);
+        return hits.length > 0 ? (hits[0].object as THREE.Mesh) : null;
+      };
+
       onPointerMove = (e: PointerEvent) => {
         targetRot.y = (e.clientX / window.innerWidth - 0.5) * 0.45;
         targetRot.x = (e.clientY / window.innerHeight - 0.5) * 0.2;
       };
-      onPointerDown = () => {
-        spinBoost = 2.6;
+      onCanvasMove = (e: PointerEvent) => {
+        const hit = pickBauble(e);
+        if (hoveredBall && hoveredBall !== hit && hoveredBall.parent) {
+          hoveredBall.parent.scale.setScalar(hoveredBall.userData.baseScale);
+        }
+        hoveredBall = hit;
+        if (hoveredBall && hoveredBall.parent) {
+          hoveredBall.parent.scale.setScalar(hoveredBall.userData.baseScale * 1.32);
+          container.style.cursor = 'pointer';
+        } else {
+          container.style.cursor = 'grab';
+        }
       };
+      onCanvasClick = (e: PointerEvent) => {
+        const hit = pickBauble(e);
+        const list = wishesRef.current;
+        if (hit && list.length > 0) {
+          const wish = list[hit.userData.wishIndex % list.length];
+          onSelectRef.current(wish);
+          spinBoost = 1.4;
+        } else {
+          spinBoost = 2.6;
+        }
+      };
+
       window.addEventListener('pointermove', onPointerMove, { passive: true });
-      container.addEventListener('pointerdown', onPointerDown);
+      container.addEventListener('pointermove', onCanvasMove, { passive: true });
+      container.addEventListener('pointerdown', onCanvasClick);
 
       const onResize = () => {
         if (!container || !renderer) return;
@@ -384,7 +427,8 @@ export function HeroThreeScene() {
     return () => {
       cancelAnimationFrame(frameId);
       if (onPointerMove) window.removeEventListener('pointermove', onPointerMove);
-      if (onPointerDown) container.removeEventListener('pointerdown', onPointerDown);
+      if (onCanvasMove) container.removeEventListener('pointermove', onCanvasMove);
+      if (onCanvasClick) container.removeEventListener('pointerdown', onCanvasClick);
       if (resizeObs) resizeObs.disconnect();
       if (visObs) visObs.disconnect();
       disposables.forEach((d) => d.dispose());
@@ -393,15 +437,32 @@ export function HeroThreeScene() {
         renderer.domElement.remove();
       }
     };
-  }, []);
+  }, [wishes.length]);
 
   return (
-    <div className="hero-three-stage" aria-hidden="true">
-      <div className="hero-three-halo" />
+    <div className="hero-three-stage">
+      <div className="hero-three-halo" aria-hidden="true" />
       <div className="hero-three-canvas" ref={hostRef} />
-      <div className="hero-three-caption micro">
-        <span>LIBRERIA · MÙA 8</span>
-        <span className="text-gold">✦ 3D CHRISTMAS TREE</span>
+
+      {activeWish && (
+        <div className="tree-wish-bubble" role="status" aria-live="polite">
+          <span className="wish-dot" style={{ backgroundColor: activeWish.color }} aria-hidden="true" />
+          <div className="wish-bubble-copy">
+            <div className="micro wish-author">
+              {activeWish.name} · {activeWish.group}
+            </div>
+            <p>“{activeWish.message}”</p>
+          </div>
+        </div>
+      )}
+
+      <div className="hero-three-actions">
+        <button type="button" className="tree-action-btn is-primary micro" onClick={onOpenComposer}>
+          ✦ TREO LỜI CHÚC ({wishes.length})
+        </button>
+        <button type="button" className="tree-action-btn micro" onClick={onCycleWish}>
+          ĐỌC THỬ ↻
+        </button>
       </div>
     </div>
   );

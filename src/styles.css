@@ -2319,3 +2319,361 @@ html { scrollbar-color: #b84035 #101820; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Interactive 3D Tree Wish Bubble & Controls */
+.tree-wish-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  width: min(92%, 340px);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(15, 22, 18, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 184, 109, 0.36);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  z-index: 4;
+}
+
+.wish-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.wish-bubble-copy {
+  min-width: 0;
+}
+
+.wish-author {
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+
+.wish-bubble-copy p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(244, 239, 230, 0.92);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-three-actions {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 5;
+}
+
+.tree-action-btn {
+  appearance: none;
+  border: 1px solid rgba(232, 184, 109, 0.45);
+  background: rgba(16, 24, 20, 0.85);
+  color: var(--bone);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tree-action-btn:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--gold);
+  background: rgba(25, 36, 31, 0.95);
+}
+
+.tree-action-btn.is-primary {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #fff;
+}
+
+.tree-action-btn.is-primary:hover {
+  background: #b8291d;
+  border-color: #b8291d;
+}
+
+/* Wish Composer & List Modal */
+.wish-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.wish-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 12, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.wish-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #141c19;
+  color: var(--bone);
+  border: 1px solid rgba(232, 184, 109, 0.38);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.wish-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.wish-modal-head h3 {
+  margin: 6px 0 0;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.wish-modal-close {
+  background: none;
+  border: 1px solid rgba(233, 237, 230, 0.25);
+  color: var(--bone);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.wish-form {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wish-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.wish-form label {
+  display: grid;
+  gap: 6px;
+  color: rgba(233, 237, 230, 0.78);
+}
+
+.wish-form input,
+.wish-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(233, 237, 230, 0.2);
+  background: rgba(10, 14, 12, 0.72);
+  color: var(--bone);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.wish-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wish-color-swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.wish-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.wish-swatch.is-selected {
+  transform: scale(1.16);
+  border-color: #fff;
+}
+
+.wish-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wish-status {
+  font-size: 0.84rem;
+  color: var(--gold);
+}
+
+.wish-list-wrap {
+  margin-top: 18px;
+}
+
+.wish-list-title {
+  color: rgba(233, 237, 230, 0.65);
+  margin-bottom: 10px;
+}
+
+.wish-list {
+  display: grid;
+  gap: 10px;
+}
+
+.wish-list-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(233, 237, 230, 0.1);
+}
+
+.wish-list-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(233, 237, 230, 0.88);
+}
+
+/* Impact Numbers & Press Marquee */
+.impact-band {
+  background: linear-gradient(180deg, #121a17 0%, #16221b 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(3rem, 5vw, 4.2rem) 0 0;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: clamp(2.5rem, 4vw, 3.4rem);
+}
+
+.impact-card {
+  padding: 20px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 184, 109, 0.24);
+  background: rgba(15, 20, 18, 0.52);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.impact-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--gold);
+}
+
+.impact-num {
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--gold);
+}
+
+.impact-label {
+  margin-top: 8px;
+  color: rgba(233, 237, 230, 0.78);
+}
+
+.press-marquee {
+  overflow: hidden;
+  border-top: 1px solid rgba(233, 237, 230, 0.12);
+  background: rgba(10, 14, 12, 0.45);
+  padding: 14px 0;
+}
+
+.press-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pressMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.press-marquee:hover .press-marquee-track {
+  animation-play-state: paused;
+}
+
+.press-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+  color: rgba(233, 237, 230, 0.72);
+}
+
+.press-marquee-group span {
+  white-space: nowrap;
+}
+
+.press-marquee-group span::after {
+  content: '✦';
+  margin-left: 36px;
+  color: var(--gold);
+  opacity: 0.65;
+}
+
+@keyframes pressMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* 60fps Interactive Hover Lift on Feature Cards */
+.feature-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(232, 184, 109, 0.48);
+}
+
+@media (max-width: 960px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .impact-grid,
+  .wish-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-marquee-track {
+    animation: none;
+  }
+}
