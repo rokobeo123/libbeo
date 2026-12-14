@@ -63,6 +63,23 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
         clearProps: 'opacity,transform',
         scrollTrigger: { trigger: sectionRef.current, start: 'top 90%', once: true },
       });
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 961px)', () => {
+        gsap.fromTo(
+          '.showcase-jb .showcase-sticky',
+          { y: 24 },
+          {
+            y: -24,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.75,
+            },
+          }
+        );
+      });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -85,7 +102,7 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
             <em>Bear.</em>
           </h2>
           <p className="showcase-chapter-note">
-            Workshop trải nghiệm sáng tạo, gây quỹ và thu gom sách quy mô lớn tại The Coffee Links (50 Vũ Phạm Hàm) cùng thành viên nhà Gấu.
+            Tại The Coffee Links (50 Vũ Phạm Hàm) ngày 05/12 vừa qua, không khí Giáng sinh đã trở nên rộn ràng cùng các thành viên nhà Gấu và đông đảo khách tham dự — từ những trang sách trao tay, những bức ảnh Polaroid lưu niệm đến từng phần quà nhỏ ấm áp.
           </p>
 
           {jingleHighlights.map((item, idx) => (

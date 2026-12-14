@@ -2677,3 +2677,171 @@ html { scrollbar-color: #b84035 #101820; }
     animation: none;
   }
 }
+
+
+/* Clean Spacious Hero when 3D Tree moves to Finale */
+.hero-stage-solo {
+  grid-template-columns: 1fr;
+}
+
+.hero-stage-solo .hero-copy {
+  max-width: 54rem;
+}
+
+/* Activity Chips in #places */
+.activity-strip {
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(28, 40, 34, 0.22);
+}
+
+.activity-strip-title {
+  color: #8e4539;
+  margin-bottom: 0.85rem;
+}
+
+.activity-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activity-chip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1c2822;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(28, 40, 34, 0.18);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.activity-chip:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: #913c34;
+  background: #fff;
+}
+
+/* Grand Finale 3D Christmas Tree Section (#tree-finale) */
+.tree-finale {
+  position: relative;
+  min-height: 92vh;
+  display: grid;
+  align-items: center;
+  background:
+    radial-gradient(circle at 26% 45%, rgba(25, 74, 58, 0.45), transparent 52%),
+    radial-gradient(circle at 75% 20%, rgba(217, 56, 41, 0.14), transparent 46%),
+    #0e1513;
+  border-top: 1px solid var(--line);
+}
+
+.tree-finale-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.tree-finale-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 70vh, 660px);
+  display: grid;
+  place-items: center;
+}
+
+.tree-finale-halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 184, 109, 0.22);
+  background: radial-gradient(circle, rgba(232, 184, 109, 0.14) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.tree-finale-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.tree-finale-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tree-finale-bubble {
+  bottom: 38px;
+  width: min(90%, 380px);
+}
+
+.tree-finale-hint {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  margin: 0;
+  color: rgba(233, 237, 230, 0.62);
+  pointer-events: none;
+}
+
+.tree-finale-board {
+  background: rgba(20, 28, 25, 0.72);
+  border: 1px solid rgba(232, 184, 109, 0.28);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.tree-finale-title {
+  margin: 0.7rem 0 0.6rem;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.02;
+  color: var(--bone);
+}
+
+.tree-finale-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.tree-finale-lead {
+  margin: 0 0 1.4rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(233, 237, 230, 0.78);
+}
+
+.wish-list-compact {
+  max-height: 185px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.wish-list-btn {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.wish-list-btn:hover,
+.wish-list-btn.is-active {
+  border-color: var(--gold);
+  background: rgba(232, 184, 109, 0.1);
+}
+
+@media (max-width: 960px) {
+  .tree-finale-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tree-finale-stage {
+    height: 440px;
+  }
+}

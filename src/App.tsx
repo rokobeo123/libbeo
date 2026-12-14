@@ -4,8 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
 import { ParticleField } from './components/ParticleField';
-import { HeroThreeScene } from './components/HeroThreeScene';
-import { WishDrawerModal } from './components/WishDrawerModal';
 import {
   fetchRemoteWishes,
   loadLocalWishes,
@@ -17,6 +15,9 @@ import {
 
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
 const JingleBearRecap = lazy(() => import('./components/JingleBearRecap').then((m) => ({ default: m.JingleBearRecap })));
+const ChristmasTreeFinale = lazy(() =>
+  import('./components/ChristmasTreeFinale').then((m) => ({ default: m.ChristmasTreeFinale }))
+);
 const PhotoLightbox = lazy(() => import('./components/PhotoLightbox').then((m) => ({ default: m.PhotoLightbox })));
 
 const useSmoothScroll = import.meta.env.VITE_DISABLE_MOTION !== '1';
@@ -48,7 +49,6 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [wishes, setWishes] = useState<TreeWish[]>(() => mergeWishes(loadLocalWishes(), SEEDED_WISHES));
   const [activeWish, setActiveWish] = useState<TreeWish | null>(() => SEEDED_WISHES[0]);
-  const [wishModalOpen, setWishModalOpen] = useState(false);
   const activeStop = showcaseStops[activePhase];
   const stopPhotoOffset = activePhase === 0 ? 0 : 5;
   const activeSchoolPhotos = memories.slice(stopPhotoOffset, stopPhotoOffset + 5);
@@ -70,14 +70,6 @@ export default function App() {
     setWishes((prev) => mergeWishes([created], prev));
     setActiveWish(created);
   }, []);
-
-  const handleCycleWish = useCallback(() => {
-    setActiveWish((current) => {
-      if (!wishes.length) return null;
-      const idx = current ? wishes.findIndex((w) => w.id === current.id) : -1;
-      return wishes[(idx + 1) % wishes.length];
-    });
-  }, [wishes]);
 
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -225,7 +217,7 @@ export default function App() {
         },
       });
 
-      // 6. Scene 4 (#places): smooth showcase entrance + scroll-driven stop switching (0 -> 1)
+      // 6. Scene 4 (#places): smooth showcase entrance + continuous scroll parallax
       gsap.from('#places .showcase-chapter-title', {
         clipPath: 'inset(0 0 100% 0)',
         y: 22,
@@ -237,6 +229,36 @@ export default function App() {
           start: 'top 92%',
           once: true,
         },
+      });
+      gsap.from('#places .activity-chip', {
+        y: 14,
+        opacity: 0,
+        stagger: 0.05,
+        duration: 0.55,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: '#places .activity-strip',
+          start: 'top 92%',
+          once: true,
+        },
+      });
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 961px)', () => {
+        gsap.fromTo(
+          '#places .showcase-sticky',
+          { y: 24 },
+          {
+            y: -24,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: placesRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.75,
+            },
+          }
+        );
       });
       ScrollTrigger.create({
         trigger: placesRef.current,
@@ -307,6 +329,7 @@ export default function App() {
             <a href="#places" onClick={(e) => { e.preventDefault(); scrollToSection('#places'); }}>ĐIỂM TRƯỜNG</a>
             <a href="#jingle-bear" onClick={(e) => { e.preventDefault(); scrollToSection('#jingle-bear'); }}>JINGLE BEAR</a>
             <a href="#journey" onClick={(e) => { e.preventDefault(); scrollToSection('#journey'); }}>SỰ KIỆN</a>
+            <a href="#tree-finale" onClick={(e) => { e.preventDefault(); scrollToSection('#tree-finale'); }}>CÂY THÔNG</a>
             <button
               type="button"
               className="nav-cta"
@@ -352,9 +375,8 @@ export default function App() {
 
           {/* Giant Background Watermark */}
           <div className="hero-word" aria-hidden="true">christmas</div>
-          <div className="hero-stage-grid">
-
-          {/* Left Hero Copy */}
+          <div className="hero-stage-grid hero-stage-solo">
+          {/* Center-Left Spacious Hero Copy */}
           <div className="hero-copy">
             <h1 className="hero-heading echo-title">
               <span className="echo-line">
@@ -371,15 +393,6 @@ export default function App() {
               Gửi đại gia đình Libreria — chúc một mùa Giáng sinh an lành, ấm áp ánh đèn và tràn đầy niềm vui sum vầy. Cảm ơn vì đã cùng nhau viết nên những trang ký ức đẹp của Mùa 8.
             </p>
           </div>
-
-            {/* Right Interactive ThreeUI 3D Christmas Tree Portal */}
-            <HeroThreeScene
-              wishes={wishes}
-              activeWish={activeWish}
-              onSelectWish={setActiveWish}
-              onOpenComposer={() => setWishModalOpen(true)}
-              onCycleWish={handleCycleWish}
-            />
           </div>
         </div>
 
@@ -461,39 +474,39 @@ export default function App() {
         </div>
       </section>
 
-      {/* Section 2: Project Overview — Mùa 8 Roadmap */}
+      {/* Section 2: Project Overview — Những chặng đã thực hiện */}
       <section ref={methodRef} id="method" className="features section-pad">
         <div className="shell">
           <div className="section-head">
             <div>
-              <div className="eyebrow micro">LỘ TRÌNH LIBRERIA MÙA 8</div>
-              <h2 className="section-title">Ba chặng hành trình Mùa 8</h2>
+              <div className="eyebrow micro">NHỮNG CHẶNG ĐÃ ĐI QUA</div>
+              <h2 className="section-title">Hành trình Libreria</h2>
             </div>
             <p className="section-lead">
-              Toàn bộ sách và nguồn quỹ từ hai Tiền sự kiện được chuyển trực tiếp tới Sự kiện chính tại điểm trường miền núi phía Bắc vào đầu tháng 4.
+              Tổng hợp các dấu mốc thực tế từ Mùa 7 đến hai Tiền sự kiện đã hoàn thành trong Mùa 8.
             </p>
           </div>
 
           <div className="feature-grid">
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg></div>
-              <div className="feature-meta micro">TIỀN SỰ KIỆN I · DỆT SẮC ĐAN MÂY</div>
-              <h3>Chuỗi tour các trường tiểu học</h3>
-              <p>Đổi sách lấy quà kết hợp booth games phát triển kỹ năng, workshop thủ công và talkshow lan tỏa văn hóa đọc tại Hà Nội.</p>
+              <div className="feature-meta micro">DẤU ẤN MÙA 7 · HỮU LIÊN</div>
+              <h3>3.000+ đầu sách tới Lạng Sơn</h3>
+              <p>Hoàn thành Sắc Vọng Ca, Mật Nhiên và Sự kiện chính Hạ Khúc Thanh Ngân tại Trường TH&amp;THCS Hữu Liên, tỉnh Lạng Sơn.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V8.5"/></svg></div>
-              <div className="feature-meta micro">TIỀN SỰ KIỆN II · JINGLE BEAR</div>
-              <h3>Workshop sáng tạo &amp; gây quỹ</h3>
-              <p>Tổ chức tại The Coffee Links (50 Vũ Phạm Hàm, 05.12) với hoạt động workshop, chụp ảnh Polaroid, gây quỹ và thu gom sách quy mô lớn.</p>
+              <div className="feature-meta micro">TIỀN SỰ KIỆN I · DỆT SẮC ĐAN MÂY</div>
+              <h3>Chuỗi tour trường tiểu học</h3>
+              <p>Đã diễn ra tại Tiểu học Trần Quốc Toản (07–08.10) và Tiểu học Vĩnh Phúc (16.10) với đổi sách, workshop thủ công và giao lưu sân trường.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
-              <div className="feature-meta micro">SỰ KIỆN CHÍNH · DỰ KIẾN ĐẦU THÁNG 4</div>
-              <h3>Kỹ năng sống &amp; tủ sách vùng cao</h3>
-              <p>Giảng dạy kỹ năng sống, tân trang cơ sở vật chất và xây dựng tủ sách cho học sinh tại điểm trường miền núi phía Bắc.</p>
+              <div className="feature-meta micro">TIỀN SỰ KIỆN II · JINGLE BEAR</div>
+              <h3>Ngày hội Giáng sinh 05.12</h3>
+              <p>Tổ chức tại The Coffee Links (50 Vũ Phạm Hàm) với quyên góp sách, chụp ảnh Polaroid, trao quà thủ công và giấy chứng nhận.</p>
             </article>
           </div>
         </div>
@@ -575,6 +588,19 @@ export default function App() {
                 <span className="step-body">{stop.body}</span>
               </button>
             ))}
+
+            <div className="activity-strip" aria-label="Các hoạt động thực tế trong Dệt Sắc Đan Mây">
+              <div className="micro activity-strip-title">HOẠT ĐỘNG THỰC TẾ TẠI ĐIỂM TRƯỜNG</div>
+              <div className="activity-chips">
+                <span className="activity-chip">Workshop: Thiệp thủ công</span>
+                <span className="activity-chip">Workshop: Flying Bat</span>
+                <span className="activity-chip">Workshop: Hoa kẹo mút</span>
+                <span className="activity-chip">Game: Vũ điệu nhiệm màu</span>
+                <span className="activity-chip">Game: Đoàn tàu vui vẻ</span>
+                <span className="activity-chip">Game: Ngưng đọng thời gian</span>
+                <span className="activity-chip">Game: Tẩm quất thông minh</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -613,6 +639,16 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Section 5B: Grand Finale 3D Christmas Tree & Wishes Board */}
+      <Suspense fallback={<div className="journey-fallback" />}>
+        <ChristmasTreeFinale
+          wishes={wishes}
+          activeWish={activeWish}
+          onSelectWish={setActiveWish}
+          onAddWish={handleAddWish}
+        />
+      </Suspense>
 
       {/* Editorial Footer */}
       <footer className="site-footer" aria-label="Thông tin Libreria Project">
@@ -655,16 +691,10 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Interactive Lightbox & Wishes Modal */}
+      {/* Interactive Lightbox */}
       <Suspense fallback={null}>
         <PhotoLightbox photo={currentPhoto} onClose={closeLightbox} onStep={stepLightbox} />
       </Suspense>
-      <WishDrawerModal
-        open={wishModalOpen}
-        wishes={wishes}
-        onClose={() => setWishModalOpen(false)}
-        onAddWish={handleAddWish}
-      />
     </main>
   );
 }
