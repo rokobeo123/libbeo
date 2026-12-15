@@ -40,7 +40,7 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
             start: 'top top',
             end: () => `+=${Math.max(getMaxOffset(), window.innerHeight * 1.25)}`,
             pin: true,
-            scrub: 0.75,
+            scrub: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               if (progressFill) {

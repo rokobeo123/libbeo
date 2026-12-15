@@ -2575,6 +2575,13 @@ html { scrollbar-color: #b84035 #101820; }
   color: var(--gold);
 }
 
+.echo-track,
+.hero-copy,
+.hero-word,
+.cinema-rail-fill {
+  will-change: transform;
+}
+
 @media (max-width: 960px) {
   .showcase-layout-reverse {
     grid-template-columns: 1fr;
@@ -3298,6 +3305,13 @@ html { scrollbar-color: #b84035 #101820; }
   color: var(--gold);
 }
 
+.echo-track,
+.hero-copy,
+.hero-word,
+.cinema-rail-fill {
+  will-change: transform;
+}
+
 @media (max-width: 960px) {
   .impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3761,6 +3775,13 @@ html { scrollbar-color: #b84035 #101820; }
   font-size: 1.45rem;
   font-weight: 500;
   color: var(--gold);
+}
+
+.echo-track,
+.hero-copy,
+.hero-word,
+.cinema-rail-fill {
+  will-change: transform;
 }
 
 @media (max-width: 960px) {

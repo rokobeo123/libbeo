@@ -101,7 +101,7 @@ export default function App() {
           trigger: heroRef.current,
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: true,
         },
       });
       gsap.to('.hero-word', {
@@ -111,7 +111,7 @@ export default function App() {
           trigger: heroRef.current,
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: true,
         },
       });
 
