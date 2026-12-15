@@ -960,6 +960,11 @@ button, a {
   gap: 3vw;
 }
 
+.echo-track-ltr .echo-chapter-container,
+.echo-track-ltr .echo-stop-group {
+  flex-direction: row-reverse;
+}
+
 .echo-stop-card.event-card {
   width: min(80vw, 400px);
   padding: 2.4rem;
