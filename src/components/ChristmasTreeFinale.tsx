@@ -493,7 +493,6 @@ export function ChristmasTreeFinale() {
         <div className="tree-finale-stage">
           <div className="tree-finale-halo" aria-hidden="true" />
           <div className="tree-finale-canvas" ref={hostRef} />
-          <p className="tree-finale-hint micro">CHẠM VÀO CÂY THÔNG ĐỂ XOAY ĐÈN GIÁNG SINH</p>
         </div>
 
         <div className="tree-finale-board" ref={letterStageRef}>
