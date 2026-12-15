@@ -72,7 +72,18 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
     return () => context.revert();
   }, [isLeftToRight]);
 
-  let localPhotoIndex = startPhotoIndex;
+  const stopsToRender = isLeftToRight ? [...chapter.stops].reverse() : chapter.stops;
+
+  const eventCard = (
+    <div className="echo-stop-card event-card" key="event-card">
+      <div className="stop-badge micro">
+        <span className="letter">{String(chapterIdx + 1).padStart(2, '0')}</span>
+        <span className="date">{chapter.kindLabel || `TIỀN SỰ KIỆN ${chapterIdx + 1}`}</span>
+      </div>
+      <h2 className="stop-title">{chapter.title}</h2>
+      <p className="stop-desc">{chapter.introduction}</p>
+    </div>
+  );
 
   return (
     <section
@@ -92,63 +103,77 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
 
       <div className={`echo-track ${isLeftToRight ? 'echo-track-ltr' : 'echo-track-rtl'}`}>
         <div className="echo-chapter-container">
-          <div className="echo-stop-card event-card">
-            <div className="stop-badge micro">
-              <span className="letter">{String(chapterIdx + 1).padStart(2, '0')}</span>
-              <span className="date">{chapter.kindLabel || `TIỀN SỰ KIỆN ${chapterIdx + 1}`}</span>
-            </div>
-            <h2 className="stop-title">{chapter.title}</h2>
-            <p className="stop-desc">{chapter.introduction}</p>
-          </div>
+          {!isLeftToRight && eventCard}
 
-          {chapter.stops.map((stop, stopIdx) => {
-            const stopPhotos = memories.filter((photo) => photo.stopId === stop.id);
-            const stopLabel = stop.stopKind || stopLabelMap[stopIdx] || `ĐIỂM DỪNG ${stopIdx + 1}`;
+          {stopsToRender.map((stop) => {
+            const origStopIdx = chapter.stops.findIndex((s) => s.id === stop.id);
+            const stopPhotos = memories
+              .map((photo, globalIdx) => ({ photo, globalIdx }))
+              .filter(({ photo }) => photo.stopId === stop.id);
+            const orderedPhotos = isLeftToRight ? [...stopPhotos].reverse() : stopPhotos;
+            const stopLabel = stop.stopKind || stopLabelMap[origStopIdx] || `ĐIỂM DỪNG ${origStopIdx + 1}`;
+
+            const introCard = (
+              <div className="echo-stop-card intro-card" key={`intro-${stop.id}`}>
+                <div className="stop-badge micro">
+                  <span className="letter">{String.fromCharCode(65 + origStopIdx)}</span>
+                  <span className="date">
+                    {stopLabel} · {stop.date}
+                  </span>
+                </div>
+                <h3 className="stop-title">{stop.title}</h3>
+                <a className="stop-link micro" href={stop.source} target="_blank" rel="noreferrer">
+                  XEM NHẬT KÝ GỐC ↗
+                </a>
+              </div>
+            );
+
+            const photoCards = orderedPhotos.map(({ photo, globalIdx }, pIdx) => {
+              const fallbackIdx = startPhotoIndex + pIdx;
+              const currentIndex = globalIdx >= 0 ? globalIdx : fallbackIdx;
+              const isEven = (pIdx + 1) % 2 === 0;
+              return (
+                <button
+                  key={photo.id}
+                  type="button"
+                  className={`echo-stop-card photo-card ${isEven ? 'is-staggered' : ''}`}
+                  onClick={() => onOpen(currentIndex)}
+                  aria-label={`Mở ảnh ${currentIndex + 1}: ${photo.alt}`}
+                >
+                  <div className="photo-wrapper">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      style={{ objectPosition: photo.focalPoint }}
+                      loading="lazy"
+                    />
+                    <div className="photo-scrim" />
+                  </div>
+                  <div className="photo-meta micro">
+                    <span>PHÓNG TO ↗</span>
+                  </div>
+                </button>
+              );
+            });
 
             return (
               <div className="echo-stop-group" key={stop.id}>
-                <div className="echo-stop-card intro-card">
-                  <div className="stop-badge micro">
-                    <span className="letter">{String.fromCharCode(65 + stopIdx)}</span>
-                    <span className="date">
-                      {stopLabel} · {stop.date}
-                    </span>
-                  </div>
-                  <h3 className="stop-title">{stop.title}</h3>
-                  <a className="stop-link micro" href={stop.source} target="_blank" rel="noreferrer">
-                    XEM NHẬT KÝ GỐC ↗
-                  </a>
-                </div>
-
-                {stopPhotos.map((photo, pIdx) => {
-                  const currentIndex = localPhotoIndex++;
-                  const isEven = (pIdx + 1) % 2 === 0;
-                  return (
-                    <button
-                      key={photo.id}
-                      type="button"
-                      className={`echo-stop-card photo-card ${isEven ? 'is-staggered' : ''}`}
-                      onClick={() => onOpen(currentIndex)}
-                      aria-label={`Mở ảnh ${currentIndex + 1}: ${photo.alt}`}
-                    >
-                      <div className="photo-wrapper">
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          style={{ objectPosition: photo.focalPoint }}
-                          loading="lazy"
-                        />
-                        <div className="photo-scrim" />
-                      </div>
-                      <div className="photo-meta micro">
-                        <span>PHÓNG TO ↗</span>
-                      </div>
-                    </button>
-                  );
-                })}
+                {isLeftToRight ? (
+                  <>
+                    {photoCards}
+                    {introCard}
+                  </>
+                ) : (
+                  <>
+                    {introCard}
+                    {photoCards}
+                  </>
+                )}
               </div>
             );
           })}
+
+          {isLeftToRight && eventCard}
         </div>
       </div>
     </section>
