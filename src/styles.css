@@ -1,13 +1,76 @@
 @font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-500.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: Manrope;
   src: url('/fonts/manrope-400.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-500.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: Manrope;
   src: url('/fonts/manrope-500.ttf') format('truetype');
   font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-500.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
@@ -29,7 +92,7 @@
   --sage-light: #f4efe6;
   --sage-ink: #101914;
   --sage-line: rgba(17, 21, 19, 0.22);
-  --display: 'Unbounded', 'Manrope', sans-serif;
+  --display: 'Cormorant Garamond', 'Manrope', Georgia, serif;
   --sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -1352,11 +1415,11 @@ html { scrollbar-color: #b84035 #101820; }
 }
 .hero-heading {
   font-size: clamp(3.2rem, 8vw, 8rem);
-  line-height: 0.78;
-  letter-spacing: -0.035em;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
   font-weight: 500;
 }
-.echo-line { overflow: hidden; padding: 0.07em 0.08em 0.1em 0; }
+.echo-line { overflow: hidden; padding: 0.12em 0.08em 0.14em 0; }
 .echo-ghost { color: var(--gold); opacity: 0.18; transform: translate3d(0.035em, 0.025em, 0); }
 .hero-heading .text-glow { text-shadow: 0 8px 35px rgba(11, 17, 15, 0.42); }
 .hero-copy .eyebrow { color: #f5ead3; letter-spacing: 0.12em; }
@@ -1404,7 +1467,7 @@ html { scrollbar-color: #b84035 #101820; }
   max-width: 16ch;
   font-family: var(--display);
   font-size: clamp(3rem, 7vw, 7rem);
-  line-height: 0.92;
+  line-height: 1.04;
   letter-spacing: -0.025em;
   font-weight: 500;
   text-transform: none;
@@ -1420,7 +1483,7 @@ html { scrollbar-color: #b84035 #101820; }
   font-weight: 500;
   font-size: clamp(3.1rem, 6.4vw, 6.3rem);
   letter-spacing: -0.025em;
-  line-height: 0.9;
+  line-height: 1.02;
   text-transform: none;
 }
 .section-lead { color: #d6cdbb; }
@@ -1489,8 +1552,8 @@ html { scrollbar-color: #b84035 #101820; }
 .showcase-chapter-title {
   margin: 1.2rem 0;
   color: #203129;
-  font: 500 clamp(4rem, 8vw, 8rem)/0.77 var(--display);
-  letter-spacing: -0.035em;
+  font: 500 clamp(3.4rem, 7.2vw, 7rem)/0.96 var(--display);
+  letter-spacing: -0.03em;
 }
 .showcase-chapter-title em { color: #a24338; font-weight: 500; }
 .showcase-chapter-note { max-width: 34ch; margin: 0 0 2.5rem; color: rgba(28, 40, 34, 0.72); font-size: 0.95rem; line-height: 1.72; }
@@ -1807,8 +1870,8 @@ html { scrollbar-color: #b84035 #101820; }
   margin: 0.7rem 0 0;
   font-family: var(--display);
   font-size: clamp(2.4rem, 5.2vw, 4.6rem);
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   color: var(--bone);
 }
 
@@ -2222,6 +2285,37 @@ html { scrollbar-color: #b84035 #101820; }
     radial-gradient(ellipse at 85% 25%, rgba(184, 64, 53, 0.16), transparent 46%),
     radial-gradient(ellipse at 15% 80%, rgba(230, 189, 118, 0.12), transparent 42%),
     #141c1a;
+}
+
+.hero-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.showcase-step {
+  transition: opacity 0.25s ease, color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.showcase-step:hover {
+  transform: translateX(4px);
+}
+
+.showcase-jb .showcase-step:hover {
+  transform: translateX(-4px);
+}
+
+.activity-chip {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+}
+
+.activity-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(162, 67, 56, 0.52);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 @media (max-width: 960px) {
@@ -2659,6 +2753,37 @@ html { scrollbar-color: #b84035 #101820; }
   border-color: rgba(232, 184, 109, 0.48);
 }
 
+.hero-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.showcase-step {
+  transition: opacity 0.25s ease, color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.showcase-step:hover {
+  transform: translateX(4px);
+}
+
+.showcase-jb .showcase-step:hover {
+  transform: translateX(-4px);
+}
+
+.activity-chip {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+}
+
+.activity-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(162, 67, 56, 0.52);
+  background: rgba(255, 255, 255, 0.78);
+}
+
 @media (max-width: 960px) {
   .impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2834,6 +2959,37 @@ html { scrollbar-color: #b84035 #101820; }
 .wish-list-btn.is-active {
   border-color: var(--gold);
   background: rgba(232, 184, 109, 0.1);
+}
+
+.hero-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.showcase-step {
+  transition: opacity 0.25s ease, color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.showcase-step:hover {
+  transform: translateX(4px);
+}
+
+.showcase-jb .showcase-step:hover {
+  transform: translateX(-4px);
+}
+
+.activity-chip {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+}
+
+.activity-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(162, 67, 56, 0.52);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 @media (max-width: 960px) {

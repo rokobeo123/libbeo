@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
 import { ParticleField } from './components/ParticleField';
+import { HeroSnow } from './components/HeroSnow';
 import {
   fetchRemoteWishes,
   loadLocalWishes,
@@ -218,28 +219,57 @@ export default function App() {
       });
 
       // 6. Scene 4 (#places): smooth showcase entrance + continuous scroll parallax
-      gsap.from('#places .showcase-chapter-title', {
-        clipPath: 'inset(0 0 100% 0)',
-        y: 22,
+      gsap.from('#places .showcase-kicker, #places .showcase-chapter-title, #places .showcase-chapter-note', {
+        y: 34,
+        opacity: 0,
+        stagger: 0.1,
         duration: 0.75,
         ease: 'expo.out',
-        clearProps: 'clipPath,transform',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: placesRef.current,
-          start: 'top 92%',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+      gsap.from('#places .showcase-frame, #places .jb-thumb-strip', {
+        y: 32,
+        scale: 0.94,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.85,
+        ease: 'expo.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: placesRef.current,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+      gsap.from('#places .showcase-step', {
+        x: 34,
+        opacity: 0,
+        stagger: 0.14,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: placesRef.current,
+          start: 'top 85%',
           once: true,
         },
       });
       gsap.from('#places .activity-chip', {
-        y: 14,
+        scale: 0.86,
+        y: 18,
         opacity: 0,
-        stagger: 0.05,
+        stagger: 0.055,
         duration: 0.55,
-        ease: 'power3.out',
+        ease: 'back.out(1.4)',
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: '#places .activity-strip',
-          start: 'top 92%',
+          start: 'top 90%',
           once: true,
         },
       });
@@ -247,9 +277,9 @@ export default function App() {
       mm.add('(min-width: 961px)', () => {
         gsap.fromTo(
           '#places .showcase-sticky',
-          { y: 24 },
+          { y: 36 },
           {
-            y: -24,
+            y: -36,
             ease: 'none',
             scrollTrigger: {
               trigger: placesRef.current,
@@ -303,6 +333,7 @@ export default function App() {
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener('load', refresh);
+    document.fonts?.ready?.then(refresh);
     return () => window.removeEventListener('load', refresh);
   }, []);
 
@@ -356,6 +387,7 @@ export default function App() {
         />
         <div className="hero-bg-scrim" aria-hidden="true" />
         <ParticleField density={380} />
+        <HeroSnow />
 
         <div className="hero-shell">
           <div className="hero-gridlines" aria-hidden="true" />

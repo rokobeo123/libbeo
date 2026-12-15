@@ -46,30 +46,41 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      gsap.from('.showcase-jb .showcase-chapter-title', {
-        clipPath: 'inset(0 0 100% 0)',
-        y: 22,
+      gsap.from('.showcase-jb .showcase-kicker, .showcase-jb .showcase-chapter-title, .showcase-jb .showcase-chapter-note', {
+        y: 34,
+        opacity: 0,
+        stagger: 0.1,
         duration: 0.75,
         ease: 'expo.out',
-        clearProps: 'clipPath,transform',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 92%', once: true },
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 86%', once: true },
+      });
+      gsap.from('.showcase-jb .showcase-frame, .showcase-jb .jb-thumb-strip', {
+        y: 32,
+        scale: 0.94,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.85,
+        ease: 'expo.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 86%', once: true },
       });
       gsap.from('.showcase-jb .showcase-step', {
-        y: 18,
+        x: -34,
         opacity: 0,
-        stagger: 0.09,
-        duration: 0.65,
+        stagger: 0.14,
+        duration: 0.7,
         ease: 'power3.out',
         clearProps: 'opacity,transform',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 90%', once: true },
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 85%', once: true },
       });
       const mm = gsap.matchMedia();
       mm.add('(min-width: 961px)', () => {
         gsap.fromTo(
           '.showcase-jb .showcase-sticky',
-          { y: 24 },
+          { y: 36 },
           {
-            y: -24,
+            y: -36,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
