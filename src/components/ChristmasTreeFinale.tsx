@@ -1,12 +1,24 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
-import { WISH_COLORS, type TreeWish } from '../data/wishes';
 
-type Props = {
-  wishes: TreeWish[];
-  activeWish: TreeWish | null;
-  onSelectWish: (wish: TreeWish) => void;
-  onAddWish: (wish: Omit<TreeWish, 'id' | 'createdAt'>) => Promise<void>;
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Chỉnh sửa nội dung bức thư tâm tư của bạn ngay tại đây.
+ */
+const PERSONAL_LETTER = {
+  kicker: 'LỜI TÂM TƯ · LIBRERIA MÙA 8',
+  date: 'Hà Nội, tháng 12 năm 2026',
+  salutation: 'Gửi đại gia đình Libreria Mùa 8,',
+  paragraphs: [
+    'Vậy là chúng ta đã cùng nhau đi qua hai tiền sự kiện thật đẹp — từ những buổi sáng nắng nhẹ ở Trần Quốc Toản và Vĩnh Phúc cùng Dệt Sắc Đan Mây, đến một chiều tháng Mười Hai ấm áp tiếng cười bên những cuốn sách và tấm ảnh Polaroid ở Jingle Bear.',
+    'Có những tối chạy deadline muộn, có những lúc loay hoay chuẩn bị từng món quà thủ công, từng tập sách nhỏ, nhưng chỉ cần nhìn thấy ánh mắt háo hức của các em nhỏ và sự đồng lòng của cả nhà, mọi mệt mỏi dường như tan biến hết.',
+    'Cảm ơn vì đã tin tưởng, lắng nghe và ở lại cùng nhau viết tiếp hành trình của Libreria. Chúc mọi người một mùa Giáng sinh thật bình yên, ấm áp bên những người thương yêu, và giữ mãi ngọn lửa dịu dàng này cho chặng đường phía trước.',
+  ],
+  closing: 'Thân mến và biết ơn,',
+  signature: 'Libreria Project · Mùa 8',
 };
 
 function createGlowTexture(starPoints = false): THREE.CanvasTexture {
@@ -55,21 +67,53 @@ function createStarShape(outerR = 0.26, innerR = 0.11): THREE.Shape {
   return shape;
 }
 
-export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWish }: Props) {
+export function ChristmasTreeFinale() {
+  const sectionRef = useRef<HTMLElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const wishesRef = useRef<TreeWish[]>(wishes);
-  const onSelectRef = useRef(onSelectWish);
-  wishesRef.current = wishes;
-  onSelectRef.current = onSelectWish;
+  const letterStageRef = useRef<HTMLDivElement>(null);
+  const [letterOpen, setLetterOpen] = useState(false);
 
-  const [boardTab, setBoardTab] = useState<'write' | 'read'>('write');
-  const [recipient, setRecipient] = useState('');
-  const [name, setName] = useState('');
-  const [group, setGroup] = useState('Bạn đọc & Khách tham dự');
-  const [message, setMessage] = useState('');
-  const [color, setColor] = useState<string>(WISH_COLORS[0].hex);
-  const [saving, setSaving] = useState(false);
-  const [status, setStatus] = useState('');
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLetterOpen(true);
+      return;
+    }
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 76%',
+        once: true,
+        onEnter: () => setLetterOpen(true),
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    if (!letterOpen || !letterStageRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.fromTo(
+        '.personal-letter-sheet',
+        { y: 42, opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' },
+        { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, clearProps: 'clipPath' }
+      )
+        .fromTo(
+          '.personal-letter-p',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.14, duration: 0.65, clearProps: 'opacity,transform' },
+          '-=0.45'
+        )
+        .fromTo(
+          '.personal-letter-sign',
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, clearProps: 'opacity,transform' },
+          '-=0.2'
+        );
+    }, letterStageRef);
+    return () => ctx.revert();
+  }, [letterOpen]);
 
   useEffect(() => {
     const container = hostRef.current;
@@ -220,7 +264,7 @@ export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWis
         const radius = THREE.MathUtils.lerp(1.24, 0.24, p);
         const theta = i * goldenAngle;
 
-        const colorHex = wishesRef.current[i]?.color || baubleColors[i % baubleColors.length];
+        const colorHex = baubleColors[i % baubleColors.length];
         const mat = new THREE.MeshStandardMaterial({
           color: colorHex,
           metalness: 0.72,
@@ -356,17 +400,8 @@ export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWis
           container.style.cursor = 'grab';
         }
       };
-      onCanvasClick = (e: PointerEvent) => {
-        const hit = pickBauble(e);
-        const list = wishesRef.current;
-        if (hit && list.length > 0) {
-          const wish = list[hit.userData.wishIndex % list.length];
-          onSelectRef.current(wish);
-          setBoardTab('read');
-          spinBoost = 1.4;
-        } else {
-          spinBoost = 2.6;
-        }
+      onCanvasClick = () => {
+        spinBoost = 2.6;
       };
 
       window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -446,206 +481,63 @@ export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWis
         renderer.domElement.remove();
       }
     };
-  }, [wishes.length]);
+  }, []);
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !message.trim() || saving) return;
-    setSaving(true);
-    setStatus('');
-    try {
-      const roleLabel = group.trim() || 'Bạn đọc';
-      const formattedGroup = recipient.trim()
-        ? `Gửi ${recipient.trim()} · ${roleLabel}`
-        : roleLabel;
-      await onAddWish({
-        name: name.trim(),
-        group: formattedGroup,
-        message: message.trim(),
-        color,
-      });
-      setRecipient('');
-      setName('');
-      setMessage('');
-      setStatus('Đã niêm phong & treo bức thư lên cây thông Mùa 8!');
-      setBoardTab('read');
-    } finally {
-      setSaving(false);
-    }
+  const handleToggleLetter = () => {
+    setLetterOpen((prev) => !prev);
   };
 
   return (
-    <section id="tree-finale" className="tree-finale section-pad" aria-label="Cây thông lời chúc Giáng sinh Libreria">
+    <section ref={sectionRef} id="tree-finale" className="tree-finale section-pad" aria-label="Cây thông Giáng sinh và bức thư tâm tư Libreria">
       <div className="shell tree-finale-grid">
         <div className="tree-finale-stage">
           <div className="tree-finale-halo" aria-hidden="true" />
           <div className="tree-finale-canvas" ref={hostRef} />
-          {activeWish && (
-            <div className="tree-wish-bubble tree-finale-bubble" role="status" aria-live="polite">
-              <span className="wish-dot" style={{ backgroundColor: activeWish.color }} aria-hidden="true" />
-              <div className="wish-bubble-copy">
-                <div className="micro wish-author">
-                  {activeWish.name} · {activeWish.group}
-                </div>
-                <p>“{activeWish.message}”</p>
-              </div>
-            </div>
-          )}
-          <p className="tree-finale-hint micro">CHẠM VÀO QUẢ CHÂU TRÊN CÂY ĐỂ MỞ TÂM THƯ</p>
+          <p className="tree-finale-hint micro">CHẠM VÀO CÂY THÔNG ĐỂ XOAY ĐÈN GIÁNG SINH</p>
         </div>
 
-        <div className="tree-finale-board">
-          <div className="eyebrow micro">TÂM THƯ GIÁNG SINH · LIBRERIA MÙA 8</div>
+        <div className="tree-finale-board" ref={letterStageRef}>
+          <div className="eyebrow micro">{PERSONAL_LETTER.kicker}</div>
           <h2 className="tree-finale-title">
-            Gửi tâm thư <em>lên cây.</em>
+            Một bức thư <em>gửi lại.</em>
           </h2>
-          <p className="tree-finale-lead">
-            Viết một bức thư tâm sự, lời cảm ơn gửi đồng đội, hoặc điều ước mùa đông để niêm phong thành quả châu trên cây thông Libreria.
-          </p>
 
-          <div className="letterbox-tabs" role="tablist" aria-label="Chế độ hộp thư cây thông">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={boardTab === 'write'}
-              className={`letterbox-tab micro ${boardTab === 'write' ? 'is-active' : ''}`}
-              onClick={() => setBoardTab('write')}
-            >
-              ✍ Viết thư tâm sự
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={boardTab === 'read'}
-              className={`letterbox-tab micro ${boardTab === 'read' ? 'is-active' : ''}`}
-              onClick={() => setBoardTab('read')}
-            >
-              ✉ Đọc thư trên cây ({wishes.length})
-            </button>
-          </div>
-
-          {boardTab === 'write' ? (
-            <form className="wish-form letterbox-form" onSubmit={handleSubmit}>
-              <label>
-                <span className="micro">GỬI TỚI (NGƯỜI NHẬN)</span>
-                <input
-                  type="text"
-                  maxLength={60}
-                  placeholder="Ví dụ: Đại gia đình Libreria, một người bạn, hoặc chính mình năm sau..."
-                  value={recipient}
-                  onChange={(e) => setRecipient(e.target.value)}
-                />
-              </label>
-
-              <label>
-                <div className="letter-label-row">
-                  <span className="micro">BỨC THƯ TÂM SỰ CỦA BẠN</span>
-                  <span className="micro letter-char-count">{message.length} / 1000</span>
-                </div>
-                <textarea
-                  className="letter-textarea"
-                  rows={6}
-                  maxLength={1000}
-                  required
-                  placeholder="Thân gửi... Mùa đông năm nay bạn có điều gì muốn kể, lời cảm ơn nào chưa kịp nói, hay một kỷ niệm đẹp cùng nhà Gấu không?"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </label>
-
-              <div className="wish-form-row">
-                <label>
-                  <span className="micro">KÝ TÊN (NGƯỜI GỬI)</span>
-                  <input
-                    type="text"
-                    maxLength={48}
-                    required
-                    placeholder="Ví dụ: Minh Anh"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </label>
-                <label>
-                  <span className="micro">VAI TRÒ / KỶ NIỆM</span>
-                  <input
-                    type="text"
-                    maxLength={48}
-                    placeholder="BTC / Khách Jingle Bear / TNV..."
-                    value={group}
-                    onChange={(e) => setGroup(e.target.value)}
-                  />
-                </label>
-              </div>
-
-              <div className="wish-color-row">
-                <span className="micro">MÀU SÁP NIÊM PHONG (QUẢ CHÂU)</span>
-                <div className="wish-color-swatches">
-                  {WISH_COLORS.map((c) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      className={`wish-swatch ${color === c.hex ? 'is-selected' : ''}`}
-                      style={{ backgroundColor: c.hex }}
-                      onClick={() => setColor(c.hex)}
-                      aria-label={c.label}
-                      aria-pressed={color === c.hex}
-                    />
-                  ))}
+          <div className={`personal-envelope ${letterOpen ? 'is-open' : ''}`}>
+            <div className="personal-envelope-header">
+              <div className="personal-envelope-flap" aria-hidden="true" />
+              <div className="personal-envelope-meta">
+                <span className="letter-wax-seal" style={{ backgroundColor: '#d93829' }} aria-hidden="true" />
+                <div>
+                  <div className="micro letter-kicker">NIÊM PHONG GIÁNG SINH · {PERSONAL_LETTER.date}</div>
+                  <div className="personal-envelope-salutation">{PERSONAL_LETTER.salutation}</div>
                 </div>
               </div>
-
-              <div className="wish-submit-row">
-                <button type="submit" className="tree-action-btn is-primary micro" disabled={saving}>
-                  {saving ? 'ĐANG NIÊM PHONG...' : `✦ NIÊM PHONG & TREO THƯ (${wishes.length})`}
-                </button>
-                {status && <span className="wish-status">{status}</span>}
-              </div>
-            </form>
-          ) : (
-            <div className="letterbox-reader">
-              {activeWish && (
-                <article className="letter-sheet" aria-live="polite">
-                  <div className="letter-sheet-head">
-                    <span className="letter-wax-seal" style={{ backgroundColor: activeWish.color }} aria-hidden="true" />
-                    <div>
-                      <div className="micro letter-kicker">TÂM THƯ ĐANG MỞ · {activeWish.createdAt}</div>
-                      <div className="letter-recipient">{activeWish.group}</div>
-                    </div>
-                  </div>
-                  <p className="letter-body">{activeWish.message}</p>
-                  <div className="letter-signature">
-                    <span>Thân mến,</span>
-                    <strong>{activeWish.name}</strong>
-                  </div>
-                </article>
-              )}
-
-              <div className="wish-list-wrap">
-                <div className="micro wish-list-title">HỘP THƯ ĐANG TREO TRÊN CÂY ({wishes.length})</div>
-                <div className="wish-list wish-list-compact">
-                  {wishes.map((item) => (
-                    <button
-                      type="button"
-                      className={`wish-list-item wish-list-btn ${activeWish?.id === item.id ? 'is-active' : ''}`}
-                      key={item.id}
-                      onClick={() => {
-                        onSelectWish(item);
-                        setBoardTab('read');
-                      }}
-                    >
-                      <span className="wish-dot" style={{ backgroundColor: item.color }} aria-hidden="true" />
-                      <div>
-                        <div className="micro wish-author">
-                          {item.name} · {item.group}
-                        </div>
-                        <p>{item.message}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <button
+                type="button"
+                className="letter-toggle-btn micro"
+                onClick={handleToggleLetter}
+                aria-expanded={letterOpen}
+              >
+                {letterOpen ? 'GẤP THƯ' : 'MỞ THƯ ✦'}
+              </button>
             </div>
-          )}
+
+            {letterOpen && (
+              <article className="personal-letter-sheet" aria-live="polite">
+                <div className="personal-letter-paragraphs">
+                  {PERSONAL_LETTER.paragraphs.map((paragraph, idx) => (
+                    <p key={idx} className="personal-letter-p">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+                <div className="personal-letter-sign">
+                  <span>{PERSONAL_LETTER.closing}</span>
+                  <strong>{PERSONAL_LETTER.signature}</strong>
+                </div>
+              </article>
+            )}
+          </div>
         </div>
       </div>
     </section>

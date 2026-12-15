@@ -5,14 +5,6 @@ import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
 import { ParticleField } from './components/ParticleField';
 import { HeroSnow } from './components/HeroSnow';
-import {
-  fetchRemoteWishes,
-  loadLocalWishes,
-  mergeWishes,
-  SEEDED_WISHES,
-  submitWish,
-  type TreeWish,
-} from './data/wishes';
 
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
 const JingleBearRecap = lazy(() => import('./components/JingleBearRecap').then((m) => ({ default: m.JingleBearRecap })));
@@ -48,29 +40,10 @@ export default function App() {
   const [activePhase, setActivePhase] = useState(0);
   const [selectedStopPhoto, setSelectedStopPhoto] = useState(0);
   const [scrolled, setScrolled] = useState(false);
-  const [wishes, setWishes] = useState<TreeWish[]>(() => mergeWishes(loadLocalWishes(), SEEDED_WISHES));
-  const [activeWish, setActiveWish] = useState<TreeWish | null>(() => SEEDED_WISHES[0]);
   const activeStop = showcaseStops[activePhase];
   const stopPhotoOffset = activePhase === 0 ? 0 : 5;
   const activeSchoolPhotos = memories.slice(stopPhotoOffset, stopPhotoOffset + 5);
   const activeDetSacPhoto = activeSchoolPhotos[selectedStopPhoto] || activeSchoolPhotos[0];
-
-  useEffect(() => {
-    let mounted = true;
-    fetchRemoteWishes().then((remote) => {
-      if (!mounted || remote.length === 0) return;
-      setWishes((prev) => mergeWishes(remote, prev, SEEDED_WISHES));
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  const handleAddWish = useCallback(async (draft: Omit<TreeWish, 'id' | 'createdAt'>) => {
-    const created = await submitWish(draft);
-    setWishes((prev) => mergeWishes([created], prev));
-    setActiveWish(created);
-  }, []);
 
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -673,14 +646,9 @@ export default function App() {
         </div>
       </section>
 
-      {/* Section 5B: Grand Finale 3D Christmas Tree & Wishes Board */}
+      {/* Section 5B: Grand Finale 3D Christmas Tree & Personal Letter */}
       <Suspense fallback={<div className="journey-fallback" />}>
-        <ChristmasTreeFinale
-          wishes={wishes}
-          activeWish={activeWish}
-          onSelectWish={setActiveWish}
-          onAddWish={handleAddWish}
-        />
+        <ChristmasTreeFinale />
       </Suspense>
 
       {/* Editorial Footer */}
