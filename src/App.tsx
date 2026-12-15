@@ -476,21 +476,21 @@ export default function App() {
           </div>
 
           <div className="feature-grid">
-            <article className="feature-card">
+            <article className="feature-card" data-step="01">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg></div>
               <div className="feature-meta micro">TIỀN SỰ KIỆN I · DỆT SẮC ĐAN MÂY</div>
               <h3>Chuỗi tour các trường tiểu học</h3>
               <p>Đổi sách lấy quà kết hợp booth games phát triển kỹ năng, workshop thủ công và talkshow lan tỏa văn hóa đọc tại Hà Nội.</p>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card" data-step="02">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V8.5"/></svg></div>
               <div className="feature-meta micro">TIỀN SỰ KIỆN II · JINGLE BEAR</div>
               <h3>Workshop sáng tạo &amp; gây quỹ</h3>
               <p>Tổ chức tại The Coffee Links (50 Vũ Phạm Hàm, 05.12) với hoạt động workshop, chụp ảnh Polaroid, gây quỹ và thu gom sách quy mô lớn.</p>
             </article>
 
-            <article className="feature-card">
+            <article className="feature-card" data-step="03">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
               <div className="feature-meta micro">SỰ KIỆN CHÍNH · DỰ KIẾN ĐẦU THÁNG 4</div>
               <h3>Kỹ năng sống &amp; tủ sách vùng cao</h3>

@@ -511,14 +511,17 @@ export function ChristmasTreeFinale() {
                   <div className="personal-envelope-salutation">{PERSONAL_LETTER.salutation}</div>
                 </div>
               </div>
-              <button
-                type="button"
-                className="letter-toggle-btn micro"
-                onClick={handleToggleLetter}
-                aria-expanded={letterOpen}
-              >
-                {letterOpen ? 'GẤP THƯ' : 'MỞ THƯ ✦'}
-              </button>
+              <div className="personal-envelope-actions">
+                <span className="envelope-postmark micro" aria-hidden="true">24·12 HÀ NỘI</span>
+                <button
+                  type="button"
+                  className="letter-toggle-btn micro"
+                  onClick={handleToggleLetter}
+                  aria-expanded={letterOpen}
+                >
+                  {letterOpen ? 'GẤP THƯ' : 'MỞ THƯ ✦'}
+                </button>
+              </div>
             </div>
 
             {letterOpen && (
