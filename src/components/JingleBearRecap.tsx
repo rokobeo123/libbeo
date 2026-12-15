@@ -47,50 +47,49 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.from('.showcase-jb .showcase-kicker, .showcase-jb .showcase-chapter-title, .showcase-jb .showcase-chapter-note', {
-        y: 34,
+        y: 26,
         opacity: 0,
-        stagger: 0.1,
-        duration: 0.75,
-        ease: 'expo.out',
-        clearProps: 'opacity,transform',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 86%', once: true },
-      });
-      gsap.from('.showcase-jb .showcase-frame, .showcase-jb .jb-thumb-strip', {
-        y: 32,
-        scale: 0.94,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.85,
-        ease: 'expo.out',
-        clearProps: 'opacity,transform',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 86%', once: true },
-      });
-      gsap.from('.showcase-jb .showcase-step', {
-        x: -34,
-        opacity: 0,
-        stagger: 0.14,
+        stagger: 0.08,
         duration: 0.7,
-        ease: 'power3.out',
+        ease: 'power2.out',
         clearProps: 'opacity,transform',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 84%', once: true },
       });
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 961px)', () => {
-        gsap.fromTo(
-          '.showcase-jb .showcase-sticky',
-          { y: 36 },
-          {
-            y: -36,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.75,
-            },
-          }
-        );
+      gsap.fromTo(
+        '.showcase-jb .showcase-frame',
+        { clipPath: 'inset(14% 0% 0% 0%)', opacity: 0.25 },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'clipPath,opacity',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 84%', once: true },
+        }
+      );
+      gsap.from('.showcase-jb .showcase-step', {
+        y: 26,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: '.showcase-jb .showcase-steps', start: 'top 82%', once: true },
       });
+      gsap.fromTo(
+        '.showcase-jb .showcase-progress-fill',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.showcase-jb .showcase-steps',
+            start: 'top 70%',
+            end: 'bottom 65%',
+            scrub: true,
+          },
+        }
+      );
     }, sectionRef);
     return () => ctx.revert();
   }, []);
@@ -106,6 +105,9 @@ export function JingleBearRecap({ onOpenPhoto }: Props) {
     <section ref={sectionRef} id="jingle-bear" className="showcase showcase-jb section-pad" aria-label="Tiền sự kiện 02 Jingle Bear">
       <div className="shell showcase-layout showcase-layout-reverse">
         <div className="showcase-steps">
+          <div className="showcase-progress-track showcase-progress-track-dark" aria-hidden="true">
+            <div className="showcase-progress-fill" />
+          </div>
           <div className="eyebrow micro showcase-kicker">TIỀN SỰ KIỆN 02 · 05.12 · THE COFFEE LINKS</div>
           <h2 className="showcase-chapter-title">
             Jingle

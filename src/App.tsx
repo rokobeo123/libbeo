@@ -218,54 +218,55 @@ export default function App() {
         },
       });
 
-      // 6. Scene 4 (#places): smooth showcase entrance + continuous scroll parallax
+      // 6. Scene 4 (#places): smooth GPU-only reveal + scroll-linked timeline progress
       gsap.from('#places .showcase-kicker, #places .showcase-chapter-title, #places .showcase-chapter-note', {
-        y: 34,
+        y: 26,
         opacity: 0,
-        stagger: 0.1,
-        duration: 0.75,
-        ease: 'expo.out',
-        clearProps: 'opacity,transform',
-        scrollTrigger: {
-          trigger: placesRef.current,
-          start: 'top 86%',
-          once: true,
-        },
-      });
-      gsap.from('#places .showcase-frame, #places .jb-thumb-strip', {
-        y: 32,
-        scale: 0.94,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.85,
-        ease: 'expo.out',
-        clearProps: 'opacity,transform',
-        scrollTrigger: {
-          trigger: placesRef.current,
-          start: 'top 86%',
-          once: true,
-        },
-      });
-      gsap.from('#places .showcase-step', {
-        x: 34,
-        opacity: 0,
-        stagger: 0.14,
+        stagger: 0.08,
         duration: 0.7,
-        ease: 'power3.out',
+        ease: 'power2.out',
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: placesRef.current,
-          start: 'top 85%',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+      gsap.fromTo(
+        '#places .showcase-frame',
+        { clipPath: 'inset(14% 0% 0% 0%)', opacity: 0.25 },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          clearProps: 'clipPath,opacity',
+          scrollTrigger: {
+            trigger: placesRef.current,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+      gsap.from('#places .showcase-step', {
+        y: 26,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: '#places .showcase-steps',
+          start: 'top 82%',
           once: true,
         },
       });
       gsap.from('#places .activity-chip', {
-        scale: 0.86,
-        y: 18,
+        y: 14,
         opacity: 0,
-        stagger: 0.055,
-        duration: 0.55,
-        ease: 'back.out(1.4)',
+        stagger: 0.045,
+        duration: 0.5,
+        ease: 'power2.out',
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: '#places .activity-strip',
@@ -273,23 +274,20 @@ export default function App() {
           once: true,
         },
       });
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 961px)', () => {
-        gsap.fromTo(
-          '#places .showcase-sticky',
-          { y: 36 },
-          {
-            y: -36,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: placesRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.75,
-            },
-          }
-        );
-      });
+      gsap.fromTo(
+        '#places .showcase-progress-fill',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#places .showcase-steps',
+            start: 'top 70%',
+            end: 'bottom 65%',
+            scrub: true,
+          },
+        }
+      );
       ScrollTrigger.create({
         trigger: placesRef.current,
         start: 'top center',
@@ -386,7 +384,7 @@ export default function App() {
           aria-hidden="true"
         />
         <div className="hero-bg-scrim" aria-hidden="true" />
-        <ParticleField density={380} />
+        <ParticleField density={95} />
         <HeroSnow />
 
         <div className="hero-shell">
@@ -589,6 +587,9 @@ export default function App() {
           </div>
 
           <div className="showcase-steps">
+            <div className="showcase-progress-track" aria-hidden="true">
+              <div className="showcase-progress-fill" />
+            </div>
             <div className="eyebrow micro showcase-kicker">TIỀN SỰ KIỆN 01 · CHUỖI TOUR TIỂU HỌC</div>
             <h2 className="showcase-chapter-title">Dệt sắc<br /><em>đan mây.</em></h2>
             <p className="showcase-chapter-note">Hai bộ ảnh riêng cho từng điểm trường. Chọn điểm trường để chuyển bộ 5 ảnh tương ứng.</p>

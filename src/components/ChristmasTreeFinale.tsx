@@ -62,6 +62,8 @@ export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWis
   wishesRef.current = wishes;
   onSelectRef.current = onSelectWish;
 
+  const [boardTab, setBoardTab] = useState<'write' | 'read'>('write');
+  const [recipient, setRecipient] = useState('');
   const [name, setName] = useState('');
   const [group, setGroup] = useState('Bạn đọc & Khách tham dự');
   const [message, setMessage] = useState('');
@@ -360,6 +362,7 @@ export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWis
         if (hit && list.length > 0) {
           const wish = list[hit.userData.wishIndex % list.length];
           onSelectRef.current(wish);
+          setBoardTab('read');
           spinBoost = 1.4;
         } else {
           spinBoost = 2.6;
@@ -451,15 +454,21 @@ export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWis
     setSaving(true);
     setStatus('');
     try {
+      const roleLabel = group.trim() || 'Bạn đọc';
+      const formattedGroup = recipient.trim()
+        ? `Gửi ${recipient.trim()} · ${roleLabel}`
+        : roleLabel;
       await onAddWish({
         name: name.trim(),
-        group: group.trim() || 'Bạn đọc',
+        group: formattedGroup,
         message: message.trim(),
         color,
       });
+      setRecipient('');
       setName('');
       setMessage('');
-      setStatus('Đã treo quả châu lời chúc lên cây thông Mùa 8!');
+      setStatus('Đã niêm phong & treo bức thư lên cây thông Mùa 8!');
+      setBoardTab('read');
     } finally {
       setSaving(false);
     }
@@ -482,101 +491,161 @@ export function ChristmasTreeFinale({ wishes, activeWish, onSelectWish, onAddWis
               </div>
             </div>
           )}
-          <p className="tree-finale-hint micro">CHẠM VÀO QUẢ CHÂU TRÊN CÂY ĐỂ ĐỌC LỜI CHÚC</p>
+          <p className="tree-finale-hint micro">CHẠM VÀO QUẢ CHÂU TRÊN CÂY ĐỂ MỞ TÂM THƯ</p>
         </div>
 
         <div className="tree-finale-board">
-          <div className="eyebrow micro">CÂY THÔNG GIÁNG SINH · LIBRERIA MÙA 8</div>
+          <div className="eyebrow micro">TÂM THƯ GIÁNG SINH · LIBRERIA MÙA 8</div>
           <h2 className="tree-finale-title">
-            Gửi lời chúc <em>lên cây.</em>
+            Gửi tâm thư <em>lên cây.</em>
           </h2>
           <p className="tree-finale-lead">
-            Chọn màu quả châu và để lại lời nhắn gửi đại gia đình Libreria hoặc các em nhỏ trong mùa đông năm nay.
+            Viết một bức thư tâm sự, lời cảm ơn gửi đồng đội, hoặc điều ước mùa đông để niêm phong thành quả châu trên cây thông Libreria.
           </p>
 
-          <form className="wish-form" onSubmit={handleSubmit}>
-            <div className="wish-form-row">
+          <div className="letterbox-tabs" role="tablist" aria-label="Chế độ hộp thư cây thông">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={boardTab === 'write'}
+              className={`letterbox-tab micro ${boardTab === 'write' ? 'is-active' : ''}`}
+              onClick={() => setBoardTab('write')}
+            >
+              ✍ Viết thư tâm sự
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={boardTab === 'read'}
+              className={`letterbox-tab micro ${boardTab === 'read' ? 'is-active' : ''}`}
+              onClick={() => setBoardTab('read')}
+            >
+              ✉ Đọc thư trên cây ({wishes.length})
+            </button>
+          </div>
+
+          {boardTab === 'write' ? (
+            <form className="wish-form letterbox-form" onSubmit={handleSubmit}>
               <label>
-                <span className="micro">TÊN CỦA BẠN</span>
+                <span className="micro">GỬI TỚI (NGƯỜI NHẬN)</span>
                 <input
                   type="text"
-                  maxLength={48}
+                  maxLength={60}
+                  placeholder="Ví dụ: Đại gia đình Libreria, một người bạn, hoặc chính mình năm sau..."
+                  value={recipient}
+                  onChange={(e) => setRecipient(e.target.value)}
+                />
+              </label>
+
+              <label>
+                <div className="letter-label-row">
+                  <span className="micro">BỨC THƯ TÂM SỰ CỦA BẠN</span>
+                  <span className="micro letter-char-count">{message.length} / 1000</span>
+                </div>
+                <textarea
+                  className="letter-textarea"
+                  rows={6}
+                  maxLength={1000}
                   required
-                  placeholder="Ví dụ: Minh Anh"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Thân gửi... Mùa đông năm nay bạn có điều gì muốn kể, lời cảm ơn nào chưa kịp nói, hay một kỷ niệm đẹp cùng nhà Gấu không?"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                 />
               </label>
-              <label>
-                <span className="micro">VAI TRÒ / ĐIỂM TRƯỜNG</span>
-                <input
-                  type="text"
-                  maxLength={40}
-                  placeholder="BTC / Khách Jingle Bear / TNV..."
-                  value={group}
-                  onChange={(e) => setGroup(e.target.value)}
-                />
-              </label>
-            </div>
 
-            <label>
-              <span className="micro">LỜI CHÚC GIÁNG SINH</span>
-              <textarea
-                rows={3}
-                maxLength={220}
-                required
-                placeholder="Gửi lời chúc ấm áp tới nhà Gấu và mọi người..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              />
-            </label>
-
-            <div className="wish-color-row">
-              <span className="micro">MÀU QUẢ CHÂU</span>
-              <div className="wish-color-swatches">
-                {WISH_COLORS.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className={`wish-swatch ${color === c.hex ? 'is-selected' : ''}`}
-                    style={{ backgroundColor: c.hex }}
-                    onClick={() => setColor(c.hex)}
-                    aria-label={c.label}
-                    aria-pressed={color === c.hex}
+              <div className="wish-form-row">
+                <label>
+                  <span className="micro">KÝ TÊN (NGƯỜI GỬI)</span>
+                  <input
+                    type="text"
+                    maxLength={48}
+                    required
+                    placeholder="Ví dụ: Minh Anh"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                   />
-                ))}
+                </label>
+                <label>
+                  <span className="micro">VAI TRÒ / KỶ NIỆM</span>
+                  <input
+                    type="text"
+                    maxLength={48}
+                    placeholder="BTC / Khách Jingle Bear / TNV..."
+                    value={group}
+                    onChange={(e) => setGroup(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <div className="wish-color-row">
+                <span className="micro">MÀU SÁP NIÊM PHONG (QUẢ CHÂU)</span>
+                <div className="wish-color-swatches">
+                  {WISH_COLORS.map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      className={`wish-swatch ${color === c.hex ? 'is-selected' : ''}`}
+                      style={{ backgroundColor: c.hex }}
+                      onClick={() => setColor(c.hex)}
+                      aria-label={c.label}
+                      aria-pressed={color === c.hex}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="wish-submit-row">
+                <button type="submit" className="tree-action-btn is-primary micro" disabled={saving}>
+                  {saving ? 'ĐANG NIÊM PHONG...' : `✦ NIÊM PHONG & TREO THƯ (${wishes.length})`}
+                </button>
+                {status && <span className="wish-status">{status}</span>}
+              </div>
+            </form>
+          ) : (
+            <div className="letterbox-reader">
+              {activeWish && (
+                <article className="letter-sheet" aria-live="polite">
+                  <div className="letter-sheet-head">
+                    <span className="letter-wax-seal" style={{ backgroundColor: activeWish.color }} aria-hidden="true" />
+                    <div>
+                      <div className="micro letter-kicker">TÂM THƯ ĐANG MỞ · {activeWish.createdAt}</div>
+                      <div className="letter-recipient">{activeWish.group}</div>
+                    </div>
+                  </div>
+                  <p className="letter-body">{activeWish.message}</p>
+                  <div className="letter-signature">
+                    <span>Thân mến,</span>
+                    <strong>{activeWish.name}</strong>
+                  </div>
+                </article>
+              )}
+
+              <div className="wish-list-wrap">
+                <div className="micro wish-list-title">HỘP THƯ ĐANG TREO TRÊN CÂY ({wishes.length})</div>
+                <div className="wish-list wish-list-compact">
+                  {wishes.map((item) => (
+                    <button
+                      type="button"
+                      className={`wish-list-item wish-list-btn ${activeWish?.id === item.id ? 'is-active' : ''}`}
+                      key={item.id}
+                      onClick={() => {
+                        onSelectWish(item);
+                        setBoardTab('read');
+                      }}
+                    >
+                      <span className="wish-dot" style={{ backgroundColor: item.color }} aria-hidden="true" />
+                      <div>
+                        <div className="micro wish-author">
+                          {item.name} · {item.group}
+                        </div>
+                        <p>{item.message}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-
-            <div className="wish-submit-row">
-              <button type="submit" className="tree-action-btn is-primary micro" disabled={saving}>
-                {saving ? 'ĐANG TREO...' : `✦ TREO LÊN CÂY (${wishes.length})`}
-              </button>
-              {status && <span className="wish-status">{status}</span>}
-            </div>
-          </form>
-
-          <div className="wish-list-wrap">
-            <div className="micro wish-list-title">LỜI CHÚC ĐANG TREO ({wishes.length})</div>
-            <div className="wish-list wish-list-compact">
-              {wishes.map((item) => (
-                <button
-                  type="button"
-                  className={`wish-list-item wish-list-btn ${activeWish?.id === item.id ? 'is-active' : ''}`}
-                  key={item.id}
-                  onClick={() => onSelectWish(item)}
-                >
-                  <span className="wish-dot" style={{ backgroundColor: item.color }} aria-hidden="true" />
-                  <div>
-                    <div className="micro wish-author">
-                      {item.name} · {item.group}
-                    </div>
-                    <p>{item.message}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

@@ -2318,6 +2318,154 @@ html { scrollbar-color: #b84035 #101820; }
   background: rgba(255, 255, 255, 0.78);
 }
 
+.showcase-steps {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.showcase-progress-track {
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: rgba(28, 40, 34, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.showcase-progress-track-dark {
+  background: rgba(233, 237, 230, 0.14);
+}
+
+.showcase-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ember), var(--gold));
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.letterbox-tabs {
+  display: flex;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.letterbox-tab {
+  appearance: none;
+  border: 1px solid rgba(233, 237, 230, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(233, 237, 230, 0.72);
+  padding: 0.58rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.letterbox-tab:hover {
+  border-color: rgba(230, 189, 118, 0.48);
+  color: var(--bone);
+}
+
+.letterbox-tab.is-active {
+  background: rgba(230, 189, 118, 0.14);
+  border-color: rgba(230, 189, 118, 0.65);
+  color: var(--gold);
+}
+
+.letter-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.letter-char-count {
+  color: rgba(233, 237, 230, 0.48);
+}
+
+.letter-textarea {
+  min-height: 148px;
+  line-height: 1.72;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(230, 189, 118, 0.07) 27px,
+    rgba(230, 189, 118, 0.07) 28px
+  ) !important;
+}
+
+.letterbox-reader {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.letter-sheet {
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  border: 1px solid rgba(230, 189, 118, 0.34);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(230, 189, 118, 0.1), transparent 45%),
+    rgba(12, 20, 18, 0.75);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.letter-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed rgba(233, 237, 230, 0.16);
+}
+
+.letter-wax-seal {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.letter-kicker {
+  color: rgba(230, 189, 118, 0.78);
+}
+
+.letter-recipient {
+  font-size: 0.92rem;
+  color: var(--bone);
+  margin-top: 0.15rem;
+}
+
+.letter-body {
+  margin: 0;
+  color: rgba(244, 234, 215, 0.92);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.letter-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding-top: 0.35rem;
+  color: rgba(233, 237, 230, 0.68);
+  font-size: 0.85rem;
+}
+
+.letter-signature strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
 @media (max-width: 960px) {
   .showcase-layout-reverse {
     grid-template-columns: 1fr;
@@ -2784,6 +2932,154 @@ html { scrollbar-color: #b84035 #101820; }
   background: rgba(255, 255, 255, 0.78);
 }
 
+.showcase-steps {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.showcase-progress-track {
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: rgba(28, 40, 34, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.showcase-progress-track-dark {
+  background: rgba(233, 237, 230, 0.14);
+}
+
+.showcase-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ember), var(--gold));
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.letterbox-tabs {
+  display: flex;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.letterbox-tab {
+  appearance: none;
+  border: 1px solid rgba(233, 237, 230, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(233, 237, 230, 0.72);
+  padding: 0.58rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.letterbox-tab:hover {
+  border-color: rgba(230, 189, 118, 0.48);
+  color: var(--bone);
+}
+
+.letterbox-tab.is-active {
+  background: rgba(230, 189, 118, 0.14);
+  border-color: rgba(230, 189, 118, 0.65);
+  color: var(--gold);
+}
+
+.letter-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.letter-char-count {
+  color: rgba(233, 237, 230, 0.48);
+}
+
+.letter-textarea {
+  min-height: 148px;
+  line-height: 1.72;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(230, 189, 118, 0.07) 27px,
+    rgba(230, 189, 118, 0.07) 28px
+  ) !important;
+}
+
+.letterbox-reader {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.letter-sheet {
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  border: 1px solid rgba(230, 189, 118, 0.34);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(230, 189, 118, 0.1), transparent 45%),
+    rgba(12, 20, 18, 0.75);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.letter-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed rgba(233, 237, 230, 0.16);
+}
+
+.letter-wax-seal {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.letter-kicker {
+  color: rgba(230, 189, 118, 0.78);
+}
+
+.letter-recipient {
+  font-size: 0.92rem;
+  color: var(--bone);
+  margin-top: 0.15rem;
+}
+
+.letter-body {
+  margin: 0;
+  color: rgba(244, 234, 215, 0.92);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.letter-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding-top: 0.35rem;
+  color: rgba(233, 237, 230, 0.68);
+  font-size: 0.85rem;
+}
+
+.letter-signature strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
 @media (max-width: 960px) {
   .impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2990,6 +3286,154 @@ html { scrollbar-color: #b84035 #101820; }
   transform: translateY(-2px);
   border-color: rgba(162, 67, 56, 0.52);
   background: rgba(255, 255, 255, 0.78);
+}
+
+.showcase-steps {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.showcase-progress-track {
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: rgba(28, 40, 34, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.showcase-progress-track-dark {
+  background: rgba(233, 237, 230, 0.14);
+}
+
+.showcase-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ember), var(--gold));
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.letterbox-tabs {
+  display: flex;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.letterbox-tab {
+  appearance: none;
+  border: 1px solid rgba(233, 237, 230, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(233, 237, 230, 0.72);
+  padding: 0.58rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.letterbox-tab:hover {
+  border-color: rgba(230, 189, 118, 0.48);
+  color: var(--bone);
+}
+
+.letterbox-tab.is-active {
+  background: rgba(230, 189, 118, 0.14);
+  border-color: rgba(230, 189, 118, 0.65);
+  color: var(--gold);
+}
+
+.letter-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.letter-char-count {
+  color: rgba(233, 237, 230, 0.48);
+}
+
+.letter-textarea {
+  min-height: 148px;
+  line-height: 1.72;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(230, 189, 118, 0.07) 27px,
+    rgba(230, 189, 118, 0.07) 28px
+  ) !important;
+}
+
+.letterbox-reader {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.letter-sheet {
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  border: 1px solid rgba(230, 189, 118, 0.34);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(230, 189, 118, 0.1), transparent 45%),
+    rgba(12, 20, 18, 0.75);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.letter-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed rgba(233, 237, 230, 0.16);
+}
+
+.letter-wax-seal {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.letter-kicker {
+  color: rgba(230, 189, 118, 0.78);
+}
+
+.letter-recipient {
+  font-size: 0.92rem;
+  color: var(--bone);
+  margin-top: 0.15rem;
+}
+
+.letter-body {
+  margin: 0;
+  color: rgba(244, 234, 215, 0.92);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.letter-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding-top: 0.35rem;
+  color: rgba(233, 237, 230, 0.68);
+  font-size: 0.85rem;
+}
+
+.letter-signature strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--gold);
 }
 
 @media (max-width: 960px) {
