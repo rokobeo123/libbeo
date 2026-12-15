@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { groupPhoto, memories } from './data/memories';
 import { useLenis } from './lib/useLenis';
 import { ParticleField } from './components/ParticleField';
-import { HeroSnow } from './components/HeroSnow';
 
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
 const JingleBearRecap = lazy(() => import('./components/JingleBearRecap').then((m) => ({ default: m.JingleBearRecap })));
@@ -345,7 +344,6 @@ export default function App() {
         />
         <div className="hero-bg-scrim" aria-hidden="true" />
         <ParticleField density={95} />
-        <HeroSnow />
 
         <div className="hero-shell">
           <div className="hero-gridlines" aria-hidden="true" />
