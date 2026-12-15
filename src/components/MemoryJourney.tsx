@@ -18,7 +18,7 @@ type TrackSectionProps = {
 
 function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: TrackSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const isLeftToRight = chapterIdx % 2 === 0;
+  const isLeftToRight = false;
 
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
