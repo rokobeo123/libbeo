@@ -477,39 +477,39 @@ export default function App() {
         </div>
       </section>
 
-      {/* Section 2: Project Overview — Những chặng đã thực hiện */}
+      {/* Section 2: Project Overview — Mùa 8 Roadmap */}
       <section ref={methodRef} id="method" className="features section-pad">
         <div className="shell">
           <div className="section-head">
             <div>
-              <div className="eyebrow micro">NHỮNG CHẶNG ĐÃ ĐI QUA</div>
-              <h2 className="section-title">Hành trình Libreria</h2>
+              <div className="eyebrow micro">LỘ TRÌNH LIBRERIA MÙA 8</div>
+              <h2 className="section-title">Ba chặng hành trình Mùa 8</h2>
             </div>
             <p className="section-lead">
-              Tổng hợp các dấu mốc thực tế từ Mùa 7 đến hai Tiền sự kiện đã hoàn thành trong Mùa 8.
+              Toàn bộ sách và nguồn quỹ từ hai Tiền sự kiện được chuyển trực tiếp tới Sự kiện chính tại điểm trường miền núi phía Bắc vào đầu tháng 4.
             </p>
           </div>
 
           <div className="feature-grid">
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21.5V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg></div>
-              <div className="feature-meta micro">DẤU ẤN MÙA 7 · HỮU LIÊN</div>
-              <h3>3.000+ đầu sách tới Lạng Sơn</h3>
-              <p>Hoàn thành Sắc Vọng Ca, Mật Nhiên và Sự kiện chính Hạ Khúc Thanh Ngân tại Trường TH&amp;THCS Hữu Liên, tỉnh Lạng Sơn.</p>
+              <div className="feature-meta micro">TIỀN SỰ KIỆN I · DỆT SẮC ĐAN MÂY</div>
+              <h3>Chuỗi tour các trường tiểu học</h3>
+              <p>Đổi sách lấy quà kết hợp booth games phát triển kỹ năng, workshop thủ công và talkshow lan tỏa văn hóa đọc tại Hà Nội.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V8.5"/></svg></div>
-              <div className="feature-meta micro">TIỀN SỰ KIỆN I · DỆT SẮC ĐAN MÂY</div>
-              <h3>Chuỗi tour trường tiểu học</h3>
-              <p>Đã diễn ra tại Tiểu học Trần Quốc Toản (07–08.10) và Tiểu học Vĩnh Phúc (16.10) với đổi sách, workshop thủ công và giao lưu sân trường.</p>
+              <div className="feature-meta micro">TIỀN SỰ KIỆN II · JINGLE BEAR</div>
+              <h3>Workshop sáng tạo &amp; gây quỹ</h3>
+              <p>Tổ chức tại The Coffee Links (50 Vũ Phạm Hàm, 05.12) với hoạt động workshop, chụp ảnh Polaroid, gây quỹ và thu gom sách quy mô lớn.</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
-              <div className="feature-meta micro">TIỀN SỰ KIỆN II · JINGLE BEAR</div>
-              <h3>Ngày hội Giáng sinh 05.12</h3>
-              <p>Tổ chức tại The Coffee Links (50 Vũ Phạm Hàm) với quyên góp sách, chụp ảnh Polaroid, trao quà thủ công và giấy chứng nhận.</p>
+              <div className="feature-meta micro">SỰ KIỆN CHÍNH · DỰ KIẾN ĐẦU THÁNG 4</div>
+              <h3>Kỹ năng sống &amp; tủ sách vùng cao</h3>
+              <p>Giảng dạy kỹ năng sống, tân trang cơ sở vật chất và xây dựng tủ sách cho học sinh tại điểm trường miền núi phía Bắc.</p>
             </article>
           </div>
         </div>
