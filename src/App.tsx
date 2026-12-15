@@ -284,19 +284,6 @@ export default function App() {
           once: true,
         },
       });
-      gsap.from('.coda-narrative > *', {
-        y: 22,
-        opacity: 0,
-        stagger: 0.09,
-        duration: 0.65,
-        ease: 'power3.out',
-        clearProps: 'opacity,transform',
-        scrollTrigger: {
-          trigger: codaRef.current,
-          start: 'top 88%',
-          once: true,
-        },
-      });
     }, mainRef);
     return () => context.revert();
   }, []);
@@ -621,7 +608,12 @@ export default function App() {
         <MemoryJourney onOpen={setActivePhoto} />
       </Suspense>
 
-      {/* Section 5: Coda */}
+      {/* Section 5: 3D Christmas Tree & Personal Letter */}
+      <Suspense fallback={<div className="journey-fallback" />}>
+        <ChristmasTreeFinale />
+      </Suspense>
+
+      {/* Section 6: Group Photo Coda */}
       <section ref={codaRef} id="coda" className="echo-coda">
         <div className="shell coda-inner">
           <figure className="echo-group-showcase">
@@ -631,25 +623,8 @@ export default function App() {
               <h3>CÙNG NHAU, ĐÓN MỘT MÙA GIÁNG SINH AN LÀNH &amp; ẤM ÁP.</h3>
             </div>
           </figure>
-
-          <div className="coda-narrative">
-            <div className="eyebrow micro">MERRY CHRISTMAS · LIBRERIA MÙA 8</div>
-            <h2 className="coda-heading">
-              Cảm ơn vì đã cùng nhau <span className="text-ember">viết tiếp.</span>
-            </h2>
-            <div className="coda-credits">
-              <p>Gửi các em nhỏ — mong những trang sách luôn mang đến thật nhiều niềm vui.</p>
-              <p>Gửi thầy cô, gia đình và những tấm lòng đã đón Libreria bằng sự dịu dàng.</p>
-              <p>Gửi từng tình nguyện viên đã cùng nhau làm nên một Mùa 8 đáng nhớ.</p>
-            </div>
-          </div>
         </div>
       </section>
-
-      {/* Section 5B: Grand Finale 3D Christmas Tree & Personal Letter */}
-      <Suspense fallback={<div className="journey-fallback" />}>
-        <ChristmasTreeFinale />
-      </Suspense>
 
       {/* Editorial Footer */}
       <footer className="site-footer" aria-label="Thông tin Libreria Project">
