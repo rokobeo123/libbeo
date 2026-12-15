@@ -294,6 +294,20 @@ export default function App() {
     return () => window.removeEventListener('load', refresh);
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
+    const onPointerMove = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      const card = target?.closest<HTMLElement>('.feature-card, .showcase-jb .showcase-step, .personal-envelope');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    };
+    document.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => document.removeEventListener('pointermove', onPointerMove);
+  }, []);
+
   const currentPhoto = activePhoto === null ? null : memories[activePhoto];
 
   return (

@@ -2666,6 +2666,43 @@ html { scrollbar-color: #b84035 #101820; }
   letter-spacing: 0.14em;
 }
 
+/* Warm candlelight cursor spotlight on dark cards */
+.showcase-jb .showcase-step {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card > *,
+.showcase-jb .showcase-step > *,
+.personal-envelope > * {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card::before,
+.showcase-jb .showcase-step::before,
+.personal-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(230, 189, 118, 0.15),
+    rgba(217, 56, 41, 0.045) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.feature-card:hover::before,
+.showcase-jb .showcase-step:hover::before,
+.personal-envelope:hover::before {
+  opacity: 1;
+}
+
 @media (max-width: 960px) {
   .showcase-layout-reverse {
     grid-template-columns: 1fr;
@@ -3480,6 +3517,43 @@ html { scrollbar-color: #b84035 #101820; }
   letter-spacing: 0.14em;
 }
 
+/* Warm candlelight cursor spotlight on dark cards */
+.showcase-jb .showcase-step {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card > *,
+.showcase-jb .showcase-step > *,
+.personal-envelope > * {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card::before,
+.showcase-jb .showcase-step::before,
+.personal-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(230, 189, 118, 0.15),
+    rgba(217, 56, 41, 0.045) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.feature-card:hover::before,
+.showcase-jb .showcase-step:hover::before,
+.personal-envelope:hover::before {
+  opacity: 1;
+}
+
 @media (max-width: 960px) {
   .impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4034,6 +4108,43 @@ html { scrollbar-color: #b84035 #101820; }
   color: rgba(230, 189, 118, 0.78);
   transform: rotate(-3deg);
   letter-spacing: 0.14em;
+}
+
+/* Warm candlelight cursor spotlight on dark cards */
+.showcase-jb .showcase-step {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card > *,
+.showcase-jb .showcase-step > *,
+.personal-envelope > * {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card::before,
+.showcase-jb .showcase-step::before,
+.personal-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(230, 189, 118, 0.15),
+    rgba(217, 56, 41, 0.045) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.feature-card:hover::before,
+.showcase-jb .showcase-step:hover::before,
+.personal-envelope:hover::before {
+  opacity: 1;
 }
 
 @media (max-width: 960px) {
