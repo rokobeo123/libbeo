@@ -8,7 +8,6 @@ import { GlobalSnowfall } from './components/GlobalSnowfall';
 import { AmbientMusic } from './components/AmbientMusic';
 import { OdometerValue } from './components/OdometerValue';
 import { AppleHelloIntro } from './components/AppleHelloIntro';
-import { BearScreamEgg } from './components/BearScreamEgg';
 
 const MemoryJourney = lazy(() => import('./components/MemoryJourney').then((m) => ({ default: m.MemoryJourney })));
 const JingleBearRecap = lazy(() => import('./components/JingleBearRecap').then((m) => ({ default: m.JingleBearRecap })));
@@ -892,7 +891,7 @@ export default function App() {
             </div>
           </figure>
           <div className="coda-donate-card">
-            <p className="coda-donate-text">ng nghèo vượt khó, dlam fin xin phép nhận donate ạ=))</p>
+            <p className="coda-donate-text">Ng nghèo vượt khó, 2 tuần ra đc cnay, mn thấy hay thì dlam fin xin phép nhận donate để có tiền đi ăn bù ạ =)))</p>
             <div className="coda-donate-qr-wrap">
               <img
                 src="/images/donate-qr.jpg"
@@ -900,9 +899,6 @@ export default function App() {
                 loading="lazy"
               />
             </div>
-          </div>
-          <div className="coda-egg-wrap">
-            <BearScreamEgg />
           </div>
         </div>
       </section>
