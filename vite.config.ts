@@ -11,19 +11,16 @@ function prefixPublicAssets(base: string): Plugin {
 
   return {
     name: 'prefix-public-assets',
-    enforce: 'post',
+    enforce: 'pre',
     transformIndexHtml(html) {
       return normalized === '/' ? html : rewrite(html);
     },
-    generateBundle(_options, bundle) {
-      if (normalized === '/') return;
-      for (const chunk of Object.values(bundle)) {
-        if (chunk.type === 'chunk') {
-          chunk.code = rewrite(chunk.code);
-        } else if (chunk.type === 'asset' && typeof chunk.source === 'string') {
-          chunk.source = rewrite(chunk.source);
-        }
-      }
+    transform(code, id) {
+      if (normalized === '/') return null;
+      if (id.includes('node_modules')) return null;
+      if (!/\.(tsx?|jsx?|css)$/.test(id)) return null;
+      const next = rewrite(code);
+      return next === code ? null : { code: next, map: null };
     },
   };
 }
