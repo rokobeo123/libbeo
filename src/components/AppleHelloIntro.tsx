@@ -161,11 +161,11 @@ export function AppleHelloIntro() {
         0
       )
       .set(blackEl, { autoAlpha: 0 })
-      .to({}, { duration: 0.25 })
+      .to({}, { duration: 0.1 })
       // Mist clears into crisp Home — trigger music right as Home appears
       .to(blurRef.current, {
         autoAlpha: 0,
-        duration: 0.75,
+        duration: 0.6,
         ease: 'power2.out',
         onStart: () => {
           window.dispatchEvent(new CustomEvent('lib:start-music'));
