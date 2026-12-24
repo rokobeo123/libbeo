@@ -6402,8 +6402,17 @@ body::-webkit-scrollbar {
   margin-top: 0.75rem;
   font-size: 0.56rem;
   letter-spacing: 0.2em;
+  text-align: center;
   color: rgba(248, 239, 217, 0.65);
   animation: appleHintPulse 2.2s ease-in-out infinite;
+}
+
+.apple-hello-desktop-note {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(232, 184, 109, 0.88);
 }
 
 @keyframes appleHintPulse {

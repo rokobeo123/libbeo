@@ -237,6 +237,7 @@ export function AppleHelloIntro() {
         </span>
         <span ref={hintRef} className="apple-hello-hint micro">
           CHẠM VÀO MÀN HÌNH ĐỂ BẮT ĐẦU
+          <span className="apple-hello-desktop-note">Xem bằng máy tính để có trải nghiệm tốt hơn</span>
         </span>
       </div>
     </div>
