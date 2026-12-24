@@ -891,6 +891,16 @@ export default function App() {
               <h3>Cho cái lịch hẹn outing đi=)))</h3>
             </div>
           </figure>
+          <div className="coda-donate-card">
+            <p className="coda-donate-text">ng nghèo vượt khó, dlam fin xin phép nhận donate ạ=))</p>
+            <div className="coda-donate-qr-wrap">
+              <img
+                src="/images/donate-qr.jpg"
+                alt="Mã QR Techcombank - Nguyen Dang Lam - 1176 0999 99"
+                loading="lazy"
+              />
+            </div>
+          </div>
           <div className="coda-egg-wrap">
             <BearScreamEgg />
           </div>
