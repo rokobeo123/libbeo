@@ -891,7 +891,7 @@ export default function App() {
             </div>
           </figure>
           <div className="coda-donate-card">
-            <p className="coda-donate-text">Ng nghèo vượt khó, 2 tuần ra đc cnay, mn thấy hay thì dlam fin xin phép nhận donate để có tiền đi ăn bù ạ =)))</p>
+            <p className="coda-donate-text">Ng nghèo vượt khó. Mn thấy hay thì dlam fin xin phép nhận donate để đi ăn bù ạ =)))</p>
             <div className="coda-donate-qr-wrap">
               <img
                 src="/images/donate-qr.jpg"
