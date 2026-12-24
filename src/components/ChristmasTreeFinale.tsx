@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,16 +10,18 @@ gsap.registerPlugin(ScrollTrigger);
  * Chỉnh sửa nội dung bức thư tâm tư của bạn ngay tại đây.
  */
 const PERSONAL_LETTER = {
-  kicker: 'LỜI TÂM TƯ · LIBRERIA MÙA 8',
-  date: 'Hà Nội, tháng 12 năm 2026',
-  salutation: 'Gửi đại gia đình Libreria Mùa 8,',
+  kicker: 'Đôi lời câu ca=)))',
+  date: 'Hà Nội, ngày 24 tháng 12 năm 2026',
+  salutation: ' Mem of Lib Béo SS8',
   paragraphs: [
-    'Vậy là chúng ta đã cùng nhau đi qua hai tiền sự kiện thật đẹp — từ những buổi sáng nắng nhẹ ở Trần Quốc Toản và Vĩnh Phúc cùng Dệt Sắc Đan Mây, đến một chiều tháng Mười Hai ấm áp tiếng cười bên những cuốn sách và tấm ảnh Polaroid ở Jingle Bear.',
-    'Có những tối chạy deadline muộn, có những lúc loay hoay chuẩn bị từng món quà thủ công, từng tập sách nhỏ, nhưng chỉ cần nhìn thấy ánh mắt háo hức của các em nhỏ và sự đồng lòng của cả nhà, mọi mệt mỏi dường như tan biến hết.',
-    'Cảm ơn vì đã tin tưởng, lắng nghe và ở lại cùng nhau viết tiếp hành trình của Libreria. Chúc mọi người một mùa Giáng sinh thật bình yên, ấm áp bên những người thương yêu, và giữ mãi ngọn lửa dịu dàng này cho chặng đường phía trước.',
+    'Hello những con ng đã rảnh tay kiên trì vcl đọc đến đây=))) Thì lời đầu tiên là chúc mọi người một mùa Giáng sinh vui vẻ, ấm áp bên ng mình thương.',
+    'Vậy là đã trải qua tầm 4 tháng cùng nhau trong nhà gấu, qua 2 tsk, có những con ng t đã quen và những ng chưa từng gặp mặt, nhưng mọi ng đều đã xây lên 1/2 chặng đường đáng nhớ vcut. Tht sự cái lib bel này để lại cho thg này rất nh cái ấn tượng khó quên=))))',
+    'Nhớ hồi tsk1 (fm ban trá hình của ban t), t kiểu bỡ ngỡ vl vì lần đầu t đi hoạt động với mấy e nhỏ. Cảm ơn 2 bạn làm chung lớp t (đến h t vẫn chưa bt tên..) đã giúp t vì lúc đó đầu t k có gì hết, gấp hoa cx quên cmnr=))). Các e toàn hỏi cgi bcvl=)).',
+    'Tsk2 thì t thấy mượt vì chs đc vs mem nh hơn và t ấn tượng nhất chắc cảnh phanh bị hội đồng chét bánh kem nh vcd=))(hình như thế), và tại tăng 2 t bt sự tồn tại của hoàng tử Ba Đình',
+    'Đỡ tốn tgian dài dòng lê thê thì t xin kết, cảm ơn core lib, mem lib, những "nhân tố bí ẩn" nào đó vì nửa cái lib vừa qua. (Xin lỗi vì t viết như đấm vào mắt ng đọc=))), t thấy trống quá nên viết thêm chứ k bt viết)',
   ],
-  closing: 'Thân mến và biết ơn,',
-  signature: 'Libreria Project · Mùa 8',
+  closing: 'Cảm ơn vì đã lắng nghe=))),',
+  signature: 'Lamnd',
 };
 
 function createGlowTexture(starPoints = false): THREE.CanvasTexture {
@@ -57,7 +60,7 @@ function createStarShape(outerR = 0.26, innerR = 0.11): THREE.Shape {
   const points = 5;
   for (let i = 0; i < points * 2; i += 1) {
     const r = i % 2 === 0 ? outerR : innerR;
-    const angle = (i * Math.PI) / points - Math.PI / 2;
+    const angle = (i * Math.PI) / points + Math.PI / 2;
     const x = Math.cos(angle) * r;
     const y = Math.sin(angle) * r;
     if (i === 0) shape.moveTo(x, y);
@@ -71,45 +74,87 @@ export function ChristmasTreeFinale() {
   const sectionRef = useRef<HTMLElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const letterStageRef = useRef<HTMLDivElement>(null);
+  const envelopeCardRef = useRef<HTMLButtonElement>(null);
   const [letterOpen, setLetterOpen] = useState(false);
+  const [openTease, setOpenTease] = useState(false);
 
+  // 3D Paper hover tilt + specular sheen on sealed envelope (desktop only)
   useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setLetterOpen(true);
-      return;
-    }
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top 76%',
-        once: true,
-        onEnter: () => setLetterOpen(true),
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
+    if (letterOpen) return;
+    const card = envelopeCardRef.current;
+    if (!card) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const mm = gsap.matchMedia();
+    const floatTween = gsap.to(card, {
+      y: -6,
+      duration: 2.4,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+    });
+    mm.add('(min-width: 961px) and (hover: hover)', () => {
+      const rxTo = gsap.quickTo(card, 'rotationX', { duration: 0.35, ease: 'power3.out' });
+      const ryTo = gsap.quickTo(card, 'rotationY', { duration: 0.35, ease: 'power3.out' });
+
+      const onMove = (e: PointerEvent) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        rxTo(-ny * 22); // ±11deg
+        ryTo(nx * 22); // ±11deg
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      };
+
+      const onLeave = () => {
+        rxTo(0);
+        ryTo(0);
+      };
+
+      card.addEventListener('pointermove', onMove, { passive: true });
+      card.addEventListener('pointerleave', onLeave);
+      return () => {
+        card.removeEventListener('pointermove', onMove);
+        card.removeEventListener('pointerleave', onLeave);
+      };
+    });
+
+    return () => {
+      floatTween.kill();
+      mm.revert();
+    };
+  }, [letterOpen]);
 
   useEffect(() => {
     if (!letterOpen || !letterStageRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      isAnimatingLetterRef.current = false;
+      return;
+    }
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const tl = gsap.timeline({
+        defaults: { ease: 'expo.out', overwrite: 'auto' },
+        onComplete: () => {
+          isAnimatingLetterRef.current = false;
+        },
+      });
       tl.fromTo(
         '.personal-letter-sheet',
-        { y: 42, opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' },
-        { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, clearProps: 'clipPath' }
+        { yPercent: 18, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, duration: 0.65, clearProps: 'transform,opacity,visibility' }
       )
         .fromTo(
           '.personal-letter-p',
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.14, duration: 0.65, clearProps: 'opacity,transform' },
-          '-=0.45'
+          { y: 12, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, stagger: 0.04, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity,visibility' },
+          '-=0.4'
         )
         .fromTo(
           '.personal-letter-sign',
-          { y: 12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, clearProps: 'opacity,transform' },
-          '-=0.2'
+          { y: 10, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power3.out', clearProps: 'transform,opacity,visibility' },
+          '-=0.25'
         );
     }, letterStageRef);
     return () => ctx.revert();
@@ -120,11 +165,12 @@ export function ChristmasTreeFinale() {
     if (!container) return;
 
     let renderer: THREE.WebGLRenderer | null = null;
+    let controls: OrbitControls | null = null;
+    let assemblyTrigger: gsap.core.Tween | null = null;
     let frameId = 0;
     let resizeObs: ResizeObserver | null = null;
     let visObs: IntersectionObserver | null = null;
     let isVisible = true;
-    let onPointerMove: ((e: PointerEvent) => void) | null = null;
     let onCanvasMove: ((e: PointerEvent) => void) | null = null;
     let onCanvasClick: ((e: PointerEvent) => void) | null = null;
 
@@ -195,6 +241,7 @@ export function ChristmasTreeFinale() {
       foliageMats.forEach((m) => disposables.push(m));
 
       const tiers = 11;
+      const tierItems: Array<{ mesh: THREE.Mesh; baseY: number; idx: number }> = [];
       for (let i = 0; i < tiers; i += 1) {
         const progress = i / (tiers - 1);
         const radius = THREE.MathUtils.lerp(1.32, 0.24, progress);
@@ -220,6 +267,7 @@ export function ChristmasTreeFinale() {
         tierMesh.position.y = yPos;
         tierMesh.rotation.y = i * 0.65;
         treeGroup.add(tierMesh);
+        tierItems.push({ mesh: tierMesh, baseY: yPos, idx: i });
       }
 
       // 3. Helical glowing garland ribbon
@@ -244,7 +292,8 @@ export function ChristmasTreeFinale() {
         opacity: 0.92,
       });
       disposables.push(garlandGeo, garlandMat);
-      treeGroup.add(new THREE.Mesh(garlandGeo, garlandMat));
+      const garlandMesh = new THREE.Mesh(garlandGeo, garlandMat);
+      treeGroup.add(garlandMesh);
 
       // 4. Interactive 3D Baubles with dangling wish tags
       const baubleColors = [0xd93829, 0xe8b86d, 0x22c55e, 0x38bdf8, 0xec4899, 0xf4efe6];
@@ -256,6 +305,7 @@ export function ChristmasTreeFinale() {
       disposables.push(capMat, tagMat, baubleGeo, capGeo, tagGeo);
 
       const baubleMeshes: THREE.Mesh[] = [];
+      const ornamentItems: Array<{ group: THREE.Group; baseY: number; baseScale: number; phase: number }> = [];
       const baubleCount = 34;
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
       for (let i = 0; i < baubleCount; i += 1) {
@@ -276,7 +326,8 @@ export function ChristmasTreeFinale() {
 
         const ornament = new THREE.Group();
         const ball = new THREE.Mesh(baubleGeo, mat);
-        ball.userData = { wishIndex: i, baseScale: THREE.MathUtils.lerp(1.1, 0.76, p) };
+        const baseScale = THREE.MathUtils.lerp(1.1, 0.76, p);
+        ball.userData = { wishIndex: i, baseScale };
         baubleMeshes.push(ball);
 
         const cap = new THREE.Mesh(capGeo, capMat);
@@ -286,10 +337,11 @@ export function ChristmasTreeFinale() {
         tag.rotation.z = Math.sin(i) * 0.14;
         ornament.add(ball, cap, tag);
 
-        ornament.scale.setScalar(ball.userData.baseScale);
+        ornament.scale.setScalar(baseScale);
         ornament.position.set(Math.cos(theta) * radius, y, Math.sin(theta) * radius);
         ornament.lookAt(Math.cos(theta) * (radius + 1), y, Math.sin(theta) * (radius + 1));
         treeGroup.add(ornament);
+        ornamentItems.push({ group: ornament, baseY: y, baseScale, phase: i * 0.45 });
       }
 
       // 5. Glowing 3D Star topper
@@ -368,10 +420,21 @@ export function ChristmasTreeFinale() {
       disposables.push(snowPGeo, softTex, snowPMat);
       rootGroup.add(new THREE.Points(snowPGeo, snowPMat));
 
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enablePan = false;
+      controls.enableZoom = false;
+      controls.minPolarAngle = 0.12;
+      controls.maxPolarAngle = Math.PI - 0.12;
+      controls.rotateSpeed = 0.85;
+      controls.autoRotate = !reduced.matches;
+      controls.autoRotateSpeed = 1.4;
+
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
       let hoveredBall: THREE.Mesh | null = null;
-      const targetRot = { x: 0, y: 0 };
       let spinBoost = 0;
 
       const pickBauble = (e: PointerEvent): THREE.Mesh | null => {
@@ -383,10 +446,6 @@ export function ChristmasTreeFinale() {
         return hits.length > 0 ? (hits[0].object as THREE.Mesh) : null;
       };
 
-      onPointerMove = (e: PointerEvent) => {
-        targetRot.y = (e.clientX / window.innerWidth - 0.5) * 0.42;
-        targetRot.x = (e.clientY / window.innerHeight - 0.5) * 0.18;
-      };
       onCanvasMove = (e: PointerEvent) => {
         const hit = pickBauble(e);
         if (hoveredBall && hoveredBall !== hit && hoveredBall.parent) {
@@ -404,7 +463,6 @@ export function ChristmasTreeFinale() {
         spinBoost = 2.6;
       };
 
-      window.addEventListener('pointermove', onPointerMove, { passive: true });
       container.addEventListener('pointermove', onCanvasMove, { passive: true });
       container.addEventListener('pointerdown', onCanvasClick);
 
@@ -427,7 +485,24 @@ export function ChristmasTreeFinale() {
       );
       visObs.observe(container);
 
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let assemblyProgress = reduced.matches ? 1 : 0;
+      const assemblyProxy = { p: assemblyProgress };
+      assemblyTrigger = !reduced.matches && sectionRef.current
+        ? gsap.to(assemblyProxy, {
+            p: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 92%',
+              end: 'top 30%',
+              scrub: 0.7,
+            },
+            onUpdate: () => {
+              assemblyProgress = assemblyProxy.p;
+            },
+          })
+        : null;
+
       let t = 0;
       let prev = performance.now();
 
@@ -440,13 +515,29 @@ export function ChristmasTreeFinale() {
         const dt = Math.min((now - prev) / 1000, 0.05);
         prev = now;
 
+        const ap = assemblyProgress;
+        for (const item of tierItems) {
+          item.mesh.position.y = item.baseY + (1 - ap) * (0.95 + item.idx * 0.14);
+          const s = THREE.MathUtils.lerp(0.68, 1, ap);
+          item.mesh.scale.setScalar(s);
+        }
+        garlandMesh.scale.setScalar(THREE.MathUtils.lerp(0.65, 1, ap));
+        garlandMesh.position.y = (1 - ap) * 0.72;
+        starTopper.position.y = 1.82 + (1 - ap) * 1.65;
+        starTopper.scale.setScalar(THREE.MathUtils.lerp(0.3, 1, ap));
+
         if (!reduced.matches) {
           t += dt;
           spinBoost *= Math.pow(0.08, dt);
-          treeGroup.rotation.y += dt * (0.26 + spinBoost);
+          treeGroup.rotation.y += dt * (0.18 + spinBoost);
           starTopper.rotation.y = Math.sin(t * 1.1) * 0.35;
           garlandMat.emissiveIntensity = 1.55 + Math.sin(t * 2.4) * 0.35;
           lightMat.opacity = 0.78 + Math.sin(t * 3.1) * 0.16;
+
+          for (const item of ornamentItems) {
+            item.group.position.y = item.baseY + (1 - ap) * 0.45;
+            item.group.rotation.z = Math.sin(t * 2.1 + item.phase) * 0.052; // ±3° gentle sway
+          }
 
           const sAttr = snowPGeo.getAttribute('position') as THREE.BufferAttribute;
           for (let i = 0; i < snowCount; i += 1) {
@@ -457,8 +548,7 @@ export function ChristmasTreeFinale() {
           sAttr.needsUpdate = true;
         }
 
-        rootGroup.rotation.y += (targetRot.y - rootGroup.rotation.y) * 0.05;
-        rootGroup.rotation.x += (targetRot.x - rootGroup.rotation.x) * 0.05;
+        if (controls) controls.update();
 
         if (renderer) renderer.render(scene, camera);
       };
@@ -470,21 +560,81 @@ export function ChristmasTreeFinale() {
 
     return () => {
       cancelAnimationFrame(frameId);
-      if (onPointerMove) window.removeEventListener('pointermove', onPointerMove);
       if (onCanvasMove) container.removeEventListener('pointermove', onCanvasMove);
       if (onCanvasClick) container.removeEventListener('pointerdown', onCanvasClick);
       if (resizeObs) resizeObs.disconnect();
       if (visObs) visObs.disconnect();
+      if (controls) controls.dispose();
       disposables.forEach((d) => d.dispose());
       if (renderer) {
         renderer.dispose();
         renderer.domElement.remove();
       }
+      assemblyTrigger?.scrollTrigger?.kill();
+      assemblyTrigger?.kill();
     };
   }, []);
 
-  const handleToggleLetter = () => {
-    setLetterOpen((prev) => !prev);
+  const isAnimatingLetterRef = useRef(false);
+  const handleOpenLetter = () => {
+    if (isAnimatingLetterRef.current) return;
+    const card = envelopeCardRef.current;
+
+    if (!openTease) {
+      setOpenTease(true);
+      if (card && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.fromTo(
+          card,
+          { x: -7, rotation: -1.5 },
+          { x: 0, rotation: 0, duration: 0.42, ease: 'elastic.out(1.4, 0.35)', clearProps: 'transform' }
+        );
+      }
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !card) {
+      setOpenTease(false);
+      setLetterOpen(true);
+      return;
+    }
+
+    isAnimatingLetterRef.current = true;
+    const wax = card.querySelector('.envelope-wax-button');
+    const flap = card.querySelector('.envelope-flap-top');
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setOpenTease(false);
+        setLetterOpen(true);
+      },
+    });
+    if (wax) {
+      tl.to(wax, { scale: 1.15, duration: 0.14, ease: 'power2.out' })
+        .to(wax, { scale: 0, autoAlpha: 0, duration: 0.18, ease: 'power2.in' });
+    }
+    if (flap) {
+      tl.to(flap, { rotationX: -180, transformOrigin: 'top center', duration: 0.34, ease: 'power2.inOut' }, '-=0.06');
+    }
+  };
+
+  const handleFoldLetter = () => {
+    if (isAnimatingLetterRef.current) return;
+    const sheet = letterStageRef.current?.querySelector('.personal-letter-sheet');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !sheet) {
+      setLetterOpen(false);
+      return;
+    }
+    isAnimatingLetterRef.current = true;
+    gsap.to(sheet, {
+      yPercent: 16,
+      autoAlpha: 0,
+      duration: 0.28,
+      ease: 'power2.in',
+      overwrite: 'auto',
+      onComplete: () => {
+        isAnimatingLetterRef.current = false;
+        setLetterOpen(false);
+      },
+    });
   };
 
   return (
@@ -498,33 +648,67 @@ export function ChristmasTreeFinale() {
         <div className="tree-finale-board" ref={letterStageRef}>
           <div className="eyebrow micro">{PERSONAL_LETTER.kicker}</div>
           <h2 className="tree-finale-title">
-            Một bức thư <em>gửi lại.</em>
+            Đôi lời <em> câu ca=)))</em>
           </h2>
 
-          <div className={`personal-envelope ${letterOpen ? 'is-open' : ''}`}>
-            <div className="personal-envelope-header">
-              <div className="personal-envelope-flap" aria-hidden="true" />
-              <div className="personal-envelope-meta">
-                <span className="letter-wax-seal" style={{ backgroundColor: '#d93829' }} aria-hidden="true" />
-                <div>
-                  <div className="micro letter-kicker">NIÊM PHONG GIÁNG SINH · {PERSONAL_LETTER.date}</div>
-                  <div className="personal-envelope-salutation">{PERSONAL_LETTER.salutation}</div>
+          {!letterOpen ? (
+            <div className="envelope-perspective">
+              <button
+                ref={envelopeCardRef}
+                type="button"
+                className="sealed-envelope-card"
+                onClick={handleOpenLetter}
+                aria-label="Mở bức thư gửi đại gia đình Lib Béo Mùa 8"
+              >
+              <span className="envelope-airmail-bar" aria-hidden="true" />
+              <span className="envelope-flap-top" aria-hidden="true" />
+              <span className="envelope-pocket-left" aria-hidden="true" />
+              <span className="envelope-pocket-right" aria-hidden="true" />
+
+              <div className="sealed-envelope-front">
+                <div className="sealed-envelope-toprow">
+                  <span className="micro envelope-from">TỪ: {PERSONAL_LETTER.signature}</span>
+                  <span className="envelope-postmark micro" aria-hidden="true">24·12 HÀ NỘI</span>
+                </div>
+
+                <div className="sealed-envelope-center">
+                  <span className="envelope-wax-button" aria-hidden="true">
+                    <span>✦</span>
+                  </span>
+                  <span className="sealed-envelope-to">
+                    {openTease ? 'Khoan! Chắc chưa đấy, chữ hơi xấu =)))' : PERSONAL_LETTER.salutation}
+                  </span>
+                  <span className="sealed-envelope-date micro">
+                    {openTease ? 'BẤM PHÁT NỮA ĐỂ MỞ THẬT NÈ' : PERSONAL_LETTER.date}
+                  </span>
                 </div>
               </div>
-              <div className="personal-envelope-actions">
-                <span className="envelope-postmark micro" aria-hidden="true">24·12 HÀ NỘI</span>
-                <button
-                  type="button"
-                  className="letter-toggle-btn micro"
-                  onClick={handleToggleLetter}
-                  aria-expanded={letterOpen}
-                >
-                  {letterOpen ? 'GẤP THƯ' : 'MỞ THƯ ✦'}
-                </button>
-              </div>
+            </button>
             </div>
+          ) : (
+            <div className="personal-envelope is-open">
+              <div className="personal-envelope-header">
+                <div className="personal-envelope-flap" aria-hidden="true" />
+                <div className="personal-envelope-meta">
+                  <span className="letter-wax-seal" style={{ backgroundColor: '#d93829' }} aria-hidden="true" />
+                  <div>
+                    <div className="micro letter-kicker">{PERSONAL_LETTER.date}</div>
+                    <div className="personal-envelope-salutation">{PERSONAL_LETTER.salutation}</div>
+                  </div>
+                </div>
+                <div className="personal-envelope-actions">
+                  <span className="envelope-postmark micro" aria-hidden="true">24·12 HÀ NỘI</span>
+                  <button
+                    type="button"
+                    className="letter-toggle-btn micro"
+                    onClick={handleFoldLetter}
+                    aria-expanded={letterOpen}
+                  >
+                    GẤP THƯ
+                  </button>
+                </div>
+              </div>
 
-            {letterOpen && (
               <article className="personal-letter-sheet" aria-live="polite">
                 <div className="personal-letter-paragraphs">
                   {PERSONAL_LETTER.paragraphs.map((paragraph, idx) => (
@@ -538,8 +722,8 @@ export function ChristmasTreeFinale() {
                   <strong>{PERSONAL_LETTER.signature}</strong>
                 </div>
               </article>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

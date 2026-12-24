@@ -5,7 +5,7 @@ import { chapters, memories, type MemoryChapter } from '../data/memories';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Props = { onOpen: (index: number) => void };
+type Props = { onOpen: (index: number, sourceEl?: HTMLElement | null) => void };
 
 const stopLabelMap = ['ĐIỂM TRƯỜNG 01', 'ĐIỂM TRƯỜNG 02', 'ĐIỂM TRƯỜNG 03', 'ĐIỂM TRƯỜNG 04'];
 
@@ -13,7 +13,7 @@ type TrackSectionProps = {
   chapter: MemoryChapter;
   chapterIdx: number;
   startPhotoIndex: number;
-  onOpen: (index: number) => void;
+  onOpen: (index: number, sourceEl?: HTMLElement | null) => void;
 };
 
 function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: TrackSectionProps) {
@@ -29,7 +29,10 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
 
       const getMaxOffset = () => Math.max(0, track.scrollWidth - window.innerWidth);
 
-      const scrollTween = gsap.fromTo(
+      const cards = gsap.utils.toArray<HTMLElement>('.echo-stop-card', sectionRef.current);
+      const skewTo = cards.length > 0 ? gsap.quickTo(cards, 'skewX', { duration: 0.4, ease: 'power3.out' }) : null;
+
+      gsap.fromTo(
         track,
         { x: () => (isLeftToRight ? -getMaxOffset() : 0) },
         {
@@ -40,34 +43,25 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
             start: 'top top',
             end: () => `+=${Math.max(getMaxOffset(), window.innerHeight * 1.25)}`,
             pin: true,
-            scrub: true,
+            scrub: 0.25,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               if (progressFill) {
                 progressFill.style.transform = `scaleX(${self.progress})`;
               }
+              if (skewTo) {
+                const skew = gsap.utils.clamp(-3.5, 3.5, self.getVelocity() / 360);
+                skewTo(skew);
+              }
+            },
+            onScrubComplete: () => {
+              if (skewTo) skewTo(0);
             },
           },
         }
       );
 
-      gsap.utils.toArray<HTMLElement>('.photo-card .photo-wrapper img', sectionRef.current).forEach((img) => {
-        gsap.fromTo(
-          img,
-          { scale: 1.07 },
-          {
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: img,
-              containerAnimation: scrollTween,
-              start: isLeftToRight ? 'right left' : 'left right',
-              end: 'center center',
-              scrub: true,
-            },
-          }
-        );
-      });
+      ScrollTrigger.refresh();
     }, sectionRef);
     return () => context.revert();
   }, [isLeftToRight]);
@@ -123,7 +117,7 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
                 </div>
                 <h3 className="stop-title">{stop.title}</h3>
                 <a className="stop-link micro" href={stop.source} target="_blank" rel="noreferrer">
-                  XEM NHẬT KÝ GỐC ↗
+                  Link Facebook ↗
                 </a>
               </div>
             );
@@ -137,7 +131,10 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
                   key={photo.id}
                   type="button"
                   className={`echo-stop-card photo-card ${isEven ? 'is-staggered' : ''}`}
-                  onClick={() => onOpen(currentIndex)}
+                  onClick={(e) => {
+                    const img = e.currentTarget.querySelector('img');
+                    onOpen(currentIndex, img);
+                  }}
                   aria-label={`Mở ảnh ${currentIndex + 1}: ${photo.alt}`}
                 >
                   <div className="photo-wrapper">
@@ -145,8 +142,9 @@ function JourneyChapterTrack({ chapter, chapterIdx, startPhotoIndex, onOpen }: T
                       src={photo.src}
                       alt={photo.alt}
                       style={{ objectPosition: photo.focalPoint }}
-                      loading="lazy"
+                      decoding="async"
                     />
+                    <span className="photo-sheen" aria-hidden="true" />
                     <div className="photo-scrim" />
                   </div>
                   <div className="photo-meta micro">

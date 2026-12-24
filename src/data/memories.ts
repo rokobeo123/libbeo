@@ -31,8 +31,8 @@ export const chapters: MemoryChapter[] = [
   {
     id: 'det-sac-dan-may',
     title: 'Dệt Sắc Đan Mây',
-    introduction: 'Tiền sự kiện I — chuỗi tour các trường tiểu học trao đổi sách kết hợp booth games kỹ năng, workshop thủ công và talkshow lan tỏa văn hóa đọc.',
-    kindLabel: 'TIỀN SỰ KIỆN 01 · CHUỖI TOUR TIỂU HỌC',
+    introduction: 'Tiền sự kiện I: tụi mình mang sách, booth games và góc thủ công tới hai trường tiểu học ở Hà Nội.',
+    kindLabel: 'TIỀN SỰ KIỆN 01',
     stops: [
       { id: 'tran-quoc-toan', title: 'Tiểu học Trần Quốc Toản', date: '07–08.10', source: tranQuocToanSource, stopKind: 'ĐIỂM TRƯỜNG 01' },
       { id: 'vinh-phuc', title: 'Tiểu học Vĩnh Phúc', date: '16.10', source: vinhPhucSource, stopKind: 'ĐIỂM TRƯỜNG 02' },
@@ -41,8 +41,8 @@ export const chapters: MemoryChapter[] = [
   {
     id: 'jingle-bear',
     title: 'Jingle Bear',
-    introduction: 'Tiền sự kiện II — workshop trải nghiệm sáng tạo, gây quỹ và thu gom sách quy mô lớn tại The Coffee Links cùng nhà Gấu.',
-    kindLabel: 'TIỀN SỰ KIỆN 02 · WORKSHOP & GÂY QUỸ',
+    introduction: 'Tiền sự kiện II: buổi gặp mặt gây quỹ, làm đồ thủ công và gom sách tại The Coffee Links.',
+    kindLabel: 'TIỀN SỰ KIỆN 02',
     stops: [
       { id: 'the-coffee-links', title: 'The Coffee Links', date: '05.12', source: jingleBearSource, stopKind: '50 VŨ PHẠM HÀM' },
     ],

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 type Props = { density?: number };
 
-export function ParticleField({ density = 380 }: Props) {
+export function ParticleField({ density = 240 }: Props) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -20,14 +20,16 @@ export function ParticleField({ density = 380 }: Props) {
     let material: THREE.ShaderMaterial | null = null;
 
     try {
+      const initW = element.clientWidth || window.innerWidth || 1280;
+      const initH = element.clientHeight || window.innerHeight || 800;
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
       renderer.setPixelRatio(1);
-      renderer.setSize(element.clientWidth, element.clientHeight);
+      renderer.setSize(initW, initH);
       renderer.setClearColor(0x000000, 0);
       element.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(48, element.clientWidth / element.clientHeight, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(48, initW / Math.max(1, initH), 0.1, 100);
       camera.position.z = 18;
 
       const positions = new Float32Array(density * 3);
@@ -39,10 +41,10 @@ export function ParticleField({ density = 380 }: Props) {
         positions[i * 3] = (Math.random() - 0.5) * 32;
         positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 18;
-        // Mix crisp winter snow (0.0-0.25) with warm Christmas candlelight gold (0.75-1.0)
-        warmths[i] = Math.random() < 0.38 ? 0.75 + Math.random() * 0.25 : Math.random() * 0.22;
+        // Mix crisp winter snow (0.0-0.25) with warm Christmas candlelight gold (0.68-1.0)
+        warmths[i] = Math.random() < 0.45 ? 0.68 + Math.random() * 0.32 : Math.random() * 0.25;
         phases[i] = Math.random() * Math.PI * 2;
-        scales[i] = 0.7 + Math.random() * 1.9;
+        scales[i] = 0.9 + Math.random() * 2.6;
       }
 
       geometry = new THREE.BufferGeometry();
@@ -81,11 +83,11 @@ export function ParticleField({ density = 380 }: Props) {
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_Position = projectionMatrix * mv;
 
-            float pointSize = (aScale * 18.0) / -mv.z;
-            gl_PointSize = clamp(pointSize, 1.4, 5.2);
+            float pointSize = (aScale * 28.0) / -mv.z;
+            gl_PointSize = clamp(pointSize, 2.2, 13.5);
 
-            float edgeFade = smoothstep(10.0, 7.5, abs(p.y));
-            vAlpha = edgeFade * (0.28 + 0.55 * (0.5 + 0.5 * sin(uTime * 0.65 + aPhase)));
+            float edgeFade = smoothstep(10.0, 7.2, abs(p.y));
+            vAlpha = edgeFade * (0.38 + 0.58 * (0.5 + 0.5 * sin(uTime * 0.75 + aPhase)));
             vWarmth = aWarmth;
           }
         `,
