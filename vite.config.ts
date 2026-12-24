@@ -5,7 +5,7 @@ function prefixPublicAssets(base: string): Plugin {
   const normalized = base.endsWith('/') ? base : `${base}/`;
   const rewrite = (code: string) =>
     code.replace(
-      /(["'(])\/(images|audio|videos|fonts)\//g,
+      /(["'(`])\/(images|audio|videos|fonts)\//g,
       (_m, prefix: string, dir: string) => `${prefix}${normalized}${dir}/`
     );
 
